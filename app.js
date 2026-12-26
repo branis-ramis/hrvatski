@@ -1408,6 +1408,12 @@
     return "viet";
   }
 
+  function wordWord(n) {
+    if (n === 1) return "slovo";
+    if (n >= 2 && n <= 4) return "slová";
+    return "slov";
+  }
+
   function practisedLine(n) {
     if (who !== "mama" && who !== "oco") {
       return "Už " + n + " " + dayWord(n) + " s chorvátčinou.";
@@ -1415,11 +1421,13 @@
     return g("Precvičila", "Precvičil") + " si už " + n + " " + dayWord(n) + ".";
   }
 
-  function learnedLine(n) {
+  function learnedLine(n, w) {
+    var what = n + " " + phraseWord(n);
+    if (w > 0) what += " a " + w + " " + wordWord(w);
     if (who !== "mama" && who !== "oco") {
-      return n + " " + phraseWord(n) + " za tebou.";
+      return what + " za tebou.";
     }
-    return g("Naučila", "Naučil") + " si sa " + n + " " + phraseWord(n) + ".";
+    return g("Naučila", "Naučil") + " si sa " + what + ".";
   }
 
   function milestoneCopy(n) {
@@ -1568,7 +1576,7 @@
         escapeHtml(practisedLine(practisedCount())) +
         "</p>" +
         '<p class="stat-line">' +
-        escapeHtml(learnedLine(phrasesLearned())) +
+        escapeHtml(learnedLine(phrasesLearned(), Object.keys(state.words || {}).length)) +
         "</p>" +
         '<div class="card-action"><button type="button" class="btn btn-replay" id="replay">Zopakuj dnešok</button></div>';
     } else if (card.type === "milestone") {
