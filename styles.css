@@ -120,10 +120,12 @@ body {
 }
 
 .hear-label,
-.review-label {
+.review-label,
+.word-label {
   margin: 0 0 6pt;
   color: var(--muted);
   font-size: max(20pt, 1.18rem);
+  font-weight: 400;
   line-height: 1.25;
   overflow-wrap: normal;
   word-break: normal;
@@ -145,6 +147,24 @@ body {
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   font-size: min(84pt, 28vw);
   line-height: 1;
+}
+
+.card.is-cue .emoji {
+  font-size: 120px;
+  margin-bottom: 4pt;
+}
+
+.card.is-merged .slovak {
+  margin-top: 4pt;
+}
+
+.card.is-merged .card-action,
+.card.is-merged .card-actions {
+  margin-top: 6pt;
+}
+
+.card.is-merged .feedback {
+  margin-top: 4pt;
 }
 
 .croatian,
@@ -338,10 +358,6 @@ body {
   line-height: 1;
 }
 
-.ear-word + .ear-word {
-  margin-top: 8pt;
-}
-
 .done-burst {
   position: relative;
 }
@@ -409,6 +425,7 @@ body {
 .progress-label,
 .hear-label,
 .review-label,
+.word-label,
 .situation,
 .croatian,
 .slovak,

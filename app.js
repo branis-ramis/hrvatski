@@ -1,10 +1,11 @@
 (function () {
   "use strict";
 
-  var MAX_DAY = 3;
+  var MAX_DAY = 30;
   var DAYS_PER_MONTH = 30;
-  var MAX_CARDS = 8;
-  var REVIEW_DAYS = [1, 3, 7, 14, 30];
+  var MAX_CARDS = 12;
+  var REVIEW_DAYS = [2, 7, 30];
+  var WORD_REVIEW_DAYS = [2, 7, 30];
   var MILESTONES = [3, 7, 14, 30];
   var STORE_KEY = "hrvatski-v1";
   var WHO_KEY = "hrvatski-who";
@@ -26,8 +27,8 @@
     window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
   var phrases = [];
+  var words = [];
   var situations = {};
-  var ears = [];
   var state = null;
   var cards = [];
   var index = 0;
@@ -49,7 +50,9 @@
   var player = null;
   var audioUnlocked = false;
   var audioMissing = false;
-  var playQueue = [];
+  var filePlayed = false;
+  var fileFailed = false;
+  var synthesisFailed = false;
   var SILENT_MP3 =
     "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAA" +
     "AAAAAEluZm8AAAAPAAAACAAAAYYAiIiIiIiIiIiIiIiImZmZmZmZmZmZmZmZqqqqqqqqqqqq" +
@@ -87,10 +90,6 @@
     return /[?&]preview=hear(?:&|$)/.test(location.search);
   }
 
-  function previewEar() {
-    return /[?&]preview=ear(?:&|$)/.test(location.search);
-  }
-
   function whoReset() {
     return /[?&]who=reset(?:&|$)/.test(location.search);
   }
@@ -119,6 +118,16 @@
   function audioFilesEnabled() {
     var cfg = window.HRVATSKI_CONFIG || {};
     return cfg.AUDIO_FILES === true;
+  }
+
+  function wordsEnabled() {
+    var cfg = window.HRVATSKI_CONFIG || {};
+    return cfg.WORDS === true;
+  }
+
+  function firstInterval(days) {
+    if (days && days.length && days[0] > 0) return days[0];
+    return 1;
   }
 
   function loadWho() {
@@ -162,6 +171,7 @@
       sessionCards: [],
       results: {},
       phrases: {},
+      words: {},
       practised: [],
       milestonesSeen: {},
       finishedDates: {}
@@ -180,6 +190,7 @@
     if (!parsed || typeof parsed !== "object") return emptyState();
     if (!parsed.firstOpen) parsed.firstOpen = todayStamp();
     if (!parsed.phrases) parsed.phrases = {};
+    if (!parsed.words) parsed.words = {};
     if (!parsed.results) parsed.results = {};
     if (!parsed.sessionCards) parsed.sessionCards = [];
     if (!parsed.practised) parsed.practised = [];
@@ -213,10 +224,10 @@
     return null;
   }
 
-  function earById(id) {
+  function wordById(id) {
     var i;
-    for (i = 0; i < ears.length; i++) {
-      if (ears[i].id === id) return ears[i];
+    for (i = 0; i < words.length; i++) {
+      if (words[i].id === id) return words[i];
     }
     return null;
   }
@@ -317,8 +328,21 @@
     fitLayout();
   }
 
+  function synthesisUnavailable() {
+    if (!synthesisSupported()) return true;
+    if (voicesReady && !croatianVoice) return true;
+    return synthesisFailed;
+  }
+
   function phraseNotice() {
-    if (audioFilesEnabled() && !audioMissing) return "";
+    if (audioFilesEnabled()) {
+      if (filePlayed || !fileFailed) return "";
+      if (!synthesisUnavailable()) return "";
+      if (!synthesisSupported()) {
+        return "Hlas sa tu nedá prehrať. Vetu si môžeš prečítať.";
+      }
+      return "Chorvátsky hlas tu nie je. Vetu si môžeš prečítať.";
+    }
     if (!synthesisSupported()) {
       return "Hlas sa tu nedá prehrať. Vetu si môžeš prečítať.";
     }
@@ -341,23 +365,18 @@
 
   function currentPhrase() {
     var card = currentCard();
-    if (!card || !card.phraseId) return null;
-    return phraseById(card.phraseId);
-  }
-
-  function currentEar() {
-    var card = currentCard();
-    if (!card || card.type !== "ear") return null;
-    return earById(card.earId);
+    if (!card) return null;
+    if (card.phraseId) return phraseById(card.phraseId);
+    if (card.wordId) return wordById(card.wordId);
+    return null;
   }
 
   function refreshNotices() {
     var card = currentCard();
     if (listening || !card) return;
-    if (card.type === "phrase" || card.type === "hear" || card.type === "ear") {
-      showNotice(phraseNotice());
-    } else if (card.type === "say") showNotice(sayNotice());
-    else showNotice("");
+    if (card.type === "phrase" || card.type === "word" || card.type === "hear") {
+      showNotice(phraseNotice() || (card.type === "word" || card.type === "phrase" ? sayNotice() : ""));
+    } else showNotice("");
   }
 
   function refreshVoices() {
@@ -386,23 +405,6 @@
     return "./audio/" + monthFolderFor(id) + "/" + id + (slow ? "-slow" : "") + ".mp3";
   }
 
-  function earSlug(word) {
-    return String(word || "")
-      .toLowerCase()
-      .replace(/č/g, "c")
-      .replace(/ć/g, "c")
-      .replace(/đ/g, "dj")
-      .replace(/š/g, "s")
-      .replace(/ž/g, "z")
-      .replace(/[^a-z0-9\s-]/g, "")
-      .trim()
-      .replace(/\s+/g, "-");
-  }
-
-  function earAudioUrl(word, slow) {
-    return "./audio/ear/" + earSlug(word) + (slow ? "-slow" : "") + ".mp3";
-  }
-
   function getPlayer() {
     if (player) return player;
     player = document.createElement("audio");
@@ -414,7 +416,6 @@
 
   function stopPlayback() {
     speakToken += 1;
-    playQueue = [];
     if (player) {
       try {
         player.pause();
@@ -457,6 +458,7 @@
     var token;
     var started = false;
     if (!synthesisSupported()) {
+      synthesisFailed = true;
       refreshNotices();
       if (onDone) onDone();
       return;
@@ -473,6 +475,8 @@
     utterance.onstart = function () {
       started = true;
       autoplayPending = false;
+      synthesisFailed = false;
+      refreshNotices();
     };
     utterance.onend = function () {
       if (token !== speakToken) return;
@@ -483,6 +487,7 @@
       if (token !== speakToken) return;
       if (code === "interrupted" || code === "canceled") return;
       if (!fromGesture) autoplayPending = true;
+      synthesisFailed = true;
       refreshNotices();
       if (onDone) onDone();
     };
@@ -495,48 +500,6 @@
     }
   }
 
-  function speakSequence(parts, fromGesture) {
-    var i = 0;
-    var token;
-    if (!synthesisSupported() || !parts.length) {
-      refreshNotices();
-      return;
-    }
-    try {
-      window.speechSynthesis.cancel();
-    } catch (e) {}
-    token = speakToken;
-    function next() {
-      var utterance;
-      if (token !== speakToken || i >= parts.length) return;
-      utterance = new SpeechSynthesisUtterance(parts[i].text);
-      utterance.lang = "hr-HR";
-      utterance.rate = parts[i].rate;
-      if (croatianVoice) utterance.voice = croatianVoice;
-      lastRate = parts[i].rate;
-      i += 1;
-      utterance.onend = next;
-      utterance.onerror = function (event) {
-        var code = event && event.error;
-        if (token !== speakToken) return;
-        if (code === "interrupted" || code === "canceled") return;
-        next();
-      };
-      window.speechSynthesis.speak(utterance);
-    }
-    next();
-    if (!fromGesture) autoplayPending = false;
-  }
-
-  function playNextInQueue(fromGesture) {
-    var item;
-    if (!playQueue.length) return;
-    item = playQueue.shift();
-    playClip(item.url, item.text, item.rate, fromGesture, function () {
-      playNextInQueue(true);
-    });
-  }
-
   function playClip(url, text, rate, fromGesture, onDone) {
     var el = getPlayer();
     var token = speakToken;
@@ -547,6 +510,8 @@
       if (settled || token !== speakToken) return;
       settled = true;
       audioMissing = true;
+      fileFailed = true;
+      filePlayed = false;
       speakCroatian(text, rate, fromGesture, onDone);
       refreshNotices();
     }
@@ -555,6 +520,9 @@
       if (settled || token !== speakToken) return;
       settled = true;
       audioMissing = false;
+      filePlayed = true;
+      fileFailed = false;
+      synthesisFailed = false;
       audioUnlocked = true;
       autoplayPending = false;
       refreshNotices();
@@ -576,6 +544,9 @@
             audioUnlocked = true;
             autoplayPending = false;
             audioMissing = false;
+            filePlayed = true;
+            fileFailed = false;
+            synthesisFailed = false;
             refreshNotices();
           })
           .catch(function (err) {
@@ -598,8 +569,11 @@
     var card = currentCard();
     var slow = rate === SLOW_RATE;
     if (!phrase || !card) return;
-    if (card.type !== "phrase" && card.type !== "say" && card.type !== "hear") return;
+    if (card.type !== "phrase" && card.type !== "word" && card.type !== "hear") return;
     stopPlayback();
+    filePlayed = false;
+    fileFailed = false;
+    synthesisFailed = false;
     if (!audioFilesEnabled()) {
       speakCroatian(phrase.hr, rate, fromGesture);
       return;
@@ -607,51 +581,13 @@
     playClip(phraseAudioUrl(phrase.id, slow), phrase.hr, rate, fromGesture, null);
   }
 
-  function playEar(fromGesture) {
-    var ear = currentEar();
-    var i;
-    var parts = [];
-    if (!ear) return;
-    stopPlayback();
-    if (!audioFilesEnabled()) {
-      for (i = 0; i < ear.words.length; i++) {
-        parts.push({ text: ear.words[i].hr, rate: SLOW_RATE });
-        parts.push({ text: ear.words[i].hr, rate: RATE });
-      }
-      speakSequence(parts, fromGesture);
-      return;
-    }
-    playQueue = [];
-    for (i = 0; i < ear.words.length; i++) {
-      playQueue.push({
-        url: earAudioUrl(ear.words[i].hr, true),
-        text: ear.words[i].hr,
-        rate: SLOW_RATE
-      });
-      playQueue.push({
-        url: earAudioUrl(ear.words[i].hr, false),
-        text: ear.words[i].hr,
-        rate: RATE
-      });
-    }
-    playNextInQueue(fromGesture);
-  }
-
   function cardAudioUrls() {
     var card = currentCard();
     var phrase = currentPhrase();
-    var ear = currentEar();
     var urls = [];
-    var i;
-    if (phrase && card && (card.type === "phrase" || card.type === "say" || card.type === "hear")) {
+    if (phrase && card && (card.type === "phrase" || card.type === "word" || card.type === "hear")) {
       urls.push(phraseAudioUrl(phrase.id, false));
       urls.push(phraseAudioUrl(phrase.id, true));
-    }
-    if (ear) {
-      for (i = 0; i < ear.words.length; i++) {
-        urls.push(earAudioUrl(ear.words[i].hr, false));
-        urls.push(earAudioUrl(ear.words[i].hr, true));
-      }
     }
     return urls;
   }
@@ -683,7 +619,6 @@
     var urls = [];
     var seen = {};
     var i;
-    var j;
     function add(url) {
       if (!url || seen[url]) return;
       seen[url] = true;
@@ -694,14 +629,9 @@
         add(phraseAudioUrl(cards[i].phraseId, false));
         add(phraseAudioUrl(cards[i].phraseId, true));
       }
-      if (cards[i].earId) {
-        var ear = earById(cards[i].earId);
-        if (ear) {
-          for (j = 0; j < ear.words.length; j++) {
-            add(earAudioUrl(ear.words[j].hr, false));
-            add(earAudioUrl(ear.words[j].hr, true));
-          }
-        }
+      if (cards[i].wordId) {
+        add(phraseAudioUrl(cards[i].wordId, false));
+        add(phraseAudioUrl(cards[i].wordId, true));
       }
     }
     for (i = 0; i < phrases.length; i++) {
@@ -710,13 +640,12 @@
         add(phraseAudioUrl(phrases[i].id, true));
       }
     }
-    for (i = day; i <= ahead; i++) {
-      if (i % 7 !== 0) continue;
-      var weekEar = earForDay(i);
-      if (!weekEar) continue;
-      for (j = 0; j < weekEar.words.length; j++) {
-        add(earAudioUrl(weekEar.words[j].hr, false));
-        add(earAudioUrl(weekEar.words[j].hr, true));
+    if (wordsEnabled()) {
+      for (i = 0; i < words.length; i++) {
+        if (words[i].globalDay >= day && words[i].globalDay <= ahead) {
+          add(phraseAudioUrl(words[i].id, false));
+          add(phraseAudioUrl(words[i].id, true));
+        }
       }
     }
     return urls;
@@ -735,7 +664,7 @@
 
   function tryAutoplay() {
     var card = currentCard();
-    if (!card || card.type !== "phrase") return;
+    if (!card || card.review || (card.type !== "phrase" && card.type !== "word")) return;
     autoplayPending = false;
     playPhrase(RATE, false);
   }
@@ -743,7 +672,7 @@
   function playPendingAutoplay(event) {
     var target = event.target;
     var card = currentCard();
-    if (!autoplayPending || !card || card.type !== "phrase") return;
+    if (!autoplayPending || !card || card.review || (card.type !== "phrase" && card.type !== "word")) return;
     if (
       target &&
       target.closest &&
@@ -846,6 +775,9 @@
     if (matched) {
       ok.hidden = false;
       showNotice("");
+      if (currentCard() && (currentCard().type === "word" || (currentCard().type === "phrase" && currentCard().single))) {
+        revealCroatian(false);
+      }
     } else {
       ok.hidden = true;
       showNotice("Skús ešte raz, alebo si vetu ukáž.");
@@ -867,10 +799,16 @@
 
   function showRevealButton() {
     var show = document.getElementById("show");
-    if (show) show.hidden = false;
+    var line = document.getElementById("reveal");
+    if (show && line && line.hidden && !revealed) show.hidden = false;
   }
 
-  function revealCroatian() {
+  function hideRevealButton() {
+    var show = document.getElementById("show");
+    if (show) show.hidden = true;
+  }
+
+  function revealCroatian(play) {
     var phrase = currentPhrase();
     var line = document.getElementById("reveal");
     revealed = true;
@@ -878,7 +816,8 @@
       line.hidden = false;
       line.textContent = phrase.hr;
     }
-    playPhrase(RATE, true);
+    hideRevealButton();
+    if (play !== false) playPhrase(RATE, true);
     fitLayout();
   }
 
@@ -986,36 +925,71 @@
     if (phrase.hear === true) {
       return [{ type: "hear", phraseId: phrase.id, review: false }];
     }
-    return [
-      { type: "phrase", phraseId: phrase.id, review: false },
-      { type: "say", phraseId: phrase.id, review: false }
-    ];
+    return [{ type: "phrase", phraseId: phrase.id, review: false, single: true }];
   }
 
   function reviewCardsFor(phrase) {
     if (phrase.hear === true) {
       return [{ type: "hear", phraseId: phrase.id, review: true }];
     }
-    return [{ type: "say", phraseId: phrase.id, review: true }];
+    return [{ type: "phrase", phraseId: phrase.id, review: true, single: true }];
+  }
+
+  function newWordCards(word) {
+    return [{ type: "word", wordId: word.id, review: false }];
+  }
+
+  function reviewWordCards(word) {
+    return [{ type: "word", wordId: word.id, review: true }];
   }
 
   function isPractice(card) {
     return (
       card &&
       (card.type === "phrase" ||
-        card.type === "say" ||
-        card.type === "hear" ||
-        card.type === "ear")
+        card.type === "word" ||
+        card.type === "hear")
     );
   }
 
-  function earForDay(day) {
-    var week = Math.ceil(day / 7);
-    var i;
-    for (i = 0; i < ears.length; i++) {
-      if (ears[i].week === week) return ears[i];
-    }
-    return null;
+  function reviewRecord(item) {
+    if (item && item.kind === "word") return state.words[item.id];
+    return state.phrases[item.id];
+  }
+
+  function reviewRecent(item) {
+    var record = reviewRecord(item) || {};
+    return record.recent || record.introduced || 0;
+  }
+
+  function sortDue(list) {
+    list.sort(function (a, b) {
+      var left = reviewRecent(a);
+      var right = reviewRecent(b);
+      if (left !== right) return right - left;
+      var leftIntro = (reviewRecord(a) || {}).introduced || 0;
+      var rightIntro = (reviewRecord(b) || {}).introduced || 0;
+      if (leftIntro !== rightIntro) return rightIntro - leftIntro;
+      return a.id < b.id ? -1 : 1;
+    });
+  }
+
+  function isDue(record, day) {
+    return !!(
+      record &&
+      !record.dropped &&
+      !record.done &&
+      record.due != null &&
+      record.introduced < day &&
+      record.due <= day
+    );
+  }
+
+  function dropReview(item) {
+    var record = reviewRecord(item);
+    if (!record) return;
+    record.dropped = true;
+    record.due = null;
   }
 
   function buildPracticeCards(day) {
@@ -1024,7 +998,9 @@
     var built = [];
     var i;
     var group;
-    var ear;
+    var freshWords = [];
+    var dayCursor;
+    var lastFreshDay = 0;
 
     for (i = 0; i < phrases.length; i++) {
       var phrase = phrases[i];
@@ -1035,11 +1011,7 @@
         !record
       ) {
         fresh.push(phrase);
-      } else if (
-        record &&
-        record.introduced < day &&
-        record.due <= day
-      ) {
+      } else if (isDue(record, day)) {
         due.push(phrase);
       }
     }
@@ -1047,28 +1019,53 @@
     fresh.sort(function (a, b) {
       return a.globalDay - b.globalDay;
     });
-    due.sort(function (a, b) {
-      var left = state.phrases[a.id];
-      var right = state.phrases[b.id];
-      if (left.due !== right.due) return left.due - right.due;
-      return left.introduced - right.introduced;
-    });
 
-    function take(list, maker) {
-      while (list.length) {
-        group = maker(list[0]);
-        if (built.length + group.length > MAX_CARDS) break;
-        built = built.concat(group);
-        list.shift();
+    if (wordsEnabled()) {
+      for (i = 0; i < words.length; i++) {
+        var word = words[i];
+        var wordRecord = state.words[word.id];
+        if (word.globalDay <= MAX_DAY && word.globalDay <= day && !wordRecord) {
+          freshWords.push(word);
+        } else if (isDue(wordRecord, day)) {
+          due.push(word);
+        }
+      }
+      freshWords.sort(function (a, b) {
+        if (a.globalDay !== b.globalDay) return a.globalDay - b.globalDay;
+        if ((a.slot || 0) !== (b.slot || 0)) return (a.slot || 0) - (b.slot || 0);
+        return a.id < b.id ? -1 : 1;
+      });
+    }
+
+    sortDue(due);
+
+    for (i = 0; i < fresh.length; i++) {
+      if (fresh[i].globalDay > lastFreshDay) lastFreshDay = fresh[i].globalDay;
+    }
+    for (i = 0; i < freshWords.length; i++) {
+      if (freshWords[i].globalDay > lastFreshDay) lastFreshDay = freshWords[i].globalDay;
+    }
+
+    for (dayCursor = 1; dayCursor <= lastFreshDay; dayCursor++) {
+      for (i = 0; i < fresh.length; i++) {
+        if (fresh[i].globalDay === dayCursor) {
+          built = built.concat(newCardsFor(fresh[i]));
+        }
+      }
+      for (i = 0; i < freshWords.length; i++) {
+        if (freshWords[i].globalDay === dayCursor) {
+          built = built.concat(newWordCards(freshWords[i]));
+        }
       }
     }
 
-    take(fresh, newCardsFor);
-    take(due, reviewCardsFor);
-
-    ear = earForDay(day);
-    if (ear && day % 7 === 0 && built.length < MAX_CARDS) {
-      built.push({ type: "ear", earId: ear.id });
+    for (i = 0; i < due.length; i++) {
+      group = due[i].kind === "word" ? reviewWordCards(due[i]) : reviewCardsFor(due[i]);
+      if (built.length + group.length > MAX_CARDS) {
+        dropReview(due[i]);
+        continue;
+      }
+      built = built.concat(group);
     }
     return built;
   }
@@ -1108,8 +1105,14 @@
     if (state.scheduleApplied) return;
     for (i = 0; i < state.sessionCards.length; i++) {
       card = state.sessionCards[i];
+      if (card.wordId) {
+        if (seen[card.wordId] || card.type !== "word") continue;
+        seen[card.wordId] = true;
+        markWord(card.wordId, day, state.results[card.wordId] || {});
+        continue;
+      }
       if (!card.phraseId || seen[card.phraseId]) continue;
-      if (card.type !== "say" && card.type !== "hear") continue;
+      if (card.type !== "phrase" && card.type !== "hear") continue;
       seen[card.phraseId] = true;
       markPhrase(card.phraseId, day, state.results[card.phraseId] || {});
     }
@@ -1117,27 +1120,45 @@
     saveState();
   }
 
-  function markPhrase(id, day, result) {
-    var record = state.phrases[id];
+  function markItem(store, id, day, result, intervals) {
+    var record = store[id];
     var missed = result.recognitionRan && !result.matched;
-    var nextStep;
     if (!record) {
-      state.phrases[id] = {
+      store[id] = {
         introduced: day,
         step: 0,
-        due: missed ? day + 1 : day + 1
+        due: day + firstInterval(intervals),
+        recent: day
       };
-      if (missed) state.phrases[id].step = 0;
+      if (missed) {
+        store[id].step = 0;
+        store[id].due = day + 1;
+        store[id].recent = day;
+      }
       return;
     }
+    if (record.dropped || record.done) return;
     if (missed) {
       record.step = 0;
       record.due = day + 1;
+      record.recent = day;
       return;
     }
-    nextStep = Math.min((record.step || 0) + 1, REVIEW_DAYS.length - 1);
-    record.step = nextStep;
-    record.due = day + REVIEW_DAYS[nextStep];
+    if ((record.step || 0) >= intervals.length - 1) {
+      record.done = true;
+      record.due = null;
+      return;
+    }
+    record.step = (record.step || 0) + 1;
+    record.due = day + intervals[record.step];
+  }
+
+  function markPhrase(id, day, result) {
+    markItem(state.phrases, id, day, result, REVIEW_DAYS);
+  }
+
+  function markWord(id, day, result) {
+    markItem(state.words, id, day, result, WORD_REVIEW_DAYS);
   }
 
   function markPractised() {
@@ -1315,11 +1336,15 @@
   function fitEmoji() {
     var emojis = document.querySelectorAll(".emoji");
     var size;
-    var floor = ptToPx(44);
+    var floor = 44;
     var i;
     if (!emojis.length) return;
     for (i = 0; i < emojis.length; i++) emojis[i].style.fontSize = "";
     size = parseFloat(getComputedStyle(emojis[0]).fontSize);
+    if (document.querySelector(".card.is-cue")) {
+      size = Math.min(size, 120);
+      for (i = 0; i < emojis.length; i++) emojis[i].style.fontSize = size + "px";
+    }
     while (stage.scrollHeight > stage.clientHeight + 1 && size > floor) {
       size -= 2;
       for (i = 0; i < emojis.length; i++) emojis[i].style.fontSize = size + "px";
@@ -1329,6 +1354,7 @@
   function fitLayout() {
     fitElement(document.querySelector(".hear-label"), 20);
     fitElement(document.querySelector(".review-label"), 20);
+    fitElement(document.querySelector(".word-label"), 20);
     fitElement(document.querySelector(".situation"), 24);
     var croatianLines = document.querySelectorAll(".croatian");
     var slovakLines = document.querySelectorAll(".slovak");
@@ -1416,32 +1442,14 @@
     return "🌳";
   }
 
-  function renderEarWords(ear) {
-    var html = "";
-    var i;
-    for (i = 0; i < ear.words.length; i++) {
-      html +=
-        '<div class="ear-word">' +
-        '<p class="croatian" lang="hr">' +
-        escapeHtml(ear.words[i].emoji) +
-        " " +
-        escapeHtml(ear.words[i].hr) +
-        "</p>" +
-        '<p class="slovak" lang="sk">' +
-        escapeHtml(ear.words[i].sk) +
-        "</p>" +
-        "</div>";
-    }
-    return html;
-  }
-
   function renderCard() {
     var card = currentCard();
     var phrase = currentPhrase();
-    var ear = currentEar();
     var html = '<section class="card';
     if (card && card.type === "done") html += " is-done";
     if (card && card.type === "milestone") html += " is-mile";
+    if (card && (card.type === "word" || card.type === "phrase")) html += " is-merged";
+    if (card && (card.type === "word" || card.type === "phrase" || card.type === "hear")) html += " is-cue";
     html += '"><div class="card-body">';
     stopRecognition(true);
     resetMic();
@@ -1449,6 +1457,9 @@
     autoplayPending = false;
     revealed = false;
     audioMissing = false;
+    filePlayed = false;
+    fileFailed = false;
+    synthesisFailed = false;
 
     if (!card) {
       html += '<p class="welcome-text">Obsah sa nepodarilo načítať.</p>';
@@ -1476,13 +1487,16 @@
         "</ol>";
     } else if (card.type === "phrase" && phrase) {
       html +=
+        (card.review ? '<p class="review-label">Zopakuj si</p>' : "") +
         '<p class="situation">' +
         escapeHtml(situationLabel(phrase)) +
         "</p>" +
         '<p class="emoji" aria-hidden="true">' +
         escapeHtml(phrase.emoji) +
         "</p>" +
-        '<p class="croatian" lang="hr">' +
+        '<p class="croatian" id="reveal" lang="hr"' +
+        (card.review ? " hidden" : "") +
+        ">" +
         escapeHtml(phrase.hr) +
         "</p>" +
         '<p class="slovak" lang="sk">' +
@@ -1492,6 +1506,38 @@
         '<button type="button" class="btn btn-play" id="play">Vypočuť</button>' +
         '<button type="button" class="btn btn-slow" id="slow" aria-label="Pomaly">🐢</button>' +
         "</div>" +
+        '<div class="card-action"><button type="button" class="btn btn-mic" id="mic">Podrž a hovor</button></div>' +
+        '<section class="feedback" id="feedback" hidden aria-live="polite">' +
+        '<p class="feedback-ok" id="feedback-ok" hidden><span class="check" aria-hidden="true">✓</span>Výborne, sedí to!</p>' +
+        "</section>" +
+        (card.review
+          ? '<div class="card-action"><button type="button" class="btn btn-show" id="show">Ukáž</button></div>'
+          : "") +
+        '<p class="notice" id="notice" hidden></p>';
+    } else if (card.type === "word" && phrase) {
+      html +=
+        '<p class="emoji" aria-hidden="true">' +
+        escapeHtml(phrase.emoji) +
+        "</p>" +
+        '<p class="croatian" id="reveal" lang="hr"' +
+        (card.review ? " hidden" : "") +
+        ">" +
+        escapeHtml(phrase.hr) +
+        "</p>" +
+        '<p class="slovak" lang="sk">' +
+        escapeHtml(phrase.sk) +
+        "</p>" +
+        '<div class="card-actions">' +
+        '<button type="button" class="btn btn-play" id="play">Vypočuť</button>' +
+        '<button type="button" class="btn btn-slow" id="slow" aria-label="Pomaly">🐢</button>' +
+        "</div>" +
+        '<div class="card-action"><button type="button" class="btn btn-mic" id="mic">Podrž a hovor</button></div>' +
+        '<section class="feedback" id="feedback" hidden aria-live="polite">' +
+        '<p class="feedback-ok" id="feedback-ok" hidden><span class="check" aria-hidden="true">✓</span>Výborne, sedí to!</p>' +
+        "</section>" +
+        (card.review
+          ? '<div class="card-action"><button type="button" class="btn btn-show" id="show">Ukáž</button></div>'
+          : "") +
         '<p class="notice" id="notice" hidden></p>';
     } else if (card.type === "hear" && phrase) {
       html +=
@@ -1506,28 +1552,6 @@
         '<p class="slovak" lang="sk">' +
         escapeHtml(phrase.sk) +
         "</p>" +
-        '<div class="card-action"><button type="button" class="btn btn-play" id="play">Vypočuť</button></div>' +
-        '<p class="notice" id="notice" hidden></p>';
-    } else if (card.type === "say" && phrase) {
-      html +=
-        (card.review ? '<p class="review-label">Zopakuj si</p>' : "") +
-        '<p class="emoji" aria-hidden="true">' +
-        escapeHtml(phrase.emoji) +
-        "</p>" +
-        '<p class="slovak-main" lang="sk">' +
-        escapeHtml(phrase.sk) +
-        "</p>" +
-        '<div class="card-action"><button type="button" class="btn btn-mic" id="mic">Podrž a hovor</button></div>' +
-        '<section class="feedback" id="feedback" hidden aria-live="polite">' +
-        '<p class="feedback-ok" id="feedback-ok" hidden><span class="check" aria-hidden="true">✓</span>Výborne, sedí to!</p>' +
-        "</section>" +
-        '<p class="croatian" id="reveal" lang="hr" hidden></p>' +
-        '<div class="card-action"><button type="button" class="btn btn-show" id="show">Ukáž</button></div>' +
-        '<p class="notice" id="notice" hidden></p>';
-    } else if (card.type === "ear" && ear) {
-      html +=
-        '<p class="hear-label">Počúvaj a zopakuj</p>' +
-        renderEarWords(ear) +
         '<div class="card-action"><button type="button" class="btn btn-play" id="play">Vypočuť</button></div>' +
         '<p class="notice" id="notice" hidden></p>';
     } else if (card.type === "done") {
@@ -1568,7 +1592,7 @@
 
     document.body.style.background = "";
     document.documentElement.style.background = "";
-    if (phrase && (card.type === "phrase" || card.type === "hear" || card.type === "say")) {
+    if (phrase && (card.type === "phrase" || card.type === "hear") && card.phraseId) {
       document.body.style.background = situationColor(phrase);
       document.documentElement.style.background = situationColor(phrase);
     }
@@ -1577,8 +1601,7 @@
     if (play) {
       play.addEventListener("click", function () {
         autoplayPending = false;
-        if (card && card.type === "ear") playEar(true);
-        else playPhrase(RATE, true);
+        playPhrase(RATE, true);
       });
     }
     var slow = document.getElementById("slow");
@@ -1878,8 +1901,8 @@
     var i;
     var monthNumber;
     phrases = [];
+    words = [];
     situations = {};
-    ears = [];
     for (m = 0; m < months.length; m++) {
       monthNumber = months[m].month || m + 1;
       if (months[m].situations) {
@@ -1887,8 +1910,13 @@
           situations[key] = months[m].situations[key];
         });
       }
-      if (months[m].method && months[m].method.review_days) {
+      if (months[m].method && months[m].method.review_days && months[m].method.review_days.length) {
         REVIEW_DAYS = months[m].method.review_days;
+      }
+      if (months[m].method && months[m].method.word_review_days && months[m].method.word_review_days.length) {
+        WORD_REVIEW_DAYS = months[m].method.word_review_days;
+      } else {
+        WORD_REVIEW_DAYS = REVIEW_DAYS.slice();
       }
       if (months[m].method && months[m].method.max_cards_per_day) {
         MAX_CARDS = months[m].method.max_cards_per_day;
@@ -1907,12 +1935,18 @@
           accept: list[i].accept || []
         });
       }
-      var earList = months[m].ear || [];
-      for (i = 0; i < earList.length; i++) {
-        ears.push({
-          id: earList[i].id,
-          week: earList[i].week,
-          words: earList[i].words || []
+      var wordList = months[m].words || [];
+      for (i = 0; i < wordList.length; i++) {
+        words.push({
+          id: wordList[i].id,
+          day: wordList[i].day,
+          globalDay: (monthNumber - 1) * DAYS_PER_MONTH + wordList[i].day,
+          sk: wordList[i].sk,
+          hr: wordList[i].hr,
+          emoji: wordList[i].emoji,
+          accept: wordList[i].accept || [],
+          slot: wordList[i].slot || 0,
+          kind: "word"
         });
       }
     }
@@ -1952,15 +1986,6 @@
         renderCard();
         return;
       }
-    }
-    if (previewEar() && ears.length) {
-      cards = [
-        { type: "ear", earId: ears[0].id },
-        { type: "done" }
-      ];
-      index = 0;
-      renderCard();
-      return;
     }
       startSession();
       renderCard();
@@ -2056,6 +2081,9 @@
     },
     phrases: function () {
       return phrases;
+    },
+    words: function () {
+      return words;
     },
     who: function () {
       return who;

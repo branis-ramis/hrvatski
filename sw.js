@@ -1,4 +1,4 @@
-var CACHE = "hrvatski-v6";
+var CACHE = "hrvatski-v8";
 var SHELL = [
   "./",
   "./index.html",
@@ -102,7 +102,7 @@ self.addEventListener("message", function (event) {
   var data = event.data || {};
   var urls;
   if (data.type !== "precache-audio" || !data.urls || !data.urls.length) return;
-  urls = data.urls.slice(0, 40);
+  urls = data.urls.slice(0, 80);
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
       return Promise.all(
