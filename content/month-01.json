@@ -1,0 +1,634 @@
+{
+  "month": 1,
+  "theme": {
+    "sk": "Prvé kroky",
+    "hr": "Prvi koraci",
+    "en": "First steps: survival basics"
+  },
+  "situations": {
+    "greetings": {
+      "sk": "Pozdravy",
+      "hr": "Pozdravi",
+      "color": "#FBE8C8"
+    },
+    "cafe": {
+      "sk": "Kaviareň",
+      "hr": "Kafić",
+      "color": "#EFE0D3"
+    },
+    "shop": {
+      "sk": "Obchod",
+      "hr": "Trgovina",
+      "color": "#E1EFD9"
+    },
+    "post_office": {
+      "sk": "Pošta",
+      "hr": "Pošta",
+      "color": "#FBE3DC"
+    },
+    "doctor": {
+      "sk": "Lekár",
+      "hr": "Liječnik",
+      "color": "#DCEAF5"
+    },
+    "bus": {
+      "sk": "Autobus",
+      "hr": "Autobus",
+      "color": "#E6E1F3"
+    }
+  },
+  "phrases": [
+    {
+      "id": "m01-001",
+      "day": 1,
+      "situation": "greetings",
+      "sk": "Dobrý deň.",
+      "hr": "Dobar dan.",
+      "emoji": "👋"
+    },
+    {
+      "id": "m01-002",
+      "day": 1,
+      "situation": "greetings",
+      "sk": "Ďakujem pekne.",
+      "hr": "Hvala lijepa.",
+      "emoji": "🙏",
+      "accept": [
+        "Hvala lipa.",
+        "Hvala."
+      ]
+    },
+    {
+      "id": "m01-003",
+      "day": 2,
+      "situation": "cafe",
+      "sk": "Jednu kávu, prosím.",
+      "hr": "Jednu kavu, molim.",
+      "emoji": "☕",
+      "accept": [
+        "Jednu kavu molim",
+        "Kavu, molim."
+      ]
+    },
+    {
+      "id": "m01-004",
+      "day": 2,
+      "situation": "shop",
+      "sk": "Koľko to stojí?",
+      "hr": "Koliko to košta?",
+      "emoji": "💶"
+    },
+    {
+      "id": "m01-005",
+      "day": 3,
+      "situation": "greetings",
+      "sk": "Áno, prosím.",
+      "hr": "Da, molim.",
+      "emoji": "🙆"
+    },
+    {
+      "id": "m01-006",
+      "day": 3,
+      "situation": "greetings",
+      "sk": "Dovidenia, ďakujem.",
+      "hr": "Doviđenja, hvala.",
+      "emoji": "🚶"
+    },
+    {
+      "id": "m01-007",
+      "day": 4,
+      "situation": "shop",
+      "sk": "Chlieb, prosím.",
+      "hr": "Kruh, molim.",
+      "emoji": "🍞"
+    },
+    {
+      "id": "m01-008",
+      "day": 4,
+      "situation": "greetings",
+      "sk": "Prepáčte, prosím vás.",
+      "hr": "Oprostite, molim vas.",
+      "emoji": "🙇"
+    },
+    {
+      "id": "m01-009",
+      "day": 5,
+      "situation": "cafe",
+      "sk": "Čo si prajete?",
+      "hr": "Što želite?",
+      "emoji": "💁",
+      "hear": true
+    },
+    {
+      "id": "m01-010",
+      "day": 5,
+      "situation": "shop",
+      "sk": "Tašku, prosím.",
+      "hr": "Vrećicu, molim.",
+      "emoji": "🛍️"
+    },
+    {
+      "id": "m01-011",
+      "day": 6,
+      "situation": "greetings",
+      "sk": "Dobré ráno.",
+      "hr": "Dobro jutro.",
+      "emoji": "🌅"
+    },
+    {
+      "id": "m01-012",
+      "day": 6,
+      "situation": "bus",
+      "sk": "Kde je zastávka?",
+      "hr": "Gdje je stanica?",
+      "emoji": "🚏"
+    },
+    {
+      "id": "m01-013",
+      "day": 7,
+      "situation": "greetings",
+      "sk": "Dobrý večer.",
+      "hr": "Dobra večer.",
+      "emoji": "🌆"
+    },
+    {
+      "id": "m01-014",
+      "day": 7,
+      "situation": "doctor",
+      "sk": "Bolí ma hlava.",
+      "hr": "Boli me glava.",
+      "emoji": "🤕"
+    },
+    {
+      "id": "m01-015",
+      "day": 8,
+      "situation": "cafe",
+      "sk": "Vodu, prosím.",
+      "hr": "Vodu, molim.",
+      "emoji": "💧"
+    },
+    {
+      "id": "m01-016",
+      "day": 8,
+      "situation": "post_office",
+      "sk": "Jednu známku, prosím.",
+      "hr": "Jednu marku, molim.",
+      "emoji": "✉️"
+    },
+    {
+      "id": "m01-017",
+      "day": 9,
+      "situation": "greetings",
+      "sk": "Ako sa máte?",
+      "hr": "Kako ste?",
+      "emoji": "🙂",
+      "accept": [
+        "Kako ste vi?"
+      ]
+    },
+    {
+      "id": "m01-018",
+      "day": 9,
+      "situation": "shop",
+      "sk": "Môžem kartou?",
+      "hr": "Može karticom?",
+      "emoji": "💳",
+      "accept": [
+        "Mogu li karticom?",
+        "Mogu platiti karticom?"
+      ]
+    },
+    {
+      "id": "m01-019",
+      "day": 10,
+      "situation": "greetings",
+      "sk": "Dobre, ďakujem.",
+      "hr": "Dobro, hvala.",
+      "emoji": "👍"
+    },
+    {
+      "id": "m01-020",
+      "day": 10,
+      "situation": "doctor",
+      "sk": "Nie je mi dobre.",
+      "hr": "Nije mi dobro.",
+      "emoji": "🤒"
+    },
+    {
+      "id": "m01-021",
+      "day": 11,
+      "situation": "cafe",
+      "sk": "Účet, prosím.",
+      "hr": "Račun, molim.",
+      "emoji": "🧾"
+    },
+    {
+      "id": "m01-022",
+      "day": 11,
+      "situation": "bus",
+      "sk": "Jeden lístok, prosím.",
+      "hr": "Jednu kartu, molim.",
+      "emoji": "🎫"
+    },
+    {
+      "id": "m01-023",
+      "day": 12,
+      "situation": "post_office",
+      "sk": "Idem si po balík.",
+      "hr": "Trebam podići paket.",
+      "emoji": "📦",
+      "accept": [
+        "Trebam preuzeti paket."
+      ]
+    },
+    {
+      "id": "m01-024",
+      "day": 12,
+      "situation": "shop",
+      "sk": "Platím v hotovosti.",
+      "hr": "Plaćam gotovinom.",
+      "emoji": "💰",
+      "accept": [
+        "Plaćam keš."
+      ]
+    },
+    {
+      "id": "m01-025",
+      "day": 13,
+      "situation": "greetings",
+      "sk": "Nerozumiem, prepáčte.",
+      "hr": "Ne razumijem, oprostite.",
+      "emoji": "❓"
+    },
+    {
+      "id": "m01-026",
+      "day": 13,
+      "situation": "doctor",
+      "sk": "Bolí ma hrdlo.",
+      "hr": "Boli me grlo.",
+      "emoji": "😷"
+    },
+    {
+      "id": "m01-027",
+      "day": 14,
+      "situation": "cafe",
+      "sk": "Kávu s mliekom, prosím.",
+      "hr": "Kavu s mlijekom, molim.",
+      "emoji": "🥛"
+    },
+    {
+      "id": "m01-028",
+      "day": 14,
+      "situation": "bus",
+      "sk": "Kedy ide autobus?",
+      "hr": "Kada ide autobus?",
+      "emoji": "🚌"
+    },
+    {
+      "id": "m01-029",
+      "day": 15,
+      "situation": "shop",
+      "sk": "Kde je mlieko?",
+      "hr": "Gdje je mlijeko?",
+      "emoji": "🛒"
+    },
+    {
+      "id": "m01-030",
+      "day": 15,
+      "situation": "post_office",
+      "sk": "Potrebujem poslať list.",
+      "hr": "Trebam poslati pismo.",
+      "emoji": "📮"
+    },
+    {
+      "id": "m01-031",
+      "day": 16,
+      "situation": "greetings",
+      "sk": "Pomaly, prosím.",
+      "hr": "Polako, molim.",
+      "emoji": "🐢"
+    },
+    {
+      "id": "m01-032",
+      "day": 16,
+      "situation": "doctor",
+      "sk": "Kde je lekáreň?",
+      "hr": "Gdje je ljekarna?",
+      "emoji": "🏥"
+    },
+    {
+      "id": "m01-033",
+      "day": 17,
+      "situation": "cafe",
+      "sk": "Je tu voľno?",
+      "hr": "Je li slobodno?",
+      "emoji": "🪑"
+    },
+    {
+      "id": "m01-034",
+      "day": 17,
+      "situation": "shop",
+      "sk": "Ešte niečo?",
+      "hr": "Još nešto?",
+      "emoji": "➕",
+      "hear": true
+    },
+    {
+      "id": "m01-035",
+      "day": 18,
+      "situation": "bus",
+      "sk": "Do centra, prosím.",
+      "hr": "Do centra, molim.",
+      "emoji": "🏙️"
+    },
+    {
+      "id": "m01-036",
+      "day": 18,
+      "situation": "post_office",
+      "sk": "Mám oznámenie o balíku.",
+      "hr": "Imam obavijest za paket.",
+      "emoji": "📄"
+    },
+    {
+      "id": "m01-037",
+      "day": 19,
+      "situation": "greetings",
+      "sk": "Dobrú noc.",
+      "hr": "Laku noć.",
+      "emoji": "🌙"
+    },
+    {
+      "id": "m01-038",
+      "day": 19,
+      "situation": "doctor",
+      "sk": "Bolí ma brucho.",
+      "hr": "Boli me trbuh.",
+      "emoji": "🤢"
+    },
+    {
+      "id": "m01-039",
+      "day": 20,
+      "situation": "shop",
+      "sk": "Jeden kilogram, prosím.",
+      "hr": "Jedan kilogram, molim.",
+      "emoji": "⚖️",
+      "accept": [
+        "Jednu kilu, molim.",
+        "Kilu, molim.",
+        "Kilo, molim."
+      ]
+    },
+    {
+      "id": "m01-040",
+      "day": 20,
+      "situation": "cafe",
+      "sk": "Bez cukru, prosím.",
+      "hr": "Bez šećera, molim.",
+      "emoji": "🍬"
+    },
+    {
+      "id": "m01-041",
+      "day": 21,
+      "situation": "post_office",
+      "sk": "Tu je môj občiansky preukaz.",
+      "hr": "Evo moje osobne iskaznice.",
+      "emoji": "🆔"
+    },
+    {
+      "id": "m01-042",
+      "day": 21,
+      "situation": "bus",
+      "sk": "Kde mám vystúpiť?",
+      "hr": "Gdje trebam izaći?",
+      "emoji": "🚪"
+    },
+    {
+      "id": "m01-043",
+      "day": 22,
+      "situation": "greetings",
+      "sk": "Nie, ďakujem.",
+      "hr": "Ne, hvala.",
+      "emoji": "🙅"
+    },
+    {
+      "id": "m01-044",
+      "day": 22,
+      "situation": "doctor",
+      "sk": "Mám teplotu.",
+      "hr": "Imam temperaturu.",
+      "emoji": "🌡️"
+    },
+    {
+      "id": "m01-045",
+      "day": 23,
+      "situation": "shop",
+      "sk": "To je všetko, ďakujem.",
+      "hr": "To je sve, hvala.",
+      "emoji": "✅"
+    },
+    {
+      "id": "m01-046",
+      "day": 23,
+      "situation": "cafe",
+      "sk": "Ešte jednu kávu, prosím.",
+      "hr": "Još jednu kavu, molim.",
+      "emoji": "🔁"
+    },
+    {
+      "id": "m01-047",
+      "day": 24,
+      "situation": "post_office",
+      "sk": "Ďalší, prosím.",
+      "hr": "Sljedeći, molim.",
+      "emoji": "🔔",
+      "hear": true
+    },
+    {
+      "id": "m01-048",
+      "day": 24,
+      "situation": "doctor",
+      "sk": "Mám recept.",
+      "hr": "Imam recept.",
+      "emoji": "📝"
+    },
+    {
+      "id": "m01-049",
+      "day": 25,
+      "situation": "bus",
+      "sk": "Je toto miesto voľné?",
+      "hr": "Je li ovo mjesto slobodno?",
+      "emoji": "💺"
+    },
+    {
+      "id": "m01-050",
+      "day": 25,
+      "situation": "shop",
+      "sk": "Je to čerstvé?",
+      "hr": "Je li ovo svježe?",
+      "emoji": "🥬"
+    },
+    {
+      "id": "m01-051",
+      "day": 26,
+      "situation": "bus",
+      "sk": "Kam ide tento autobus?",
+      "hr": "Kamo ide ovaj autobus?",
+      "emoji": "➡️"
+    },
+    {
+      "id": "m01-052",
+      "day": 26,
+      "situation": "doctor",
+      "sk": "Potrebujem lekára.",
+      "hr": "Trebam liječnika.",
+      "emoji": "🩺"
+    },
+    {
+      "id": "m01-053",
+      "day": 27,
+      "situation": "cafe",
+      "sk": "Jeden čaj, prosím.",
+      "hr": "Jedan čaj, molim.",
+      "emoji": "🍵"
+    },
+    {
+      "id": "m01-054",
+      "day": 27,
+      "situation": "post_office",
+      "sk": "Doporučený list, prosím.",
+      "hr": "Preporučeno pismo, molim.",
+      "emoji": "📨"
+    },
+    {
+      "id": "m01-055",
+      "day": 28,
+      "situation": "bus",
+      "sk": "Mešká autobus?",
+      "hr": "Kasni li autobus?",
+      "emoji": "⏱️"
+    },
+    {
+      "id": "m01-056",
+      "day": 28,
+      "situation": "shop",
+      "sk": "Kde je pokladňa?",
+      "hr": "Gdje je blagajna?",
+      "emoji": "🏪"
+    },
+    {
+      "id": "m01-057",
+      "day": 29,
+      "situation": "post_office",
+      "sk": "Podpíšte sa tu, prosím.",
+      "hr": "Potpišite ovdje, molim.",
+      "emoji": "🖊️",
+      "hear": true
+    },
+    {
+      "id": "m01-058",
+      "day": 29,
+      "situation": "doctor",
+      "sk": "Užívam lieky.",
+      "hr": "Uzimam lijekove.",
+      "emoji": "💊"
+    },
+    {
+      "id": "m01-059",
+      "day": 30,
+      "situation": "post_office",
+      "sk": "Do zahraničia, prosím.",
+      "hr": "U inozemstvo, molim.",
+      "emoji": "🌍"
+    },
+    {
+      "id": "m01-060",
+      "day": 30,
+      "situation": "bus",
+      "sk": "Je to správny autobus?",
+      "hr": "Je li ovo pravi autobus?",
+      "emoji": "🤔"
+    }
+  ],
+  "ear": [
+    {
+      "id": "m01-ear-1",
+      "week": 1,
+      "sound": "ć",
+      "words": [
+        {
+          "hr": "kuća",
+          "sk": "dom",
+          "emoji": "🏠"
+        },
+        {
+          "hr": "noć",
+          "sk": "noc",
+          "emoji": "🌙"
+        }
+      ]
+    },
+    {
+      "id": "m01-ear-2",
+      "week": 2,
+      "sound": "ije",
+      "words": [
+        {
+          "hr": "mlijeko",
+          "sk": "mlieko",
+          "emoji": "🥛"
+        },
+        {
+          "hr": "lijepo",
+          "sk": "pekne",
+          "emoji": "🌸"
+        }
+      ]
+    },
+    {
+      "id": "m01-ear-3",
+      "week": 3,
+      "sound": "đ",
+      "words": [
+        {
+          "hr": "Doviđenja",
+          "sk": "Dovidenia",
+          "emoji": "🚶"
+        },
+        {
+          "hr": "đak",
+          "sk": "žiak",
+          "emoji": "🎒"
+        }
+      ]
+    },
+    {
+      "id": "m01-ear-4",
+      "week": 4,
+      "sound": "č",
+      "words": [
+        {
+          "hr": "čaj",
+          "sk": "čaj",
+          "emoji": "🍵"
+        },
+        {
+          "hr": "račun",
+          "sk": "účet",
+          "emoji": "🧾"
+        }
+      ]
+    }
+  ],
+  "method": {
+    "review_days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ],
+    "missed_returns_next_day": true,
+    "max_cards_per_day": 8
+  },
+  "ear_card": "listen and repeat: each word played slowly then normally, correct spellings only, no score"
+}
