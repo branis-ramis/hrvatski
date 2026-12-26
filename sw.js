@@ -1,4 +1,4 @@
-var CACHE = "hrvatski-v5";
+var CACHE = "hrvatski-v6";
 var SHELL = [
   "./",
   "./index.html",
@@ -46,6 +46,10 @@ function isConfigRequest(url) {
   return /\/config\.js$/i.test(url.pathname);
 }
 
+function isAudioRequest(url) {
+  return url.pathname.indexOf("/audio/") !== -1 && /\.mp3$/i.test(url.pathname);
+}
+
 function networkFirst(request) {
   return fetch(request).then(function (response) {
     if (response && response.ok) {
@@ -87,5 +91,33 @@ self.addEventListener("fetch", function (event) {
     event.respondWith(networkFirst(request));
     return;
   }
+  if (isAudioRequest(url)) {
+    event.respondWith(cacheFirst(request));
+    return;
+  }
   event.respondWith(cacheFirst(request));
+});
+
+self.addEventListener("message", function (event) {
+  var data = event.data || {};
+  var urls;
+  if (data.type !== "precache-audio" || !data.urls || !data.urls.length) return;
+  urls = data.urls.slice(0, 40);
+  event.waitUntil(
+    caches.open(CACHE).then(function (cache) {
+      return Promise.all(
+        urls.map(function (url) {
+          return cache.match(url).then(function (cached) {
+            if (cached) return null;
+            return fetch(url).then(function (response) {
+              if (response && response.ok) return cache.put(url, response);
+              return null;
+            }).catch(function () {
+              return null;
+            });
+          });
+        })
+      );
+    })
+  );
 });

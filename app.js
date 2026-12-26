@@ -46,6 +46,20 @@
   var loadError = "";
   var who = "";
   var flushBusy = false;
+  var player = null;
+  var audioUnlocked = false;
+  var audioMissing = false;
+  var playQueue = [];
+  var SILENT_MP3 =
+    "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAA" +
+    "AAAAAEluZm8AAAAPAAAACAAAAYYAiIiIiIiIiIiIiIiImZmZmZmZmZmZmZmZqqqqqqqqqqqq" +
+    "qqqqqru7u7u7u7u7u7u7u8zMzMzMzMzMzMzMzMzd3d3d3d3d3d3d3d3u7u7u7u7u7u7u7u7u" +
+    "////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQC1AAAAAAAAAGGL7FozgAA" +
+    "AAAAAAAAAAAAAAD/8xDEAAAAA0gAAAAATEFNRTMuMTAwVVVVVf/zEMQNAAADSAAAAABVVVVV" +
+    "VVVVVVVVVVVV//MQxBoAAANIAAAAAFVVVVVVVVVVVVVVVVX/8xDEJwAAA0gAAAAAVVVVVVVV" +
+    "VVVVVVVVVf/zEMQ0AAADSAAAAABVVVVVVVVVVVVVVVVV//MQxEEAAANIAAAAAFVVVVVVVVVV" +
+    "VVVVVVX/8xDETgAAA0gAAAAAVVVVVVVVVVVVVVVVVf/zEMRbAAADSAAAAABVVVVVVVVVVVVV" +
+    "VVVV";
 
   function todayStamp() {
     var now = new Date();
@@ -102,6 +116,11 @@
     return String(cfg.ENDPOINT || "").replace(/\/+$/, "");
   }
 
+  function audioFilesEnabled() {
+    var cfg = window.HRVATSKI_CONFIG || {};
+    return cfg.AUDIO_FILES === true;
+  }
+
   function loadWho() {
     try {
       var value = localStorage.getItem(WHO_KEY);
@@ -122,6 +141,12 @@
     try {
       localStorage.removeItem(WHO_KEY);
     } catch (e) {}
+  }
+
+  function g(fem, masc, neutral) {
+    if (who === "mama") return fem;
+    if (who === "oco") return masc;
+    return neutral != null ? neutral : fem;
   }
 
   function emptyState() {
@@ -293,18 +318,19 @@
   }
 
   function phraseNotice() {
+    if (audioFilesEnabled() && !audioMissing) return "";
     if (!synthesisSupported()) {
-      return "Prehrávanie hlasu na tomto zariadení nie je dostupné. Vetu si môžete prečítať.";
+      return "Hlas sa tu nedá prehrať. Vetu si môžeš prečítať.";
     }
     if (voicesReady && !croatianVoice) {
-      return "Chorvátsky hlas tu nie je. Vetu si môžete prečítať.";
+      return "Chorvátsky hlas tu nie je. Vetu si môžeš prečítať.";
     }
     return "";
   }
 
   function sayNotice() {
     if (!recognitionSupported()) {
-      return "Rozpoznávanie reči na tomto zariadení nie je dostupné. Vetu si môžete zopakovať nahlas aj bez kontroly.";
+      return "Rozpoznávanie reči tu nie je. Vetu si môžeš zopakovať nahlas aj bez kontroly.";
     }
     return "";
   }
@@ -349,12 +375,90 @@
     refreshNotices();
   }
 
-  function speakCroatian(text, rate, fromGesture) {
+  function monthFolderFor(id) {
+    var match = /^m(\d+)/i.exec(String(id || ""));
+    var num = match ? match[1] : "01";
+    while (num.length < 2) num = "0" + num;
+    return "month-" + num;
+  }
+
+  function phraseAudioUrl(id, slow) {
+    return "./audio/" + monthFolderFor(id) + "/" + id + (slow ? "-slow" : "") + ".mp3";
+  }
+
+  function earSlug(word) {
+    return String(word || "")
+      .toLowerCase()
+      .replace(/č/g, "c")
+      .replace(/ć/g, "c")
+      .replace(/đ/g, "dj")
+      .replace(/š/g, "s")
+      .replace(/ž/g, "z")
+      .replace(/[^a-z0-9\s-]/g, "")
+      .trim()
+      .replace(/\s+/g, "-");
+  }
+
+  function earAudioUrl(word, slow) {
+    return "./audio/ear/" + earSlug(word) + (slow ? "-slow" : "") + ".mp3";
+  }
+
+  function getPlayer() {
+    if (player) return player;
+    player = document.createElement("audio");
+    player.setAttribute("playsinline", "true");
+    player.setAttribute("webkit-playsinline", "true");
+    player.preload = "auto";
+    return player;
+  }
+
+  function stopPlayback() {
+    speakToken += 1;
+    playQueue = [];
+    if (player) {
+      try {
+        player.pause();
+      } catch (e) {}
+      player.onended = null;
+      player.onerror = null;
+    }
+    if (synthesisSupported()) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch (e) {}
+    }
+  }
+
+  function unlockAudio() {
+    var el;
+    var attempt;
+    if (!audioFilesEnabled() || audioUnlocked) return;
+    el = getPlayer();
+    try {
+      el.src = SILENT_MP3;
+      attempt = el.play();
+      if (attempt && attempt.then) {
+        attempt
+          .then(function () {
+            audioUnlocked = true;
+            try {
+              el.pause();
+            } catch (e) {}
+          })
+          .catch(function () {});
+      } else {
+        audioUnlocked = true;
+      }
+    } catch (e) {}
+  }
+
+  function speakCroatian(text, rate, fromGesture, onDone) {
     var utterance;
     var token;
     var started = false;
     if (!synthesisSupported()) {
       refreshNotices();
+      if (onDone) onDone();
       return;
     }
     try {
@@ -365,16 +469,22 @@
     utterance.lang = "hr-HR";
     utterance.rate = lastRate;
     if (croatianVoice) utterance.voice = croatianVoice;
-    token = ++speakToken;
+    token = speakToken;
     utterance.onstart = function () {
       started = true;
       autoplayPending = false;
+    };
+    utterance.onend = function () {
+      if (token !== speakToken) return;
+      if (onDone) onDone();
     };
     utterance.onerror = function (event) {
       var code = event && event.error;
       if (token !== speakToken) return;
       if (code === "interrupted" || code === "canceled") return;
       if (!fromGesture) autoplayPending = true;
+      refreshNotices();
+      if (onDone) onDone();
     };
     window.speechSynthesis.speak(utterance);
     if (!fromGesture) {
@@ -395,7 +505,7 @@
     try {
       window.speechSynthesis.cancel();
     } catch (e) {}
-    token = ++speakToken;
+    token = speakToken;
     function next() {
       var utterance;
       if (token !== speakToken || i >= parts.length) return;
@@ -418,24 +528,209 @@
     if (!fromGesture) autoplayPending = false;
   }
 
+  function playNextInQueue(fromGesture) {
+    var item;
+    if (!playQueue.length) return;
+    item = playQueue.shift();
+    playClip(item.url, item.text, item.rate, fromGesture, function () {
+      playNextInQueue(true);
+    });
+  }
+
+  function playClip(url, text, rate, fromGesture, onDone) {
+    var el = getPlayer();
+    var token = speakToken;
+    var settled = false;
+    lastRate = rate || RATE;
+
+    function failFile() {
+      if (settled || token !== speakToken) return;
+      settled = true;
+      audioMissing = true;
+      speakCroatian(text, rate, fromGesture, onDone);
+      refreshNotices();
+    }
+
+    function succeed() {
+      if (settled || token !== speakToken) return;
+      settled = true;
+      audioMissing = false;
+      audioUnlocked = true;
+      autoplayPending = false;
+      refreshNotices();
+      if (onDone) onDone();
+    }
+
+    el.onended = succeed;
+    el.onerror = failFile;
+    try {
+      el.pause();
+    } catch (e) {}
+    el.src = url;
+    try {
+      var attempt = el.play();
+      if (attempt && attempt.then) {
+        attempt
+          .then(function () {
+            if (token !== speakToken) return;
+            audioUnlocked = true;
+            autoplayPending = false;
+            audioMissing = false;
+            refreshNotices();
+          })
+          .catch(function (err) {
+            var name = err && err.name;
+            if (token !== speakToken || settled) return;
+            if (name === "NotAllowedError" || name === "AbortError") {
+              if (!fromGesture) autoplayPending = true;
+              return;
+            }
+            failFile();
+          });
+      }
+    } catch (e) {
+      failFile();
+    }
+  }
+
   function playPhrase(rate, fromGesture) {
     var phrase = currentPhrase();
     var card = currentCard();
+    var slow = rate === SLOW_RATE;
     if (!phrase || !card) return;
     if (card.type !== "phrase" && card.type !== "say" && card.type !== "hear") return;
-    speakCroatian(phrase.hr, rate, fromGesture);
+    stopPlayback();
+    if (!audioFilesEnabled()) {
+      speakCroatian(phrase.hr, rate, fromGesture);
+      return;
+    }
+    playClip(phraseAudioUrl(phrase.id, slow), phrase.hr, rate, fromGesture, null);
   }
 
   function playEar(fromGesture) {
     var ear = currentEar();
-    var parts = [];
     var i;
+    var parts = [];
     if (!ear) return;
-    for (i = 0; i < ear.words.length; i++) {
-      parts.push({ text: ear.words[i].hr, rate: SLOW_RATE });
-      parts.push({ text: ear.words[i].hr, rate: RATE });
+    stopPlayback();
+    if (!audioFilesEnabled()) {
+      for (i = 0; i < ear.words.length; i++) {
+        parts.push({ text: ear.words[i].hr, rate: SLOW_RATE });
+        parts.push({ text: ear.words[i].hr, rate: RATE });
+      }
+      speakSequence(parts, fromGesture);
+      return;
     }
-    speakSequence(parts, fromGesture);
+    playQueue = [];
+    for (i = 0; i < ear.words.length; i++) {
+      playQueue.push({
+        url: earAudioUrl(ear.words[i].hr, true),
+        text: ear.words[i].hr,
+        rate: SLOW_RATE
+      });
+      playQueue.push({
+        url: earAudioUrl(ear.words[i].hr, false),
+        text: ear.words[i].hr,
+        rate: RATE
+      });
+    }
+    playNextInQueue(fromGesture);
+  }
+
+  function cardAudioUrls() {
+    var card = currentCard();
+    var phrase = currentPhrase();
+    var ear = currentEar();
+    var urls = [];
+    var i;
+    if (phrase && card && (card.type === "phrase" || card.type === "say" || card.type === "hear")) {
+      urls.push(phraseAudioUrl(phrase.id, false));
+      urls.push(phraseAudioUrl(phrase.id, true));
+    }
+    if (ear) {
+      for (i = 0; i < ear.words.length; i++) {
+        urls.push(earAudioUrl(ear.words[i].hr, false));
+        urls.push(earAudioUrl(ear.words[i].hr, true));
+      }
+    }
+    return urls;
+  }
+
+  function probeCardAudio() {
+    var urls = cardAudioUrls();
+    var pending;
+    audioMissing = false;
+    if (!audioFilesEnabled() || !urls.length) return;
+    pending = urls.length;
+    urls.forEach(function (url) {
+      fetch(url)
+        .then(function (res) {
+          if (!res || !res.ok) audioMissing = true;
+        })
+        .catch(function () {
+          audioMissing = true;
+        })
+        .then(function () {
+          pending -= 1;
+          if (!pending) refreshNotices();
+        });
+    });
+  }
+
+  function upcomingAudioUrls() {
+    var day = state ? state.sessionDay || currentDay() : 1;
+    var ahead = day + 3;
+    var urls = [];
+    var seen = {};
+    var i;
+    var j;
+    function add(url) {
+      if (!url || seen[url]) return;
+      seen[url] = true;
+      urls.push(url);
+    }
+    for (i = 0; i < cards.length; i++) {
+      if (cards[i].phraseId) {
+        add(phraseAudioUrl(cards[i].phraseId, false));
+        add(phraseAudioUrl(cards[i].phraseId, true));
+      }
+      if (cards[i].earId) {
+        var ear = earById(cards[i].earId);
+        if (ear) {
+          for (j = 0; j < ear.words.length; j++) {
+            add(earAudioUrl(ear.words[j].hr, false));
+            add(earAudioUrl(ear.words[j].hr, true));
+          }
+        }
+      }
+    }
+    for (i = 0; i < phrases.length; i++) {
+      if (phrases[i].globalDay >= day && phrases[i].globalDay <= ahead) {
+        add(phraseAudioUrl(phrases[i].id, false));
+        add(phraseAudioUrl(phrases[i].id, true));
+      }
+    }
+    for (i = day; i <= ahead; i++) {
+      if (i % 7 !== 0) continue;
+      var weekEar = earForDay(i);
+      if (!weekEar) continue;
+      for (j = 0; j < weekEar.words.length; j++) {
+        add(earAudioUrl(weekEar.words[j].hr, false));
+        add(earAudioUrl(weekEar.words[j].hr, true));
+      }
+    }
+    return urls;
+  }
+
+  function precacheUpcomingAudio() {
+    var urls = upcomingAudioUrls();
+    if (!audioFilesEnabled() || !urls.length || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.ready
+      .then(function (registration) {
+        var worker = registration.active || navigator.serviceWorker.controller;
+        if (worker) worker.postMessage({ type: "precache-audio", urls: urls });
+      })
+      .catch(function () {});
   }
 
   function tryAutoplay() {
@@ -477,7 +772,7 @@
     listening = false;
     if (!mic) return;
     mic.classList.remove("is-holding");
-    mic.textContent = "Podržte a hovorte";
+    mic.textContent = "Podrž a hovor";
     fitLayout();
   }
 
@@ -497,23 +792,23 @@
   function explainRecognitionFailure(code) {
     if (code === "not-allowed" || code === "service-not-allowed") {
       if (isStandalone()) {
-        return "Rozpoznávanie reči v aplikácii na ploche na tomto zariadení nefunguje. Otvorte stránku v Safari, alebo vetu len zopakujte nahlas.";
+        return "Rozpoznávanie reči v aplikácii na ploche tu nefunguje. Otvor stránku v Safari, alebo vetu len zopakuj nahlas.";
       }
-      return "Mikrofón alebo rozpoznávanie reči nie je povolené. Povoľte mikrofón a skúste to znova.";
+      return "Povoľ mikrofón v Nastaveniach.";
     }
     if (code === "language-not-supported") {
-      return "Rozpoznávanie chorvátčiny na tomto zariadení nie je dostupné. Vetu si môžete zopakovať nahlas aj bez kontroly.";
+      return "Rozpoznávanie chorvátčiny tu nie je. Vetu si môžeš zopakovať nahlas aj bez kontroly.";
     }
     if (code === "no-speech" || code === "aborted") {
-      return "Nič som nepočul. Podržte tlačidlo a povedzte vetu ešte raz.";
+      return "Nič som nepočul. Podrž tlačidlo a povedz vetu ešte raz.";
     }
     if (code === "network") {
-      return "Rozpoznávanie reči potrebuje pripojenie na internet. Skúste to znova, keď budete online.";
+      return "Rozpoznávanie reči potrebuje internet. Skús to znova, keď budeš online.";
     }
     if (code === "timeout") {
-      return "Rozpoznávanie reči neodpovedalo. Skúste to znova, alebo vetu len zopakujte nahlas.";
+      return "Rozpoznávanie reči neodpovedalo. Skús to znova, alebo vetu len zopakuj nahlas.";
     }
-    return "Rozpoznávanie reči sa nepodarilo. Skúste to znova.";
+    return "Rozpoznávanie reči sa nepodarilo. Skús to znova.";
   }
 
   function hideFeedback() {
@@ -553,7 +848,7 @@
       showNotice("");
     } else {
       ok.hidden = true;
-      showNotice("Skúste to ešte raz, alebo si vetu ukážte.");
+      showNotice("Skús ešte raz, alebo si vetu ukáž.");
     }
     fitLayout();
   }
@@ -600,11 +895,7 @@
     showNotice("");
     gotResult = false;
 
-    if (synthesisSupported()) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch (e) {}
-    }
+    stopPlayback();
 
     recognition = new SpeechRecognitionCtor();
     recognition.lang = "hr-HR";
@@ -1086,16 +1377,36 @@
   }
 
   function phraseWord(n) {
-    if (n === 1) return "frázu";
-    if (n >= 2 && n <= 4) return "frázy";
-    return "fráz";
+    if (n === 1) return "vetu";
+    if (n >= 2 && n <= 4) return "vety";
+    return "viet";
+  }
+
+  function practisedLine(n) {
+    if (who !== "mama" && who !== "oco") {
+      return "Už " + n + " " + dayWord(n) + " s chorvátčinou.";
+    }
+    return g("Precvičila", "Precvičil") + " si už " + n + " " + dayWord(n) + ".";
+  }
+
+  function learnedLine(n) {
+    if (who !== "mama" && who !== "oco") {
+      return n + " " + phraseWord(n) + " za tebou.";
+    }
+    return g("Naučila", "Naučil") + " si sa " + n + " " + phraseWord(n) + ".";
   }
 
   function milestoneCopy(n) {
-    if (n === 3) return "Tri dni s chorvátčinou. Pekne vám to ide.";
-    if (n === 7) return "Celý týždeň ste sa venovali chorvátčine.";
-    if (n === 14) return "Dva týždne pokojného učenia. Ďakujeme, že pokračujete.";
-    return "Mesiac spoločného učenia. Je to krásny kus cesty.";
+    if (n === 3) return "Tri dni s chorvátčinou. Pekne ti to ide!";
+    if (n === 7) {
+      return g(
+        "Celý týždeň si sa venovala chorvátčine.",
+        "Celý týždeň si sa venoval chorvátčine.",
+        "Celý týždeň s chorvátčinou. Pekne ti to ide!"
+      );
+    }
+    if (n === 14) return "Dva týždne pokojného učenia. Ďakujem, že pokračuješ.";
+    return "Mesiac učenia. Je to krásny kus cesty.";
   }
 
   function milestoneEmoji(n) {
@@ -1134,21 +1445,17 @@
     html += '"><div class="card-body">';
     stopRecognition(true);
     resetMic();
+    stopPlayback();
     autoplayPending = false;
     revealed = false;
-
-    if (synthesisSupported()) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch (e) {}
-    }
+    audioMissing = false;
 
     if (!card) {
       html += '<p class="welcome-text">Obsah sa nepodarilo načítať.</p>';
     } else if (card.type === "who") {
       html +=
         '<p class="emoji" aria-hidden="true">👋</p>' +
-        '<p class="who-title">Kto ste?</p>' +
+        '<p class="who-title">Kto si?</p>' +
         '<div class="who-actions">' +
         '<button type="button" class="btn btn-who" id="mama">Mama</button>' +
         '<button type="button" class="btn btn-who" id="oco">Oco</button>' +
@@ -1156,16 +1463,16 @@
     } else if (card.type === "welcome") {
       html +=
         '<p class="emoji" aria-hidden="true">👋</p>' +
-        '<p class="welcome-title">Vitajte</p>' +
-        '<p class="welcome-text">Každý deň pár viet po chorvátsky. Najprv si ich vypočujete, potom ich skúsite povedať.</p>';
+        '<p class="welcome-title">Vitaj!</p>' +
+        '<p class="welcome-text">Každý deň pár viet po chorvátsky. Najprv si ich vypočuješ, potom ich skúsiš povedať.</p>';
     } else if (card.type === "install") {
       html +=
         '<p class="emoji" aria-hidden="true">📱</p>' +
         '<p class="install-title">Na plochu</p>' +
         '<ol class="install-steps">' +
-        '<li class="install-step">1. Otvorte Safari.</li>' +
-        '<li class="install-step">2. Ťuknite na <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> Zdieľať.</li>' +
-        '<li class="install-step">3. Ťuknite na Pridať na plochu.</li>' +
+        '<li class="install-step">1. Otvor Safari.</li>' +
+        '<li class="install-step">2. Ťukni na <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> Zdieľať.</li>' +
+        '<li class="install-step">3. Ťukni na Pridať na plochu.</li>' +
         "</ol>";
     } else if (card.type === "phrase" && phrase) {
       html +=
@@ -1188,8 +1495,8 @@
         '<p class="notice" id="notice" hidden></p>';
     } else if (card.type === "hear" && phrase) {
       html +=
-        (card.review ? '<p class="review-label">Zopakovanie</p>' : "") +
-        '<p class="hear-label">Toto budete počuť</p>' +
+        (card.review ? '<p class="review-label">Zopakuj si</p>' : "") +
+        '<p class="hear-label">Toto budeš počuť</p>' +
         '<p class="emoji" aria-hidden="true">' +
         escapeHtml(phrase.emoji) +
         "</p>" +
@@ -1203,23 +1510,23 @@
         '<p class="notice" id="notice" hidden></p>';
     } else if (card.type === "say" && phrase) {
       html +=
-        (card.review ? '<p class="review-label">Zopakovanie</p>' : "") +
+        (card.review ? '<p class="review-label">Zopakuj si</p>' : "") +
         '<p class="emoji" aria-hidden="true">' +
         escapeHtml(phrase.emoji) +
         "</p>" +
         '<p class="slovak-main" lang="sk">' +
         escapeHtml(phrase.sk) +
         "</p>" +
-        '<div class="card-action"><button type="button" class="btn btn-mic" id="mic">Podržte a hovorte</button></div>' +
+        '<div class="card-action"><button type="button" class="btn btn-mic" id="mic">Podrž a hovor</button></div>' +
         '<section class="feedback" id="feedback" hidden aria-live="polite">' +
-        '<p class="feedback-ok" id="feedback-ok" hidden><span class="check" aria-hidden="true">✓</span>Výborne</p>' +
+        '<p class="feedback-ok" id="feedback-ok" hidden><span class="check" aria-hidden="true">✓</span>Výborne, sedí to!</p>' +
         "</section>" +
         '<p class="croatian" id="reveal" lang="hr" hidden></p>' +
-        '<div class="card-action"><button type="button" class="btn btn-show" id="show">Ukázať</button></div>' +
+        '<div class="card-action"><button type="button" class="btn btn-show" id="show">Ukáž</button></div>' +
         '<p class="notice" id="notice" hidden></p>';
     } else if (card.type === "ear" && ear) {
       html +=
-        '<p class="hear-label">Počúvajte a zopakujte</p>' +
+        '<p class="hear-label">Počúvaj a zopakuj</p>' +
         renderEarWords(ear) +
         '<div class="card-action"><button type="button" class="btn btn-play" id="play">Vypočuť</button></div>' +
         '<p class="notice" id="notice" hidden></p>';
@@ -1231,25 +1538,21 @@
         '<span class="speck" style="left:46%;top:0;background:#b7c9a8"></span>' +
         '<p class="emoji" aria-hidden="true">🌿</p>' +
         "</div>" +
-        '<p class="done-title">Výborne!</p>' +
-        '<p class="done-line">Dnes ste si precvičili chorvátčinu.</p>' +
-        '<p class="stat-line">Precvičili ste ' +
-        practisedCount() +
-        " " +
-        dayWord(practisedCount()) +
+        '<p class="done-title">Super, máš hotovo!</p>' +
+        '<p class="done-line">Pekne ti to ide!</p>' +
+        '<p class="stat-line">' +
+        escapeHtml(practisedLine(practisedCount())) +
         "</p>" +
-        '<p class="stat-line">Naučili ste sa ' +
-        phrasesLearned() +
-        " " +
-        phraseWord(phrasesLearned()) +
+        '<p class="stat-line">' +
+        escapeHtml(learnedLine(phrasesLearned())) +
         "</p>" +
-        '<div class="card-action"><button type="button" class="btn btn-replay" id="replay">Zopakovať dnešok</button></div>';
+        '<div class="card-action"><button type="button" class="btn btn-replay" id="replay">Zopakuj dnešok</button></div>';
     } else if (card.type === "milestone") {
       html +=
         '<p class="emoji" aria-hidden="true">' +
         milestoneEmoji(card.days) +
         "</p>" +
-        '<p class="mile-title">Výborne!</p>' +
+        '<p class="mile-title">Pekne ti to ide!</p>' +
         '<p class="mile-text">' +
         escapeHtml(milestoneCopy(card.days)) +
         "</p>";
@@ -1320,6 +1623,7 @@
     stage.scrollTop = 0;
     window.scrollTo(0, 0);
     fitLayout();
+    probeCardAudio();
     tryAutoplay();
   }
 
@@ -1512,7 +1816,14 @@
     goNext();
   });
 
-  document.addEventListener("pointerdown", playPendingAutoplay, true);
+  document.addEventListener(
+    "pointerdown",
+    function (event) {
+      unlockAudio();
+      playPendingAutoplay(event);
+    },
+    true
+  );
 
   document.addEventListener(
     "touchstart",
@@ -1651,10 +1962,11 @@
       renderCard();
       return;
     }
-    startSession();
-    renderCard();
-    reportActivity(!!state.sessionComplete);
-  }
+      startSession();
+      renderCard();
+      precacheUpcomingAudio();
+      reportActivity(!!state.sessionComplete);
+    }
 
   function boot() {
     state = loadState();
@@ -1666,7 +1978,7 @@
     flushQueue();
     loadMonths().then(function (months) {
       if (!months.length) {
-        showLoadError("Obsah sa nepodarilo načítať. Skúste to znova, keď budete online.");
+        showLoadError("Obsah sa nepodarilo načítať. Skús to znova, keď budeš online.");
         return;
       }
       absorbMonths(months);
