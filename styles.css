@@ -93,6 +93,7 @@ body {
 .stage {
   flex: 1 1 auto;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -102,11 +103,17 @@ body {
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  min-height: 100%;
   background: var(--card);
   border-radius: 28px;
   padding: 16pt 12pt 18pt;
   text-align: center;
+}
+
+.card-body {
+  margin-top: auto;
+  margin-bottom: auto;
+  width: 100%;
 }
 
 .hear-label,
@@ -153,7 +160,8 @@ body {
 
 .slovak,
 .welcome-text,
-.install-text {
+.install-text,
+.install-step {
   margin: 10pt 0 0;
   color: var(--muted);
   font-size: max(24pt, 1.42rem);
@@ -161,6 +169,26 @@ body {
   overflow-wrap: normal;
   word-break: normal;
   hyphens: manual;
+}
+
+.install-steps {
+  margin: 4pt 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.share-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin: 0 0.12em;
+  vertical-align: -0.12em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .card-action,
@@ -185,8 +213,7 @@ body {
   color: var(--accent-ink);
 }
 
-.croatian[hidden],
-.btn-show[hidden] {
+.croatian[hidden] {
   display: none;
 }
 
@@ -238,7 +265,8 @@ body {
   -webkit-appearance: none;
   display: block;
   width: 100%;
-  min-height: max(60pt, 3.53rem);
+  min-height: 60pt;
+  height: auto;
   padding: 10pt 14pt;
   border: 0;
   border-radius: 22px;
@@ -282,6 +310,8 @@ body {
   flex: 0 0 84pt;
   width: 84pt;
   min-width: 60pt;
+  min-height: 60pt;
+  height: auto;
   padding-left: 8pt;
   padding-right: 8pt;
   font-size: 40pt;
@@ -300,6 +330,8 @@ body {
 .welcome-text,
 .install-title,
 .install-text,
+.install-step,
+.install-steps,
 .feedback-ok,
 .notice,
 .btn {

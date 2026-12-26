@@ -473,8 +473,6 @@
       line.hidden = false;
       line.textContent = phrase.hr;
     }
-    var show = document.getElementById("show");
-    if (show) show.hidden = true;
     playPhrase(RATE, true);
     fitLayout();
   }
@@ -855,6 +853,9 @@
     fitElement(document.querySelector(".welcome-text"), 24);
     fitElement(document.querySelector(".install-title"), 34);
     fitElement(document.querySelector(".install-text"), 24);
+    var steps = document.querySelectorAll(".install-step");
+    var s;
+    for (s = 0; s < steps.length; s++) fitElement(steps[s], 24);
     fitElement(document.querySelector(".feedback-ok"), 24);
     fitElement(document.getElementById("notice"), 20);
     fitElement(document.getElementById("play"), 20);
@@ -877,7 +878,7 @@
   function renderCard() {
     var card = currentCard();
     var phrase = currentPhrase();
-    var html = '<section class="card">';
+    var html = '<section class="card"><div class="card-body">';
     stopRecognition(true);
     resetMic();
     autoplayPending = false;
@@ -900,7 +901,11 @@
       html +=
         '<p class="emoji" aria-hidden="true">📱</p>' +
         '<p class="install-title">Na plochu</p>' +
-        '<p class="install-text">V Safari ťuknite na Share a potom na Pridať na plochu.</p>';
+        '<ol class="install-steps">' +
+        '<li class="install-step">1. Otvorte Safari.</li>' +
+        '<li class="install-step">2. Ťuknite na <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> Zdieľať.</li>' +
+        '<li class="install-step">3. Ťuknite na Pridať na plochu.</li>' +
+        "</ol>";
     } else if (card.type === "phrase" && phrase) {
       html +=
         '<p class="situation">' +
@@ -949,7 +954,7 @@
         '<p class="feedback-ok" id="feedback-ok" hidden><span class="check" aria-hidden="true">✓</span>Výborne</p>' +
         "</section>" +
         '<p class="croatian" id="reveal" lang="hr" hidden></p>' +
-        '<div class="card-action"><button type="button" class="btn btn-show" id="show" hidden>Ukázať</button></div>' +
+        '<div class="card-action"><button type="button" class="btn btn-show" id="show">Ukázať</button></div>' +
         '<p class="notice" id="notice" hidden></p>';
     } else if (card.type === "done") {
       html +=
@@ -963,7 +968,7 @@
         "</p>";
     }
 
-    html += "</section>";
+    html += "</div></section>";
     stage.innerHTML = html;
 
     document.body.style.background = "";
@@ -1001,9 +1006,6 @@
     }
     var mic = micButton();
     if (mic) bindMic(mic);
-    if (!recognitionSupported() && card && card.type === "say") {
-      showRevealButton();
-    }
 
     nextBtn.hidden = !card || card.type === "done" || index >= cards.length - 1;
     renderProgress();
@@ -1192,8 +1194,17 @@
   window.addEventListener("resize", fitLayout);
 
   if ("serviceWorker" in navigator) {
+    var refreshing = false;
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("./sw.js").catch(function () {});
+      navigator.serviceWorker.register("./sw.js").then(function (registration) {
+        registration.update();
+      }).catch(function () {});
     });
   }
 
