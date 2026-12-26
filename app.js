@@ -5,22 +5,29 @@
   var DAYS_PER_MONTH = 30;
   var MAX_CARDS = 8;
   var REVIEW_DAYS = [1, 3, 7, 14, 30];
+  var MILESTONES = [3, 7, 14, 30];
   var STORE_KEY = "hrvatski-v1";
+  var WHO_KEY = "hrvatski-who";
+  var QUEUE_KEY = "hrvatski-events";
   var RATE = 0.86;
   var SLOW_RATE = 0.58;
   var LISTEN_TIMEOUT_MS = 10000;
+  var BASE_PX = 17;
+  var TYPE_CAP = 1.35;
 
   var stage = document.getElementById("stage");
   var nextBtn = document.getElementById("next");
   var progressEl = document.getElementById("progress");
   var progressLabel = document.getElementById("progress-label");
-  var dotsEl = document.getElementById("dots");
+  var barEl = document.getElementById("bar");
+  var barFill = document.getElementById("bar-fill");
 
   var SpeechRecognitionCtor =
     window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
   var phrases = [];
   var situations = {};
+  var ears = [];
   var state = null;
   var cards = [];
   var index = 0;
@@ -37,6 +44,8 @@
   var lastRate = RATE;
   var revealed = false;
   var loadError = "";
+  var who = "";
+  var flushBusy = false;
 
   function todayStamp() {
     var now = new Date();
@@ -64,6 +73,14 @@
     return /[?&]preview=hear(?:&|$)/.test(location.search);
   }
 
+  function previewEar() {
+    return /[?&]preview=ear(?:&|$)/.test(location.search);
+  }
+
+  function whoReset() {
+    return /[?&]who=reset(?:&|$)/.test(location.search);
+  }
+
   function isStandalone() {
     return (
       window.navigator.standalone === true ||
@@ -80,6 +97,33 @@
     return "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
   }
 
+  function endpoint() {
+    var cfg = window.HRVATSKI_CONFIG || {};
+    return String(cfg.ENDPOINT || "").replace(/\/+$/, "");
+  }
+
+  function loadWho() {
+    try {
+      var value = localStorage.getItem(WHO_KEY);
+      if (value === "mama" || value === "oco") return value;
+    } catch (e) {}
+    return "";
+  }
+
+  function saveWho(value) {
+    who = value;
+    try {
+      localStorage.setItem(WHO_KEY, value);
+    } catch (e) {}
+  }
+
+  function clearWho() {
+    who = "";
+    try {
+      localStorage.removeItem(WHO_KEY);
+    } catch (e) {}
+  }
+
   function emptyState() {
     return {
       firstOpen: todayStamp(),
@@ -92,7 +136,10 @@
       sessionIndex: 0,
       sessionCards: [],
       results: {},
-      phrases: {}
+      phrases: {},
+      practised: [],
+      milestonesSeen: {},
+      finishedDates: {}
     };
   }
 
@@ -110,6 +157,9 @@
     if (!parsed.phrases) parsed.phrases = {};
     if (!parsed.results) parsed.results = {};
     if (!parsed.sessionCards) parsed.sessionCards = [];
+    if (!parsed.practised) parsed.practised = [];
+    if (!parsed.milestonesSeen) parsed.milestonesSeen = {};
+    if (!parsed.finishedDates) parsed.finishedDates = {};
     return parsed;
   }
 
@@ -134,6 +184,14 @@
     var i;
     for (i = 0; i < phrases.length; i++) {
       if (phrases[i].id === id) return phrases[i];
+    }
+    return null;
+  }
+
+  function earById(id) {
+    var i;
+    for (i = 0; i < ears.length; i++) {
+      if (ears[i].id === id) return ears[i];
     }
     return null;
   }
@@ -261,11 +319,18 @@
     return phraseById(card.phraseId);
   }
 
+  function currentEar() {
+    var card = currentCard();
+    if (!card || card.type !== "ear") return null;
+    return earById(card.earId);
+  }
+
   function refreshNotices() {
     var card = currentCard();
     if (listening || !card) return;
-    if (card.type === "phrase" || card.type === "hear") showNotice(phraseNotice());
-    else if (card.type === "say") showNotice(sayNotice());
+    if (card.type === "phrase" || card.type === "hear" || card.type === "ear") {
+      showNotice(phraseNotice());
+    } else if (card.type === "say") showNotice(sayNotice());
     else showNotice("");
   }
 
@@ -320,12 +385,57 @@
     }
   }
 
+  function speakSequence(parts, fromGesture) {
+    var i = 0;
+    var token;
+    if (!synthesisSupported() || !parts.length) {
+      refreshNotices();
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+    } catch (e) {}
+    token = ++speakToken;
+    function next() {
+      var utterance;
+      if (token !== speakToken || i >= parts.length) return;
+      utterance = new SpeechSynthesisUtterance(parts[i].text);
+      utterance.lang = "hr-HR";
+      utterance.rate = parts[i].rate;
+      if (croatianVoice) utterance.voice = croatianVoice;
+      lastRate = parts[i].rate;
+      i += 1;
+      utterance.onend = next;
+      utterance.onerror = function (event) {
+        var code = event && event.error;
+        if (token !== speakToken) return;
+        if (code === "interrupted" || code === "canceled") return;
+        next();
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+    next();
+    if (!fromGesture) autoplayPending = false;
+  }
+
   function playPhrase(rate, fromGesture) {
     var phrase = currentPhrase();
     var card = currentCard();
     if (!phrase || !card) return;
     if (card.type !== "phrase" && card.type !== "say" && card.type !== "hear") return;
     speakCroatian(phrase.hr, rate, fromGesture);
+  }
+
+  function playEar(fromGesture) {
+    var ear = currentEar();
+    var parts = [];
+    var i;
+    if (!ear) return;
+    for (i = 0; i < ear.words.length; i++) {
+      parts.push({ text: ear.words[i].hr, rate: SLOW_RATE });
+      parts.push({ text: ear.words[i].hr, rate: RATE });
+    }
+    speakSequence(parts, fromGesture);
   }
 
   function tryAutoplay() {
@@ -342,7 +452,7 @@
     if (
       target &&
       target.closest &&
-      target.closest("#play, #slow, #next, #mic, #show, #replay")
+      target.closest("#play, #slow, #next, #mic, #show, #replay, #mama, #oco")
     ) {
       return;
     }
@@ -598,12 +708,32 @@
     return [{ type: "say", phraseId: phrase.id, review: true }];
   }
 
+  function isPractice(card) {
+    return (
+      card &&
+      (card.type === "phrase" ||
+        card.type === "say" ||
+        card.type === "hear" ||
+        card.type === "ear")
+    );
+  }
+
+  function earForDay(day) {
+    var week = Math.ceil(day / 7);
+    var i;
+    for (i = 0; i < ears.length; i++) {
+      if (ears[i].week === week) return ears[i];
+    }
+    return null;
+  }
+
   function buildPracticeCards(day) {
     var fresh = [];
     var due = [];
     var built = [];
     var i;
     var group;
+    var ear;
 
     for (i = 0; i < phrases.length; i++) {
       var phrase = phrases[i];
@@ -644,7 +774,31 @@
 
     take(fresh, newCardsFor);
     take(due, reviewCardsFor);
+
+    ear = earForDay(day);
+    if (ear && day % 7 === 0 && built.length < MAX_CARDS) {
+      built.push({ type: "ear", earId: ear.id });
+    }
     return built;
+  }
+
+  function practisedCount() {
+    return (state.practised || []).length;
+  }
+
+  function phrasesLearned() {
+    return Object.keys(state.phrases || {}).length;
+  }
+
+  function pendingMilestone() {
+    var count = practisedCount();
+    var i;
+    for (i = 0; i < MILESTONES.length; i++) {
+      if (count === MILESTONES[i] && !state.milestonesSeen[String(MILESTONES[i])]) {
+        return MILESTONES[i];
+      }
+    }
+    return 0;
   }
 
   function buildSessionCards(day) {
@@ -695,13 +849,35 @@
     record.due = day + REVIEW_DAYS[nextStep];
   }
 
+  function markPractised() {
+    var stamp = todayStamp();
+    var i;
+    for (i = 0; i < state.practised.length; i++) {
+      if (state.practised[i] === stamp) return;
+    }
+    state.practised.push(stamp);
+  }
+
   function startSession() {
     var day = currentDay();
     var key = sessionKeyFor(day);
     if (state.sessionKey === key && state.sessionCards.length) {
+      if (state.sessionComplete) {
+        state.sessionCards = state.sessionCards.filter(function (card) {
+          return card.type !== "milestone";
+        });
+        if (pendingMilestone()) {
+          state.sessionCards.push({ type: "milestone", days: pendingMilestone() });
+        }
+        cards = state.sessionCards;
+        index = cards.length - 1;
+        if (cards[index] && cards[index].type === "milestone") index -= 1;
+        state.sessionIndex = index;
+        saveState();
+        return;
+      }
       cards = state.sessionCards;
       index = Math.min(state.sessionIndex || 0, cards.length - 1);
-      if (state.sessionComplete) index = cards.length - 1;
       return;
     }
     state.sessionKey = key;
@@ -720,13 +896,7 @@
     var practice = [];
     var i;
     for (i = 0; i < state.sessionCards.length; i++) {
-      if (
-        state.sessionCards[i].type === "phrase" ||
-        state.sessionCards[i].type === "say" ||
-        state.sessionCards[i].type === "hear"
-      ) {
-        practice.push(state.sessionCards[i]);
-      }
+      if (isPractice(state.sessionCards[i])) practice.push(state.sessionCards[i]);
     }
     practice.push({ type: "done" });
     state.sessionCards = practice;
@@ -739,42 +909,53 @@
     renderCard();
   }
 
+  function practiceCounts() {
+    var total = 0;
+    var done = 0;
+    var i;
+    var card = currentCard();
+    for (i = 0; i < cards.length; i++) {
+      if (!isPractice(cards[i])) continue;
+      total += 1;
+      if (state.sessionComplete || i < index) done += 1;
+    }
+    if (card && card.type === "done") done = total;
+    if (card && card.type === "milestone") done = total;
+    return { done: done, total: total };
+  }
+
   function renderProgress() {
     var practice = [];
     var i;
     var current = 0;
     var card = currentCard();
+    var counts;
     for (i = 0; i < cards.length; i++) {
-      if (
-        cards[i].type === "phrase" ||
-        cards[i].type === "say" ||
-        cards[i].type === "hear"
-      ) {
-        practice.push(i);
-      }
-    }
-    if (!card || card.type === "welcome" || card.type === "install" || !practice.length) {
-      progressEl.hidden = false;
-      progressLabel.textContent = "Hrvatski";
-      dotsEl.textContent = "";
-      return;
+      if (isPractice(cards[i])) practice.push(i);
     }
     progressEl.hidden = false;
-    if (card.type === "done") {
+    if (!card || card.type === "who" || card.type === "welcome" || card.type === "install" || !practice.length) {
+      progressLabel.textContent = "Hrvatski";
+      barEl.hidden = true;
+      barFill.style.width = "0";
+      return;
+    }
+    counts = practiceCounts();
+    barEl.hidden = false;
+    if (card.type === "done" || card.type === "milestone") {
       progressLabel.textContent = practice.length + " z " + practice.length;
-      current = practice.length - 1;
+      current = practice.length;
     } else {
       for (i = 0; i < practice.length; i++) {
         if (practice[i] === index) current = i;
       }
       progressLabel.textContent = current + 1 + " z " + practice.length;
+      current = current + 1;
     }
-    dotsEl.textContent = "";
-    for (i = 0; i < practice.length; i++) {
-      var dot = document.createElement("span");
-      dot.className = "dot" + (i === current ? " is-on" : "");
-      dotsEl.appendChild(dot);
-    }
+    barEl.setAttribute("aria-valuemin", "0");
+    barEl.setAttribute("aria-valuemax", String(practice.length));
+    barEl.setAttribute("aria-valuenow", String(counts.done || current));
+    barFill.style.width = Math.round((current / practice.length) * 100) + "%";
   }
 
   function ptToPx(pt) {
@@ -840,31 +1021,54 @@
     }
   }
 
+  function fitEmoji() {
+    var emojis = document.querySelectorAll(".emoji");
+    var size;
+    var floor = ptToPx(44);
+    var i;
+    if (!emojis.length) return;
+    for (i = 0; i < emojis.length; i++) emojis[i].style.fontSize = "";
+    size = parseFloat(getComputedStyle(emojis[0]).fontSize);
+    while (stage.scrollHeight > stage.clientHeight + 1 && size > floor) {
+      size -= 2;
+      for (i = 0; i < emojis.length; i++) emojis[i].style.fontSize = size + "px";
+    }
+  }
+
   function fitLayout() {
-    fitElement(progressLabel, 20);
     fitElement(document.querySelector(".hear-label"), 20);
     fitElement(document.querySelector(".review-label"), 20);
     fitElement(document.querySelector(".situation"), 24);
-    fitElement(document.querySelector(".croatian"), 34);
-    fitElement(document.querySelector(".slovak"), 24);
+    var croatianLines = document.querySelectorAll(".croatian");
+    var slovakLines = document.querySelectorAll(".slovak");
+    var c;
+    for (c = 0; c < croatianLines.length; c++) fitElement(croatianLines[c], 34);
+    for (c = 0; c < slovakLines.length; c++) fitElement(slovakLines[c], 24);
     fitElement(document.querySelector(".slovak-main"), 34);
     fitElement(document.querySelector(".done-title"), 34);
     fitElement(document.querySelector(".welcome-title"), 34);
     fitElement(document.querySelector(".welcome-text"), 24);
     fitElement(document.querySelector(".install-title"), 34);
-    fitElement(document.querySelector(".install-text"), 24);
+    fitElement(document.querySelector(".who-title"), 34);
+    fitElement(document.querySelector(".mile-title"), 34);
+    fitElement(document.querySelector(".mile-text"), 24);
+    fitElement(document.querySelector(".done-line"), 24);
+    var stats = document.querySelectorAll(".stat-line");
     var steps = document.querySelectorAll(".install-step");
     var s;
     for (s = 0; s < steps.length; s++) fitElement(steps[s], 24);
+    for (s = 0; s < stats.length; s++) fitElement(stats[s], 24);
     fitElement(document.querySelector(".feedback-ok"), 24);
     fitElement(document.getElementById("notice"), 20);
     fitElement(document.getElementById("play"), 20);
-    fitElement(document.getElementById("slow"), 20);
     fitElement(document.getElementById("mic"), 20);
     fitElement(document.getElementById("show"), 20);
     fitElement(document.getElementById("replay"), 20);
+    fitElement(document.getElementById("mama"), 20);
+    fitElement(document.getElementById("oco"), 20);
     fitElement(document.getElementById("reveal"), 34);
     fitElement(nextBtn, 20);
+    fitEmoji();
   }
 
   function escapeHtml(text) {
@@ -875,10 +1079,59 @@
       .replace(/"/g, "&quot;");
   }
 
+  function dayWord(n) {
+    if (n === 1) return "deň";
+    if (n >= 2 && n <= 4) return "dni";
+    return "dní";
+  }
+
+  function phraseWord(n) {
+    if (n === 1) return "frázu";
+    if (n >= 2 && n <= 4) return "frázy";
+    return "fráz";
+  }
+
+  function milestoneCopy(n) {
+    if (n === 3) return "Tri dni s chorvátčinou. Pekne vám to ide.";
+    if (n === 7) return "Celý týždeň ste sa venovali chorvátčine.";
+    if (n === 14) return "Dva týždne pokojného učenia. Ďakujeme, že pokračujete.";
+    return "Mesiac spoločného učenia. Je to krásny kus cesty.";
+  }
+
+  function milestoneEmoji(n) {
+    if (n === 3) return "🌱";
+    if (n === 7) return "🌼";
+    if (n === 14) return "☀️";
+    return "🌳";
+  }
+
+  function renderEarWords(ear) {
+    var html = "";
+    var i;
+    for (i = 0; i < ear.words.length; i++) {
+      html +=
+        '<div class="ear-word">' +
+        '<p class="croatian" lang="hr">' +
+        escapeHtml(ear.words[i].emoji) +
+        " " +
+        escapeHtml(ear.words[i].hr) +
+        "</p>" +
+        '<p class="slovak" lang="sk">' +
+        escapeHtml(ear.words[i].sk) +
+        "</p>" +
+        "</div>";
+    }
+    return html;
+  }
+
   function renderCard() {
     var card = currentCard();
     var phrase = currentPhrase();
-    var html = '<section class="card"><div class="card-body">';
+    var ear = currentEar();
+    var html = '<section class="card';
+    if (card && card.type === "done") html += " is-done";
+    if (card && card.type === "milestone") html += " is-mile";
+    html += '"><div class="card-body">';
     stopRecognition(true);
     resetMic();
     autoplayPending = false;
@@ -892,6 +1145,14 @@
 
     if (!card) {
       html += '<p class="welcome-text">Obsah sa nepodarilo načítať.</p>';
+    } else if (card.type === "who") {
+      html +=
+        '<p class="emoji" aria-hidden="true">👋</p>' +
+        '<p class="who-title">Kto ste?</p>' +
+        '<div class="who-actions">' +
+        '<button type="button" class="btn btn-who" id="mama">Mama</button>' +
+        '<button type="button" class="btn btn-who" id="oco">Oco</button>' +
+        "</div>";
     } else if (card.type === "welcome") {
       html +=
         '<p class="emoji" aria-hidden="true">👋</p>' +
@@ -956,11 +1217,42 @@
         '<p class="croatian" id="reveal" lang="hr" hidden></p>' +
         '<div class="card-action"><button type="button" class="btn btn-show" id="show">Ukázať</button></div>' +
         '<p class="notice" id="notice" hidden></p>';
+    } else if (card.type === "ear" && ear) {
+      html +=
+        '<p class="hear-label">Počúvajte a zopakujte</p>' +
+        renderEarWords(ear) +
+        '<div class="card-action"><button type="button" class="btn btn-play" id="play">Vypočuť</button></div>' +
+        '<p class="notice" id="notice" hidden></p>';
     } else if (card.type === "done") {
       html +=
+        '<div class="done-burst">' +
+        '<span class="speck" style="left:18%;top:8%"></span>' +
+        '<span class="speck" style="left:72%;top:4%;background:#d7b39a"></span>' +
+        '<span class="speck" style="left:46%;top:0;background:#b7c9a8"></span>' +
         '<p class="emoji" aria-hidden="true">🌿</p>' +
-        '<p class="done-title">Hotovo na dnes</p>' +
+        "</div>" +
+        '<p class="done-title">Výborne!</p>' +
+        '<p class="done-line">Dnes ste si precvičili chorvátčinu.</p>' +
+        '<p class="stat-line">Precvičili ste ' +
+        practisedCount() +
+        " " +
+        dayWord(practisedCount()) +
+        "</p>" +
+        '<p class="stat-line">Naučili ste sa ' +
+        phrasesLearned() +
+        " " +
+        phraseWord(phrasesLearned()) +
+        "</p>" +
         '<div class="card-action"><button type="button" class="btn btn-replay" id="replay">Zopakovať dnešok</button></div>';
+    } else if (card.type === "milestone") {
+      html +=
+        '<p class="emoji" aria-hidden="true">' +
+        milestoneEmoji(card.days) +
+        "</p>" +
+        '<p class="mile-title">Výborne!</p>' +
+        '<p class="mile-text">' +
+        escapeHtml(milestoneCopy(card.days)) +
+        "</p>";
     } else {
       html +=
         '<p class="welcome-text">' +
@@ -982,7 +1274,8 @@
     if (play) {
       play.addEventListener("click", function () {
         autoplayPending = false;
-        playPhrase(RATE, true);
+        if (card && card.type === "ear") playEar(true);
+        else playPhrase(RATE, true);
       });
     }
     var slow = document.getElementById("slow");
@@ -1004,10 +1297,24 @@
         replayToday();
       });
     }
+    var mama = document.getElementById("mama");
+    var oco = document.getElementById("oco");
+    if (mama) {
+      mama.addEventListener("click", function () {
+        chooseWho("mama");
+      });
+    }
+    if (oco) {
+      oco.addEventListener("click", function () {
+        chooseWho("oco");
+      });
+    }
     var mic = micButton();
     if (mic) bindMic(mic);
 
-    nextBtn.hidden = !card || card.type === "done" || index >= cards.length - 1;
+    nextBtn.hidden = !card || card.type === "who" || index >= cards.length - 1;
+    if (card && card.type === "milestone") nextBtn.hidden = false;
+    if (card && card.type === "done" && index < cards.length - 1) nextBtn.hidden = false;
     renderProgress();
     refreshNotices();
     stage.scrollTop = 0;
@@ -1016,18 +1323,177 @@
     tryAutoplay();
   }
 
+  function chooseWho(value) {
+    saveWho(value);
+    if (location.search.indexOf("who=reset") !== -1) {
+      history.replaceState(null, "", location.pathname + location.search.replace(/([?&])who=reset&?/, "$1").replace(/[?&]$/, ""));
+    }
+    startAfterWho();
+  }
+
+  function practiceTotalNow() {
+    var total = 0;
+    var i;
+    for (i = 0; i < cards.length; i++) {
+      if (isPractice(cards[i])) total += 1;
+    }
+    return total;
+  }
+
+  function practiceDoneNow() {
+    var done = 0;
+    var i;
+    for (i = 0; i < cards.length; i++) {
+      if (!isPractice(cards[i])) continue;
+      if (i < index) done += 1;
+    }
+    if (state.sessionComplete) return practiceTotalNow();
+    return done;
+  }
+
+  function reportActivity(finished) {
+    var counts;
+    var record;
+    var stamp;
+    if (!who || !endpoint()) return;
+    stamp = todayStamp();
+    counts = {
+      done: practiceDoneNow(),
+      total: practiceTotalNow()
+    };
+    if (finished) {
+      counts.done = counts.total;
+    }
+    if (state.finishedDates[stamp]) finished = true;
+    record = {
+      who: who,
+      date: stamp,
+      day: state.sessionDay || currentDay(),
+      done: counts.done,
+      total: counts.total,
+      finished: !!finished,
+      v: 1
+    };
+    queueRecord(record);
+  }
+
+  function loadQueue() {
+    try {
+      var raw = localStorage.getItem(QUEUE_KEY);
+      var parsed = raw ? JSON.parse(raw) : {};
+      if (parsed && typeof parsed === "object") return parsed;
+    } catch (e) {}
+    return {};
+  }
+
+  function saveQueue(queue) {
+    try {
+      localStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
+    } catch (e) {}
+  }
+
+  function queueRecord(record) {
+    var queue = loadQueue();
+    queue[record.who + "|" + record.date] = record;
+    saveQueue(queue);
+    flushQueue();
+  }
+
+  function flushQueue() {
+    var base = endpoint();
+    var queue;
+    var keys;
+    var i;
+    if (!base || flushBusy) return;
+    queue = loadQueue();
+    keys = Object.keys(queue);
+    if (!keys.length) return;
+    flushBusy = true;
+    i = 0;
+    function next() {
+      var key;
+      var record;
+      var snapshot;
+      if (i >= keys.length) {
+        flushBusy = false;
+        return;
+      }
+      key = keys[i++];
+      record = loadQueue()[key];
+      if (!record) {
+        next();
+        return;
+      }
+      snapshot = JSON.stringify(record);
+      fetch(base + "/e", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: snapshot,
+        keepalive: true
+      })
+        .then(function (response) {
+          var latest;
+          if (!response || response.status < 200 || response.status >= 300) return;
+          latest = loadQueue();
+          if (latest[key] && JSON.stringify(latest[key]) === snapshot) {
+            delete latest[key];
+            saveQueue(latest);
+          }
+        })
+        .catch(function () {})
+        .then(next);
+    }
+    next();
+  }
+
+  function finishDay() {
+    var mile;
+    state.sessionComplete = true;
+    applySchedule(state.sessionDay);
+    markPractised();
+    state.finishedDates[todayStamp()] = true;
+    mile = pendingMilestone();
+    if (mile) {
+      state.sessionCards.push({ type: "milestone", days: mile });
+      cards = state.sessionCards;
+    }
+    saveState();
+    reportActivity(true);
+  }
+
   function goNext() {
     var card = currentCard();
-    if (!card || card.type === "done") return;
+    if (!card || card.type === "who") return;
+    if (card.type === "milestone") {
+      state.sessionCards = state.sessionCards.filter(function (item) {
+        return item.type !== "milestone";
+      });
+      cards = state.sessionCards;
+      index = Math.max(0, cards.length - 1);
+      state.sessionIndex = index;
+      saveState();
+      renderCard();
+      return;
+    }
+    if (card.type === "done") {
+      if (index < cards.length - 1) {
+        index += 1;
+        state.sessionIndex = index;
+        if (cards[index] && cards[index].type === "milestone") {
+          state.milestonesSeen[String(cards[index].days)] = true;
+        }
+        saveState();
+        renderCard();
+      }
+      return;
+    }
     if (card.type === "welcome") state.welcomeDone = true;
     if (card.type === "install") state.installSeen = true;
     if (index < cards.length - 1) {
       index += 1;
       state.sessionIndex = index;
-      if (cards[index] && cards[index].type === "done") {
-        state.sessionComplete = true;
-        applySchedule(state.sessionDay);
-      }
+      if (cards[index] && cards[index].type === "done") finishDay();
+      else reportActivity(false);
       saveState();
       renderCard();
     }
@@ -1035,6 +1501,7 @@
 
   function goTo(nextIndex) {
     if (nextIndex < 0 || nextIndex >= cards.length) return;
+    if (cards[nextIndex] && cards[nextIndex].type === "milestone") return;
     index = nextIndex;
     state.sessionIndex = index;
     saveState();
@@ -1101,6 +1568,7 @@
     var monthNumber;
     phrases = [];
     situations = {};
+    ears = [];
     for (m = 0; m < months.length; m++) {
       monthNumber = months[m].month || m + 1;
       if (months[m].situations) {
@@ -1128,6 +1596,14 @@
           accept: list[i].accept || []
         });
       }
+      var earList = months[m].ear || [];
+      for (i = 0; i < earList.length; i++) {
+        ears.push({
+          id: earList[i].id,
+          week: earList[i].week,
+          words: earList[i].words || []
+        });
+      }
     }
   }
 
@@ -1139,39 +1615,84 @@
     renderCard();
   }
 
+  function showWho() {
+    cards = [{ type: "who" }];
+    index = 0;
+    nextBtn.hidden = true;
+    renderCard();
+  }
+
+  function startAfterWho() {
+    if (previewHear()) {
+      var hearPhrase = null;
+      var p;
+      for (p = 0; p < phrases.length; p++) {
+        if (phrases[p].hear) {
+          hearPhrase = phrases[p];
+          break;
+        }
+      }
+      if (hearPhrase) {
+        cards = [
+          { type: "hear", phraseId: hearPhrase.id, review: false },
+          { type: "done" }
+        ];
+        index = 0;
+        renderCard();
+        return;
+      }
+    }
+    if (previewEar() && ears.length) {
+      cards = [
+        { type: "ear", earId: ears[0].id },
+        { type: "done" }
+      ];
+      index = 0;
+      renderCard();
+      return;
+    }
+    startSession();
+    renderCard();
+    reportActivity(!!state.sessionComplete);
+  }
+
   function boot() {
     state = loadState();
     if (!state.firstOpen) state.firstOpen = todayStamp();
     if (isStandalone()) state.installSeen = true;
+    if (whoReset()) clearWho();
+    else who = loadWho();
     saveState();
+    flushQueue();
     loadMonths().then(function (months) {
       if (!months.length) {
         showLoadError("Obsah sa nepodarilo načítať. Skúste to znova, keď budete online.");
         return;
       }
       absorbMonths(months);
-      if (previewHear()) {
-        var hearPhrase = null;
-        var p;
-        for (p = 0; p < phrases.length; p++) {
-          if (phrases[p].hear) {
-            hearPhrase = phrases[p];
-            break;
-          }
-        }
-        if (hearPhrase) {
-          cards = [
-            { type: "hear", phraseId: hearPhrase.id, review: false },
-            { type: "done" }
-          ];
-          index = 0;
-          renderCard();
-          return;
-        }
+      if (!who) {
+        showWho();
+        return;
       }
-      startSession();
-      renderCard();
+      startAfterWho();
     });
+  }
+
+  function capDynamicType() {
+    var probe = document.createElement("span");
+    var measured = BASE_PX;
+    var capped;
+    var supported = window.CSS && CSS.supports && CSS.supports("font", "-apple-system-body");
+    if (supported) {
+      probe.setAttribute("aria-hidden", "true");
+      probe.style.cssText = "position:absolute;left:-9999px;top:0;font:-apple-system-body;";
+      document.documentElement.appendChild(probe);
+      measured = parseFloat(getComputedStyle(probe).fontSize) || BASE_PX;
+      probe.remove();
+    }
+    if (/[?&]text=ax5(?:&|$)/.test(location.search)) measured = Math.max(measured, BASE_PX * TYPE_CAP);
+    capped = Math.min(Math.max(measured, BASE_PX), BASE_PX * TYPE_CAP);
+    document.documentElement.style.fontSize = capped + "px";
   }
 
   if (synthesisSupported()) {
@@ -1187,11 +1708,16 @@
     voicesReady = true;
   }
 
-  if (/[?&]text=ax5(?:&|$)/.test(location.search)) {
-    document.documentElement.style.fontSize = "53pt";
-  }
+  capDynamicType();
 
-  window.addEventListener("resize", fitLayout);
+  window.addEventListener("resize", function () {
+    capDynamicType();
+    fitLayout();
+  });
+  window.addEventListener("online", flushQueue);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) flushQueue();
+  });
 
   if ("serviceWorker" in navigator) {
     var refreshing = false;
@@ -1219,11 +1745,16 @@
     phrases: function () {
       return phrases;
     },
+    who: function () {
+      return who;
+    },
     fold: fold,
     phraseMatches: phraseMatches,
     lastRate: function () {
       return lastRate;
-    }
+    },
+    flushQueue: flushQueue,
+    queue: loadQueue
   };
 
   boot();

@@ -6,8 +6,8 @@
   --accent: #4e2c22;
   --accent-ink: #fff8f3;
   --ok: #163828;
-  --dot: #c4a494;
-  --dot-on: #4e2c22;
+  --bar: #e4cfc2;
+  --bar-fill: #4e2c22;
   color-scheme: light only;
 }
 
@@ -40,7 +40,7 @@ body {
   font-family: inherit;
   font-weight: 400;
   font-size: max(20pt, 1.18rem);
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 .shell {
@@ -51,15 +51,16 @@ body {
   max-width: 28rem;
   margin: 0 auto;
   padding:
-    calc(10pt + env(safe-area-inset-top, 0px))
-    calc(14pt + env(safe-area-inset-right, 0px))
-    calc(10pt + env(safe-area-inset-bottom, 0px))
-    calc(14pt + env(safe-area-inset-left, 0px));
+    calc(8pt + env(safe-area-inset-top, 0px))
+    calc(12pt + env(safe-area-inset-right, 0px))
+    calc(8pt + env(safe-area-inset-bottom, 0px))
+    calc(12pt + env(safe-area-inset-left, 0px));
 }
 
 .progress {
   text-align: center;
-  margin: 0 0 10pt;
+  margin: 0 0 8pt;
+  flex: 0 0 auto;
 }
 
 .progress[hidden] {
@@ -67,27 +68,29 @@ body {
 }
 
 .progress-label {
-  margin: 0 0 6pt;
+  margin: 0;
   color: var(--muted);
-  font-size: max(20pt, 1.18rem);
+  font-size: 20pt;
+  line-height: 1.2;
 }
 
-.dots {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
+.bar {
+  height: 6px;
+  margin: 6pt 8pt 0;
+  border-radius: 99px;
+  background: var(--bar);
+  overflow: hidden;
 }
 
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--dot);
+.bar[hidden] {
+  display: none;
 }
 
-.dot.is-on {
-  background: var(--dot-on);
+.bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: var(--bar-fill);
 }
 
 .stage {
@@ -106,7 +109,7 @@ body {
   min-height: 100%;
   background: var(--card);
   border-radius: 28px;
-  padding: 16pt 12pt 18pt;
+  padding: 12pt 12pt 14pt;
   text-align: center;
 }
 
@@ -118,17 +121,17 @@ body {
 
 .hear-label,
 .review-label {
-  margin: 0 0 10pt;
+  margin: 0 0 6pt;
   color: var(--muted);
   font-size: max(20pt, 1.18rem);
-  line-height: 1.3;
+  line-height: 1.25;
   overflow-wrap: normal;
   word-break: normal;
   hyphens: manual;
 }
 
 .situation {
-  margin: 0 0 10pt;
+  margin: 0 0 6pt;
   color: var(--muted);
   font-size: max(24pt, 1.42rem);
   letter-spacing: 0.02em;
@@ -138,9 +141,9 @@ body {
 }
 
 .emoji {
-  margin: 0 0 10pt;
+  margin: 0 0 6pt;
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  font-size: min(132pt, 46vw);
+  font-size: min(84pt, 28vw);
   line-height: 1;
 }
 
@@ -148,11 +151,13 @@ body {
 .slovak-main,
 .done-title,
 .welcome-title,
-.install-title {
+.install-title,
+.who-title,
+.mile-title {
   margin: 0;
   color: var(--ink);
   font-size: max(34pt, 2rem);
-  line-height: 1.15;
+  line-height: 1.12;
   overflow-wrap: normal;
   word-break: normal;
   hyphens: manual;
@@ -161,18 +166,25 @@ body {
 .slovak,
 .welcome-text,
 .install-text,
-.install-step {
-  margin: 10pt 0 0;
+.install-step,
+.done-line,
+.stat-line,
+.mile-text {
+  margin: 8pt 0 0;
   color: var(--muted);
   font-size: max(24pt, 1.42rem);
-  line-height: 1.3;
+  line-height: 1.25;
   overflow-wrap: normal;
   word-break: normal;
   hyphens: manual;
 }
 
+.stat-line {
+  margin-top: 6pt;
+}
+
 .install-steps {
-  margin: 4pt 0 0;
+  margin: 2pt 0 0;
   padding: 0;
   list-style: none;
   text-align: left;
@@ -192,13 +204,20 @@ body {
 }
 
 .card-action,
-.card-actions {
-  margin-top: 14pt;
+.card-actions,
+.who-actions {
+  margin-top: 10pt;
 }
 
 .card-actions {
   display: flex;
   align-items: stretch;
+  gap: 10pt;
+}
+
+.who-actions {
+  display: flex;
+  flex-direction: column;
   gap: 10pt;
 }
 
@@ -218,11 +237,11 @@ body {
 }
 
 #reveal {
-  margin-top: 14pt;
+  margin-top: 8pt;
 }
 
 .feedback {
-  margin: 12pt 0 0;
+  margin: 8pt 0 0;
   text-align: center;
 }
 
@@ -237,7 +256,7 @@ body {
   margin: 0;
   color: var(--ok);
   font-size: max(24pt, 1.42rem);
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .check {
@@ -246,10 +265,10 @@ body {
 }
 
 .notice {
-  margin: 12pt 0 0;
+  margin: 8pt 0 0;
   color: var(--muted);
   font-size: max(20pt, 1.18rem);
-  line-height: 1.4;
+  line-height: 1.3;
   overflow-wrap: normal;
   word-break: normal;
   hyphens: manual;
@@ -257,7 +276,7 @@ body {
 
 .bottom {
   flex: 0 0 auto;
-  padding-top: 10pt;
+  padding-top: 8pt;
 }
 
 .btn {
@@ -267,12 +286,12 @@ body {
   width: 100%;
   min-height: 60pt;
   height: auto;
-  padding: 10pt 14pt;
+  padding: 8pt 12pt;
   border: 0;
   border-radius: 22px;
   font: inherit;
   font-size: max(20pt, 1.18rem);
-  line-height: 1.2;
+  line-height: 1.15;
   white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
@@ -293,7 +312,8 @@ body {
 .btn-play,
 .btn-mic,
 .btn-show,
-.btn-replay {
+.btn-replay,
+.btn-who {
   background: var(--accent);
   color: var(--accent-ink);
 }
@@ -307,15 +327,83 @@ body {
 }
 
 .btn.btn-slow {
-  flex: 0 0 84pt;
-  width: 84pt;
+  flex: 0 0 72pt;
+  width: 72pt;
   min-width: 60pt;
   min-height: 60pt;
   height: auto;
-  padding-left: 8pt;
-  padding-right: 8pt;
-  font-size: 40pt;
+  padding-left: 6pt;
+  padding-right: 6pt;
+  font-size: 32pt;
   line-height: 1;
+}
+
+.ear-word + .ear-word {
+  margin-top: 8pt;
+}
+
+.done-burst {
+  position: relative;
+}
+
+.speck {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c4a484;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card.is-done .emoji,
+.card.is-done .done-title,
+.card.is-mile .emoji,
+.card.is-mile .mile-title {
+  animation: soft-in 700ms ease both;
+}
+
+.card.is-done .speck {
+  animation: speck-in 900ms ease both;
+}
+
+@keyframes soft-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes speck-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+  35% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.is-done .emoji,
+  .card.is-done .done-title,
+  .card.is-mile .emoji,
+  .card.is-mile .mile-title,
+  .card.is-done .speck {
+    animation: none;
+  }
+
+  .speck {
+    display: none;
+  }
 }
 
 .progress-label,
@@ -332,6 +420,11 @@ body {
 .install-text,
 .install-step,
 .install-steps,
+.who-title,
+.mile-title,
+.mile-text,
+.done-line,
+.stat-line,
 .feedback-ok,
 .notice,
 .btn {
