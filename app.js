@@ -12,7 +12,9 @@
   var QUEUE_KEY = "hrvatski-events";
   var RATE = 0.86;
   var SLOW_RATE = 0.58;
-  var LISTEN_TIMEOUT_MS = 10000;
+  var LISTEN_TIMEOUT_MS = 15000;
+  var RELEASE_GRACE_MS = 1000;
+  var END_GRACE_MS = 700;
   var BASE_PX = 17;
   var TYPE_CAP = 1.35;
 
@@ -39,6 +41,13 @@
   var listening = false;
   var holding = false;
   var gotResult = false;
+  var released = false;
+  var stopping = false;
+  var finalText = "";
+  var interimText = "";
+  var heardList = [];
+  var graceTimer = null;
+  var sessionSeq = 0;
   var touchX = null;
   var autoplayPending = false;
   var speakToken = 0;
@@ -247,12 +256,16 @@
   function fold(text) {
     return String(text || "")
       .toLowerCase()
-      .replace(/đ/g, "d")
+      .replace(/đ/g, "dj")
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9\s]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
+  }
+
+  function foldD(text) {
+    return fold(text).replace(/dj/g, "d");
   }
 
   function levenshtein(a, b) {
@@ -275,14 +288,69 @@
     return prev[b.length];
   }
 
+  function editDistance(a, b) {
+    return Math.min(levenshtein(a, b), levenshtein(a.replace(/dj/g, "d"), b.replace(/dj/g, "d")));
+  }
+
+  function similarity(a, b) {
+    var max = Math.max(a.replace(/dj/g, "d").length, b.replace(/dj/g, "d").length);
+    if (!max) return 0;
+    return 1 - editDistance(a, b) / max;
+  }
+
+  // Two words count as the same when they are equal after folding, differ by
+  // one letter (short words), or are at least 70% alike in spelling.
+  function wordsClose(a, b) {
+    if (!a || !b) return false;
+    if (a === b || a.replace(/dj/g, "d") === b.replace(/dj/g, "d")) return true;
+    var dist = editDistance(a, b);
+    var longest = Math.max(a.length, b.length);
+    if (dist <= 1 && longest >= 3) return true;
+    return similarity(a, b) >= 0.7;
+  }
+
   function isCloseEnough(heard, target) {
     var h = fold(heard);
     var t = fold(target);
-    if (!h) return false;
-    if (h === t) return true;
-    if (h.indexOf(t) !== -1) return true;
-    var maxDist = t.length <= 10 ? 2 : 3;
-    return levenshtein(h, t) <= maxDist;
+    var hw;
+    var tw;
+    var used;
+    var hit = 0;
+    var i;
+    var j;
+    if (!h || !t) return false;
+    if (h === t || foldD(heard) === foldD(target)) return true;
+    if (editDistance(h, t) <= 1) return true;
+    if (similarity(h, t) >= 0.75) return true;
+    hw = h.split(" ");
+    tw = t.split(" ");
+    used = {};
+    for (i = 0; i < tw.length; i++) {
+      for (j = 0; j < hw.length; j++) {
+        if (used[j]) continue;
+        if (wordsClose(tw[i], hw[j])) {
+          used[j] = true;
+          hit++;
+          break;
+        }
+      }
+    }
+    // A word target must be said on its own (or with one filler word), and the
+    // heard word must be close to the whole target, so "vas" in a longer
+    // sentence does not pass for "pas".
+    if (tw.length === 1) {
+      if (hw.length > 2) return false;
+      for (j = 0; j < hw.length; j++) {
+        if (hw[j] === tw[0] || hw[j].replace(/dj/g, "d") === tw[0].replace(/dj/g, "d")) return true;
+        if (hw.length === 1 && wordsClose(tw[0], hw[j]) && similarity(tw[0], hw[j]) >= 0.6) return true;
+      }
+      return false;
+    }
+    // Extra words beyond the target (plus one) mean a different sentence.
+    if (hw.length > tw.length + 1) return false;
+    // Two-word targets need both words; longer ones pass at 70%.
+    if (tw.length === 2) return hit === 2;
+    return hit / tw.length >= 0.7;
   }
 
   function phraseMatches(heard, phrase) {
@@ -354,7 +422,7 @@
 
   function sayNotice() {
     if (!recognitionSupported()) {
-      return "Rozpoznávanie reči tu nie je. Vetu si môžeš zopakovať nahlas aj bez kontroly.";
+      return "Povedz to nahlas a potom si to ukáž.";
     }
     return "";
   }
@@ -430,10 +498,14 @@
     }
   }
 
-  function unlockAudio() {
+  function unlockAudio(event) {
     var el;
     var attempt;
+    var target = event && event.target;
     if (!audioFilesEnabled() || audioUnlocked) return;
+    // Starting a silent clip in the same gesture that opens the mic can clash
+    // with the audio session on iOS, so the mic press does not unlock audio.
+    if (target && target.closest && target.closest("#mic")) return;
     el = getPlayer();
     try {
       el.src = SILENT_MP3;
@@ -691,6 +763,13 @@
     }
   }
 
+  function clearGraceTimer() {
+    if (graceTimer) {
+      clearTimeout(graceTimer);
+      graceTimer = null;
+    }
+  }
+
   function micButton() {
     return document.getElementById("mic");
   }
@@ -705,46 +784,67 @@
     fitLayout();
   }
 
+  function detachRecognition(abort) {
+    var rec = recognition;
+    recognition = null;
+    if (!rec) return;
+    try {
+      rec.onresult = null;
+      rec.onerror = null;
+      rec.onend = null;
+      rec.onspeechend = null;
+      rec.onnomatch = null;
+      if (abort) rec.abort();
+      else rec.stop();
+    } catch (e) {}
+  }
+
   function stopRecognition(abort) {
     clearListenTimer();
-    if (!recognition) return;
-    try {
-      recognition.onresult = null;
-      recognition.onerror = null;
-      recognition.onend = null;
-      if (abort) recognition.abort();
-      else recognition.stop();
-    } catch (e) {}
-    recognition = null;
+    clearGraceTimer();
+    sessionSeq += 1;
+    detachRecognition(abort);
   }
 
   function explainRecognitionFailure(code) {
-    if (code === "not-allowed" || code === "service-not-allowed") {
-      if (isStandalone()) {
-        return "Rozpoznávanie reči v aplikácii na ploche tu nefunguje. Otvor stránku v Safari, alebo vetu len zopakuj nahlas.";
-      }
-      return "Povoľ mikrofón v Nastaveniach.";
+    if (code === "not-allowed") {
+      return "Mikrofón nie je povolený. Povoľ ho a skús to znova.";
+    }
+    if (code === "service-not-allowed") {
+      return "Rozpoznávanie reči tu nie je povolené. Povedz to nahlas a potom si to ukáž.";
     }
     if (code === "language-not-supported") {
-      return "Rozpoznávanie chorvátčiny tu nie je. Vetu si môžeš zopakovať nahlas aj bez kontroly.";
+      return "Rozpoznávanie chorvátčiny tu nie je. Povedz to nahlas a potom si to ukáž.";
     }
-    if (code === "no-speech" || code === "aborted") {
-      return "Nič som nepočul. Podrž tlačidlo a povedz vetu ešte raz.";
+    if (code === "no-speech" || code === "aborted" || code === "nomatch") {
+      return g(
+        "Nič som nepočula, skús to znova a hovor nahlas.",
+        "Nič som nepočul, skús to znova a hovor nahlas.",
+        "Nič som nepočula, skús to znova a hovor nahlas."
+      );
     }
     if (code === "network") {
       return "Rozpoznávanie reči potrebuje internet. Skús to znova, keď budeš online.";
     }
     if (code === "timeout") {
-      return "Rozpoznávanie reči neodpovedalo. Skús to znova, alebo vetu len zopakuj nahlas.";
+      return "Rozpoznávanie reči neodpovedalo. Skús to znova, alebo to len povedz nahlas.";
     }
-    return "Rozpoznávanie reči sa nepodarilo. Skús to znova.";
+    if (code === "unsupported") {
+      return "Povedz to nahlas a potom si to ukáž.";
+    }
+    return "Rozpoznávanie reči sa nepodarilo. Skús to znova, alebo to len povedz nahlas.";
   }
 
   function hideFeedback() {
     var feedback = document.getElementById("feedback");
     var ok = document.getElementById("feedback-ok");
+    var heard = document.getElementById("feedback-heard");
     if (feedback) feedback.hidden = true;
     if (ok) ok.hidden = true;
+    if (heard) {
+      heard.hidden = true;
+      heard.textContent = "";
+    }
   }
 
   function rememberResult(phraseId, patch) {
@@ -758,14 +858,26 @@
     saveState();
   }
 
-  function finishWithTranscript(transcript) {
+  function bestHeard(phrase) {
+    var i;
+    for (i = 0; i < heardList.length; i++) {
+      if (phraseMatches(heardList[i], phrase)) return { text: heardList[i], matched: true };
+    }
+    return { text: finalText || interimText || heardList[0] || "", matched: false };
+  }
+
+  function finishWithTranscript(transcript, matchedKnown) {
     var phrase = currentPhrase();
-    var matched = phraseMatches(transcript, phrase);
-    gotResult = true;
-    stopRecognition(true);
-    resetMic();
+    var matched = matchedKnown != null ? matchedKnown : phraseMatches(transcript, phrase);
     var feedback = document.getElementById("feedback");
     var ok = document.getElementById("feedback-ok");
+    var heard = document.getElementById("feedback-heard");
+    gotResult = true;
+    clearListenTimer();
+    clearGraceTimer();
+    sessionSeq += 1;
+    detachRecognition(false);
+    resetMic();
     if (phrase) {
       rememberResult(phrase.id, { recognitionRan: true, matched: matched });
     }
@@ -773,34 +885,71 @@
     feedback.hidden = false;
     showRevealButton();
     if (matched) {
-      ok.hidden = false;
+      if (ok) ok.hidden = false;
+      if (heard) heard.hidden = true;
       showNotice("");
       if (currentCard() && (currentCard().type === "word" || (currentCard().type === "phrase" && currentCard().single))) {
         revealCroatian(false);
       }
     } else {
-      ok.hidden = true;
-      showNotice("Skús ešte raz, alebo si vetu ukáž.");
+      if (ok) ok.hidden = true;
+      if (heard) {
+        heard.hidden = false;
+        heard.textContent =
+          g("Počula som: ", "Počul som: ", "Počula som: ") + "„" + String(transcript || "").trim() + "“.";
+      }
+      showNotice("Skús to znova, alebo si to ukáž.");
     }
     fitLayout();
   }
 
   function finishWithError(code) {
     var phrase = currentPhrase();
-    stopRecognition(true);
+    clearListenTimer();
+    clearGraceTimer();
+    sessionSeq += 1;
+    detachRecognition(code !== "no-speech" && code !== "aborted" && code !== "nomatch");
     resetMic();
     hideFeedback();
-    if (phrase && code !== "no-speech" && code !== "aborted") {
+    if (phrase && code !== "no-speech" && code !== "aborted" && code !== "nomatch") {
       rememberResult(phrase.id, { recognitionRan: true, matched: false });
     }
     showRevealButton();
     showNotice(explainRecognitionFailure(code));
   }
 
+  // Decide once the engine has had time to deliver its final result.
+  function settleSession() {
+    var phrase = currentPhrase();
+    var best;
+    if (!listening || gotResult) return;
+    best = bestHeard(phrase);
+    if (best.matched || best.text) {
+      finishWithTranscript(best.text, best.matched);
+      return;
+    }
+    finishWithError("no-speech");
+  }
+
+  function armGrace(ms) {
+    var seq = sessionSeq;
+    clearGraceTimer();
+    graceTimer = setTimeout(function () {
+      graceTimer = null;
+      if (seq !== sessionSeq) return;
+      settleSession();
+    }, ms);
+  }
+
   function showRevealButton() {
     var show = document.getElementById("show");
     var line = document.getElementById("reveal");
-    if (show && line && line.hidden && !revealed) show.hidden = false;
+    if (!show) return;
+    if (!recognitionSupported()) {
+      show.hidden = false;
+      return;
+    }
+    if (line && line.hidden && !revealed) show.hidden = false;
   }
 
   function hideRevealButton() {
@@ -821,11 +970,19 @@
     fitLayout();
   }
 
+  function showUnsupported() {
+    var mic = micButton();
+    if (mic) mic.hidden = true;
+    showRevealButton();
+    showNotice("Povedz to nahlas a potom si to ukáž.");
+  }
+
   function startListening() {
     var phrase = currentPhrase();
     var mic = micButton();
+    var seq;
     if (!recognitionSupported()) {
-      refreshNotices();
+      showUnsupported();
       return;
     }
     if (listening || !mic || !phrase) return;
@@ -833,14 +990,21 @@
     hideFeedback();
     showNotice("");
     gotResult = false;
+    released = false;
+    stopping = false;
+    finalText = "";
+    interimText = "";
+    heardList = [];
 
     stopPlayback();
 
+    sessionSeq += 1;
+    seq = sessionSeq;
     recognition = new SpeechRecognitionCtor();
     recognition.lang = "hr-HR";
     recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 3;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 5;
 
     listening = true;
     mic.classList.add("is-holding");
@@ -848,41 +1012,82 @@
     fitLayout();
 
     recognition.onresult = function (event) {
-      var best = "";
+      var finals = [];
+      var interims = [];
+      var results;
       var i;
       var j;
-      var results = event.results || [];
+      var piece;
+      if (seq !== sessionSeq) return;
+      results = event.results || [];
       for (i = 0; i < results.length; i++) {
         for (j = 0; j < results[i].length; j++) {
-          var piece = results[i][j] && results[i][j].transcript;
+          piece = results[i][j] && results[i][j].transcript;
           if (!piece) continue;
-          if (!best) best = piece;
-          if (phraseMatches(piece, phrase)) {
-            finishWithTranscript(piece);
-            return;
-          }
+          if (heardList.indexOf(piece) === -1) heardList.push(piece);
         }
+        piece = results[i][0] && results[i][0].transcript;
+        if (!piece) continue;
+        if (results[i].isFinal === false) interims.push(piece);
+        else finals.push(piece);
       }
-      finishWithTranscript(best);
+      if (finals.length) finalText = finals.join(" ").trim();
+      if (interims.length) interimText = interims.join(" ").trim();
+      // A correct final answer can be shown straight away.
+      if (finals.length && bestHeard(phrase).matched) {
+        finishWithTranscript(bestHeard(phrase).text, true);
+        return;
+      }
+      // After release (or after the engine ended) a final result settles soon.
+      if (finals.length && (released || stopping)) armGrace(250);
     };
 
     recognition.onerror = function (event) {
       var code = (event && event.error) || "chyba";
-      if (code === "aborted" && !listening) return;
+      if (seq !== sessionSeq || !listening) return;
+      if (code === "no-speech" || code === "aborted" || code === "nomatch") {
+        // Often fired by stop() on release before the final result arrives.
+        // Keep whatever was heard and give the result a moment.
+        stopping = true;
+        if (!graceTimer) armGrace(released ? RELEASE_GRACE_MS : END_GRACE_MS);
+        return;
+      }
+      if ((finalText || interimText) && code !== "not-allowed" && code !== "service-not-allowed") {
+        settleSession();
+        return;
+      }
       finishWithError(code);
     };
 
+    recognition.onnomatch = function () {
+      if (seq !== sessionSeq || !listening) return;
+      stopping = true;
+      if (!graceTimer) armGrace(released ? RELEASE_GRACE_MS : END_GRACE_MS);
+    };
+
     recognition.onend = function () {
-      if (!listening) return;
-      if (!gotResult) finishWithError("no-speech");
-      else {
-        stopRecognition(true);
-        resetMic();
+      if (seq !== sessionSeq || !listening) return;
+      stopping = true;
+      if (released) {
+        // Wait out the grace period for a late final result.
+        if (!graceTimer) armGrace(RELEASE_GRACE_MS);
+        else if (finalText) armGrace(250);
+        return;
       }
+      // Ended by itself while still held: short wait for a trailing result.
+      if (bestHeard(phrase).matched) {
+        settleSession();
+        return;
+      }
+      armGrace(END_GRACE_MS);
     };
 
     listenTimer = setTimeout(function () {
-      if (!listening) return;
+      if (seq !== sessionSeq || !listening) return;
+      if (finalText || interimText) {
+        settleSession();
+        return;
+      }
       finishWithError("timeout");
     }, LISTEN_TIMEOUT_MS);
 
@@ -894,13 +1099,22 @@
   }
 
   function releaseHold() {
+    var rec = recognition;
     if (!holding) return;
     holding = false;
-    if (listening && recognition) {
+    released = true;
+    if (!listening) return;
+    if (!rec) {
+      settleSession();
+      return;
+    }
+    if (!stopping) {
       try {
-        recognition.stop();
+        rec.stop();
       } catch (e) {}
     }
+    stopping = true;
+    armGrace(RELEASE_GRACE_MS);
   }
 
   function bindMic(mic) {
@@ -916,9 +1130,19 @@
     });
     mic.addEventListener("pointerup", releaseHold);
     mic.addEventListener("pointercancel", releaseHold);
+    mic.addEventListener("lostpointercapture", function () {
+      if (holding) releaseHold();
+    });
     mic.addEventListener("contextmenu", function (event) {
       event.preventDefault();
     });
+    mic.addEventListener(
+      "touchstart",
+      function (event) {
+        if (event.cancelable) event.preventDefault();
+      },
+      { passive: false }
+    );
   }
 
   function newCardsFor(phrase) {
@@ -1377,6 +1601,7 @@
     for (s = 0; s < stats.length; s++) fitElement(stats[s], 24);
     fitElement(document.querySelector(".feedback-ok"), 24);
     fitElement(document.getElementById("notice"), 20);
+    fitElement(document.getElementById("feedback-heard"), 20);
     fitElement(document.getElementById("play"), 20);
     fitElement(document.getElementById("mic"), 20);
     fitElement(document.getElementById("show"), 20);
@@ -1517,10 +1742,11 @@
         '<div class="card-action"><button type="button" class="btn btn-mic" id="mic">Podrž a hovor</button></div>' +
         '<section class="feedback" id="feedback" hidden aria-live="polite">' +
         '<p class="feedback-ok" id="feedback-ok" hidden><span class="check" aria-hidden="true">✓</span>Výborne, sedí to!</p>' +
+        '<p class="feedback-heard" id="feedback-heard" hidden></p>' +
         "</section>" +
-        (card.review
-          ? '<div class="card-action"><button type="button" class="btn btn-show" id="show">Ukáž</button></div>'
-          : "") +
+        '<div class="card-action"><button type="button" class="btn btn-show" id="show"' +
+        (card.review ? "" : " hidden") +
+        ">Ukáž</button></div>" +
         '<p class="notice" id="notice" hidden></p>';
     } else if (card.type === "word" && phrase) {
       html +=
@@ -1542,10 +1768,11 @@
         '<div class="card-action"><button type="button" class="btn btn-mic" id="mic">Podrž a hovor</button></div>' +
         '<section class="feedback" id="feedback" hidden aria-live="polite">' +
         '<p class="feedback-ok" id="feedback-ok" hidden><span class="check" aria-hidden="true">✓</span>Výborne, sedí to!</p>' +
+        '<p class="feedback-heard" id="feedback-heard" hidden></p>' +
         "</section>" +
-        (card.review
-          ? '<div class="card-action"><button type="button" class="btn btn-show" id="show">Ukáž</button></div>'
-          : "") +
+        '<div class="card-action"><button type="button" class="btn btn-show" id="show"' +
+        (card.review ? "" : " hidden") +
+        ">Ukáž</button></div>" +
         '<p class="notice" id="notice" hidden></p>';
     } else if (card.type === "hear" && phrase) {
       html +=
@@ -1645,6 +1872,7 @@
     }
     var mic = micButton();
     if (mic) bindMic(mic);
+    if (mic && !recognitionSupported()) showUnsupported();
 
     nextBtn.hidden = !card || card.type === "who" || index >= cards.length - 1;
     if (card && card.type === "milestone") nextBtn.hidden = false;
@@ -1850,7 +2078,7 @@
   document.addEventListener(
     "pointerdown",
     function (event) {
-      unlockAudio();
+      unlockAudio(event);
       playPendingAutoplay(event);
     },
     true
@@ -1860,6 +2088,10 @@
     "touchstart",
     function (event) {
       if (!event.changedTouches || !event.changedTouches.length) return;
+      if (event.target && event.target.closest && event.target.closest("#mic")) {
+        touchX = null;
+        return;
+      }
       touchX = event.changedTouches[0].clientX;
     },
     { passive: true }
@@ -2098,6 +2330,7 @@
     },
     fold: fold,
     phraseMatches: phraseMatches,
+    isCloseEnough: isCloseEnough,
     lastRate: function () {
       return lastRate;
     },

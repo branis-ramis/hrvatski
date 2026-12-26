@@ -267,6 +267,7 @@ body {
 
 .feedback[hidden],
 .feedback-ok[hidden],
+.feedback-heard[hidden],
 .notice[hidden],
 .btn[hidden] {
   display: none;
@@ -277,6 +278,23 @@ body {
   color: var(--ok);
   font-size: max(24pt, 1.42rem);
   line-height: 1.25;
+}
+
+.feedback-heard {
+  margin: 0;
+  color: var(--ink);
+  font-size: max(20pt, 1.18rem);
+  font-weight: 400;
+  line-height: 1.25;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+
+.btn-mic {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .check {
