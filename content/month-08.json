@@ -181,7 +181,7 @@
    "situation": "pharmacy",
    "sk": "Bolí ma brucho.",
    "hr": "Boli me trbuh.",
-   "emoji": "🫁"
+   "emoji": "🤢"
   },
   {
    "id": "m08-021",
@@ -893,7 +893,7 @@
    "slot": 1,
    "hr": "trbuh",
    "sk": "brucho",
-   "emoji": "🫁",
+   "emoji": "🤢",
    "accept": []
   },
   {
