@@ -73,8 +73,40 @@
     "VVVVVVX/8xDETgAAA0gAAAAAVVVVVVVVVVVVVVVVVf/zEMRbAAADSAAAAABVVVVVVVVVVVVV" +
     "VVVV";
 
+  function simulatedDate() {
+    var match = /[?&]date=(\d{4}-\d{2}-\d{2})(?:&|$)/.exec(location.search);
+    var check;
+    if (!match) return null;
+    check = new Date(match[1] + "T12:00:00");
+    if (isNaN(check.getTime())) return null;
+    return match[1];
+  }
+
+  function stampOf(date) {
+    var month = String(date.getMonth() + 1).padStart(2, "0");
+    var day = String(date.getDate()).padStart(2, "0");
+    return date.getFullYear() + "-" + month + "-" + day;
+  }
+
+  function addDays(stamp, n) {
+    var d = new Date(stamp + "T12:00:00");
+    d.setDate(d.getDate() + n);
+    return stampOf(d);
+  }
+
+  function isSunday(stamp) {
+    return new Date(stamp + "T12:00:00").getDay() === 0;
+  }
+
+  function forceTest() {
+    return /[?&]test=1(?:&|$)/.test(location.search);
+  }
+
   function todayStamp() {
-    var now = new Date();
+    var simulated = simulatedDate();
+    var now;
+    if (simulated) return simulated;
+    now = new Date();
     var month = String(now.getMonth() + 1).padStart(2, "0");
     var day = String(now.getDate()).padStart(2, "0");
     return now.getFullYear() + "-" + month + "-" + day;
@@ -183,7 +215,13 @@
       words: {},
       practised: [],
       milestonesSeen: {},
-      finishedDates: {}
+      finishedDates: {},
+      lessonsDoneThrough: 0,
+      lessonLog: {},
+      tests: {},
+      activeTest: null,
+      testOfferLater: "",
+      view: ""
     };
   }
 
@@ -205,6 +243,39 @@
     if (!parsed.practised) parsed.practised = [];
     if (!parsed.milestonesSeen) parsed.milestonesSeen = {};
     if (!parsed.finishedDates) parsed.finishedDates = {};
+    if (typeof parsed.lessonsDoneThrough !== "number") parsed.lessonsDoneThrough = 0;
+    if (!parsed.lessonLog) parsed.lessonLog = {};
+    if (!parsed.tests) parsed.tests = {};
+    if (parsed.activeTest === undefined) parsed.activeTest = null;
+    if (typeof parsed.testOfferLater !== "string") parsed.testOfferLater = "";
+    if (typeof parsed.view !== "string") parsed.view = "";
+    // Coming from the review-card version: rebuild today's session without reviews,
+    // and treat everything already introduced as learned.
+    if (!parsed.scheduleV11) {
+      var migDays = [];
+      var migId;
+      var migMax = 0;
+      ["phrases", "words"].forEach(function (storeName) {
+        var store = parsed[storeName] || {};
+        for (migId in store) {
+          if (!Object.prototype.hasOwnProperty.call(store, migId)) continue;
+          var intro = store[migId] && store[migId].introduced;
+          if (!intro) continue;
+          if (!parsed.lessonLog[intro + ":" + migId]) {
+            parsed.lessonLog[intro + ":" + migId] = {
+              id: migId,
+              day: intro,
+              kind: storeName === "words" ? "word" : "phrase"
+            };
+          }
+          if (intro > migMax) migMax = intro;
+        }
+      });
+      if (migMax > parsed.lessonsDoneThrough) parsed.lessonsDoneThrough = migMax;
+      parsed.sessionKey = "";
+      parsed.sessionCards = [];
+      parsed.scheduleV11 = true;
+    }
     return parsed;
   }
 
@@ -214,14 +285,50 @@
     } catch (e) {}
   }
 
+  // Program day = number of non-Sunday calendar days from the first open
+  // through today. Sundays do not advance it (they keep Saturday's number).
+  function programDayOn(stamp) {
+    var end = isSunday(stamp) ? addDays(stamp, -1) : stamp;
+    var span = daysBetween(state.firstOpen, end);
+    var sundays = 0;
+    var k;
+    var cursor;
+    if (span < 0) return 0;
+    cursor = state.firstOpen;
+    for (k = 0; k <= span; k++) {
+      if (isSunday(cursor)) sundays += 1;
+      cursor = addDays(cursor, 1);
+    }
+    return span + 1 - sundays;
+  }
+
   function currentDay() {
     var forced = debugDay();
     if (forced) return forced;
-    return daysBetween(state.firstOpen, todayStamp()) + 1;
+    return programDayOn(todayStamp());
+  }
+
+  function contentSpan() {
+    var max = 0;
+    var i;
+    for (i = 0; i < phrases.length; i++) {
+      if (phrases[i].globalDay > max) max = phrases[i].globalDay;
+    }
+    for (i = 0; i < words.length; i++) {
+      if (words[i].globalDay > max) max = words[i].globalDay;
+    }
+    return max;
+  }
+
+  // A missing later month repeats the earlier content, in order.
+  function contentDayFor(programDay) {
+    var span = contentSpan();
+    if (!span || programDay < 1) return programDay;
+    return ((programDay - 1) % span) + 1;
   }
 
   function sessionKeyFor(day) {
-    if (debugDay()) return "debug-" + day;
+    if (debugDay()) return "debug-" + day + "@" + todayStamp();
     return todayStamp();
   }
 
@@ -442,7 +549,11 @@
   function refreshNotices() {
     var card = currentCard();
     if (listening || !card) return;
-    if (card.type === "phrase" || card.type === "word" || card.type === "hear") {
+    if (state.view === "known") {
+      showNotice("");
+    } else if (card.type === "test") {
+      showNotice(testStage() === "ask" && !recognitionSupported() ? "Povedz to nahlas a potom si to ukáž." : "");
+    } else if (card.type === "phrase" || card.type === "word" || card.type === "hear") {
       showNotice(phraseNotice() || (card.type === "word" || card.type === "phrase" ? sayNotice() : ""));
     } else showNotice("");
   }
@@ -870,6 +981,16 @@
     var phrase = currentPhrase();
     var matched = matchedKnown != null ? matchedKnown : phraseMatches(transcript, phrase);
     var feedback = document.getElementById("feedback");
+    if (currentCard() && currentCard().type === "test" && state.view !== "known") {
+      gotResult = true;
+      clearListenTimer();
+      clearGraceTimer();
+      sessionSeq += 1;
+      detachRecognition(false);
+      resetMic();
+      testVoiceResult(matched, transcript);
+      return;
+    }
     var ok = document.getElementById("feedback-ok");
     var heard = document.getElementById("feedback-heard");
     gotResult = true;
@@ -905,6 +1026,18 @@
 
   function finishWithError(code) {
     var phrase = currentPhrase();
+    var testCard = currentCard();
+    if (testCard && testCard.type === "test" && state.view !== "known") {
+      clearListenTimer();
+      clearGraceTimer();
+      sessionSeq += 1;
+      detachRecognition(code !== "no-speech" && code !== "aborted" && code !== "nomatch");
+      resetMic();
+      // A mic problem never counts as a wrong answer and never blocks:
+      // Ukáž is always there.
+      showNotice(explainRecognitionFailure(code));
+      return;
+    }
     clearListenTimer();
     clearGraceTimer();
     sessionSeq += 1;
@@ -945,6 +1078,10 @@
     var show = document.getElementById("show");
     var line = document.getElementById("reveal");
     if (!show) return;
+    if (currentCard() && currentCard().type === "test") {
+      show.hidden = false;
+      return;
+    }
     if (!recognitionSupported()) {
       show.hidden = false;
       return;
@@ -1216,82 +1353,84 @@
     record.due = null;
   }
 
-  function buildPracticeCards(day) {
-    var fresh = [];
-    var due = [];
-    var built = [];
+  // Weekday lesson: only the new cards of the program day(s) not done yet,
+  // 2 phrases + 2 words per program day. No review cards, no cap.
+  function lessonDaysFor(day) {
+    var list = [];
+    var d;
+    for (d = (state.lessonsDoneThrough || 0) + 1; d <= day; d++) list.push(d);
+    return list;
+  }
+
+  function itemsForProgramDay(programDay) {
+    var contentDay = contentDayFor(programDay);
+    var list = [];
+    var dayWords = [];
     var i;
-    var group;
-    var freshWords = [];
-    var dayCursor;
-    var lastFreshDay = 0;
-
     for (i = 0; i < phrases.length; i++) {
-      var phrase = phrases[i];
-      var record = state.phrases[phrase.id];
-      if (
-        phrase.globalDay <= MAX_DAY &&
-        phrase.globalDay <= day &&
-        !record
-      ) {
-        fresh.push(phrase);
-      } else if (isDue(record, day)) {
-        due.push(phrase);
-      }
+      if (phrases[i].globalDay === contentDay) list.push({ item: phrases[i], kind: "phrase" });
     }
-
-    fresh.sort(function (a, b) {
-      return a.globalDay - b.globalDay;
-    });
-
     if (wordsEnabled()) {
       for (i = 0; i < words.length; i++) {
-        var word = words[i];
-        var wordRecord = state.words[word.id];
-        if (word.globalDay <= MAX_DAY && word.globalDay <= day && !wordRecord) {
-          freshWords.push(word);
-        } else if (isDue(wordRecord, day)) {
-          due.push(word);
-        }
+        if (words[i].globalDay === contentDay) dayWords.push(words[i]);
       }
-      freshWords.sort(function (a, b) {
-        if (a.globalDay !== b.globalDay) return a.globalDay - b.globalDay;
+      dayWords.sort(function (a, b) {
         if ((a.slot || 0) !== (b.slot || 0)) return (a.slot || 0) - (b.slot || 0);
         return a.id < b.id ? -1 : 1;
       });
+      for (i = 0; i < dayWords.length; i++) list.push({ item: dayWords[i], kind: "word" });
     }
+    return list;
+  }
 
-    sortDue(due);
-
-    for (i = 0; i < fresh.length; i++) {
-      if (fresh[i].globalDay > lastFreshDay) lastFreshDay = fresh[i].globalDay;
-    }
-    for (i = 0; i < freshWords.length; i++) {
-      if (freshWords[i].globalDay > lastFreshDay) lastFreshDay = freshWords[i].globalDay;
-    }
-
-    for (dayCursor = 1; dayCursor <= lastFreshDay; dayCursor++) {
-      for (i = 0; i < fresh.length; i++) {
-        if (fresh[i].globalDay === dayCursor) {
-          built = built.concat(newCardsFor(fresh[i]));
+  function buildLessonCards(days) {
+    var built = [];
+    var i;
+    var j;
+    var items;
+    for (i = 0; i < days.length; i++) {
+      items = itemsForProgramDay(days[i]);
+      for (j = 0; j < items.length; j++) {
+        if (items[j].kind === "word") {
+          built.push({ type: "word", wordId: items[j].item.id, review: false, programDay: days[i] });
+        } else {
+          built = built.concat(newCardsFor(items[j].item));
+          built[built.length - 1].programDay = days[i];
         }
       }
-      for (i = 0; i < freshWords.length; i++) {
-        if (freshWords[i].globalDay === dayCursor) {
-          built = built.concat(newWordCards(freshWords[i]));
-        }
-      }
-    }
-
-    for (i = 0; i < due.length; i++) {
-      group = due[i].kind === "word" ? reviewWordCards(due[i]) : reviewCardsFor(due[i]);
-      if (built.length + group.length > MAX_CARDS) {
-        dropReview(due[i]);
-        continue;
-      }
-      built = built.concat(group);
     }
     return built;
+  }
+
+  function recordLearned(days) {
+    var i;
+    var j;
+    var items;
+    for (i = 0; i < days.length; i++) {
+      items = itemsForProgramDay(days[i]);
+      for (j = 0; j < items.length; j++) {
+        // Keyed by program day + id, so a repeated month counts as introduced again.
+        state.lessonLog[days[i] + ":" + items[j].item.id] = {
+          id: items[j].item.id,
+          day: days[i],
+          kind: items[j].kind
+        };
+      }
+    }
+  }
+
+  function learnedItems() {
+    var list = [];
+    var id;
+    var item;
+    for (id in state.lessonLog) {
+      if (!Object.prototype.hasOwnProperty.call(state.lessonLog, id)) continue;
+      var realId = state.lessonLog[id].id || id;
+      item = state.lessonLog[id].kind === "word" ? wordById(realId) : phraseById(realId);
+      if (!item) continue;
+      list.push({ id: realId, kind: state.lessonLog[id].kind, day: state.lessonLog[id].day, item: item });
+    }
+    return list;
   }
 
   function practisedCount() {
@@ -1299,7 +1438,15 @@
   }
 
   function phrasesLearned() {
-    return Object.keys(state.phrases || {}).length;
+    return learnedItems().filter(function (entry) {
+      return entry.kind === "phrase";
+    }).length;
+  }
+
+  function wordsLearned() {
+    return learnedItems().filter(function (entry) {
+      return entry.kind === "word";
+    }).length;
   }
 
   function pendingMilestone() {
@@ -1315,30 +1462,29 @@
 
   function buildSessionCards(day) {
     var built = [];
+    var days = debugDay() ? [day] : lessonDaysFor(day);
+    var sunday = isSunday(todayStamp()) && !debugDay();
     if (!state.welcomeDone) built.push({ type: "welcome" });
     if (!state.installSeen && !isStandalone()) built.push({ type: "install" });
-    built = built.concat(buildPracticeCards(day));
-    built.push({ type: "done" });
+    if (days.length) {
+      built = built.concat(buildLessonCards(days));
+      built.push({ type: "done" });
+      } else if (sunday) {
+      built.push({ type: "rest" });
+    } else {
+      // Program finished for today already (for example reopened later).
+      built.push({ type: "done" });
+    }
     return built;
   }
 
   function applySchedule(day) {
-    var i;
-    var card;
-    var seen = {};
+    var k;
     if (state.scheduleApplied) return;
-    for (i = 0; i < state.sessionCards.length; i++) {
-      card = state.sessionCards[i];
-      if (card.wordId) {
-        if (seen[card.wordId] || card.type !== "word") continue;
-        seen[card.wordId] = true;
-        markWord(card.wordId, day, state.results[card.wordId] || {});
-        continue;
+    for (k = 0; k < state.sessionCards.length; k++) {
+      if (state.sessionCards[k].programDay && state.sessionCards[k].programDay > (state.lessonsDoneThrough || 0)) {
+        state.lessonsDoneThrough = state.sessionCards[k].programDay;
       }
-      if (!card.phraseId || seen[card.phraseId]) continue;
-      if (card.type !== "phrase" && card.type !== "hear") continue;
-      seen[card.phraseId] = true;
-      markPhrase(card.phraseId, day, state.results[card.phraseId] || {});
     }
     state.scheduleApplied = true;
     saveState();
@@ -1394,9 +1540,265 @@
     state.practised.push(stamp);
   }
 
+  // ----- Sunday test -----
+
+  function shuffle(list) {
+    var i;
+    var j;
+    var tmp;
+    for (i = list.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      tmp = list[i];
+      list[i] = list[j];
+      list[j] = tmp;
+    }
+    return list;
+  }
+
+  function testRecord(sunday) {
+    return state.tests[sunday] || null;
+  }
+
+  function testDone(sunday) {
+    var rec = testRecord(sunday);
+    return !!(rec && rec.done);
+  }
+
+  // Items for the test of Sunday S: everything introduced by program days
+  // after the previous test Sunday (or after the last completed test, if an
+  // earlier one was never done), plus up to 4 random older items.
+  function testItemsFor(sunday, upToDay) {
+    var prevThrough = programDayOn(addDays(sunday, -7));
+    var through = upToDay != null ? upToDay : programDayOn(sunday);
+    var learned = learnedItems();
+    var week = [];
+    var older = [];
+    var inWeek = {};
+    var seenOld = {};
+    var i;
+    for (i = 0; i < learned.length; i++) {
+      if (learned[i].day > prevThrough && learned[i].day <= through && !inWeek[learned[i].id]) {
+        inWeek[learned[i].id] = true;
+        week.push(learned[i]);
+      }
+    }
+    for (i = 0; i < learned.length; i++) {
+      if (learned[i].day <= prevThrough && !inWeek[learned[i].id] && !seenOld[learned[i].id]) {
+        seenOld[learned[i].id] = true;
+        older.push(learned[i]);
+      }
+    }
+    shuffle(older);
+    older = older.slice(0, 4);
+    return shuffle(week.concat(older));
+  }
+
+  // Pending Sunday tests, oldest first. A Sunday is a test Sunday when at
+  // least 6 program days (a full first week of lessons) lie before it.
+  function pendingTests() {
+    var today = todayStamp();
+    var list = [];
+    var cursor;
+    var guard = 0;
+    if (!state.firstOpen) return list;
+    cursor = state.firstOpen;
+    while (daysBetween(cursor, today) >= 0 && guard < 800) {
+      if (
+        isSunday(cursor) &&
+        programDayOn(cursor) >= 6 &&
+        !testDone(cursor) &&
+        !(state.activeTest && state.activeTest.sunday === cursor)
+      ) {
+        list.push(cursor);
+      }
+      cursor = addDays(cursor, 1);
+      guard += 1;
+    }
+    return list;
+  }
+
+  function makeTest(sunday, forced) {
+    var items = testItemsFor(sunday, forced ? Math.max(programDayOn(sunday), state.lessonsDoneThrough || 0, currentDay()) : null);
+    var queue = [];
+    var i;
+    for (i = 0; i < items.length; i++) {
+      queue.push({ id: items[i].id, kind: items[i].kind, retry: false });
+    }
+    return {
+      sunday: sunday,
+      forced: !!forced,
+      queue: queue,
+      pos: 0,
+      total: queue.length,
+      firstCorrect: 0,
+      stage: "intro",
+      started: false,
+      finished: false
+    };
+  }
+
+  function testCardFor(entry) {
+    var card = { type: "test", retry: !!entry.retry };
+    if (entry.kind === "word") card.wordId = entry.id;
+    else card.phraseId = entry.id;
+    return card;
+  }
+
+  function testSessionCards(test) {
+    var built = [];
+    if (!state.welcomeDone) built.push({ type: "welcome" });
+    if (!state.installSeen && !isStandalone()) built.push({ type: "install" });
+    if (test.stage === "intro") built.push({ type: "test-intro", sunday: test.sunday });
+    else if (test.stage === "score") built.push({ type: "test-score", sunday: test.sunday });
+    else if (test.queue.length) built.push(testCardFor(test.queue[test.pos]));
+    else built.push({ type: "test-score", sunday: test.sunday });
+    return built;
+  }
+
+  function showTest(test) {
+    state.activeTest = test;
+    state.sessionCards = testSessionCards(test);
+    cards = state.sessionCards;
+    index = cards.length - 1;
+    state.sessionIndex = index;
+    state.sessionComplete = false;
+    saveState();
+  }
+
+  function startTestRun() {
+    var test = state.activeTest;
+    if (!test) return;
+    if (!test.queue.length) {
+      test.stage = "score";
+      test.finished = true;
+      finishTestRecord(test);
+    } else {
+      test.stage = "run";
+      test.started = true;
+      test.pos = 0;
+    }
+    state.sessionCards = testSessionCards(test);
+    cards = state.sessionCards;
+    index = cards.length - 1;
+    state.sessionIndex = index;
+    saveState();
+    renderCard();
+  }
+
+  function finishTestRecord(test) {
+    var passed = true;
+    state.tests[test.sunday] = {
+      done: true,
+      passed: passed,
+      first: test.firstCorrect,
+      total: test.total,
+      on: todayStamp()
+    };
+    reportTest(test);
+  }
+
+  function answerTest(correct) {
+    var test = state.activeTest;
+    var entry;
+    if (!test || test.stage !== "run") return;
+    entry = test.queue[test.pos];
+    if (!entry) return;
+    if (!entry.retry && correct) test.firstCorrect += 1;
+    if (!correct) test.queue.push({ id: entry.id, kind: entry.kind, retry: true });
+    test.pos += 1;
+    test.cardStage = "ask";
+    test.heardText = "";
+    if (test.pos >= test.queue.length) {
+      test.stage = "score";
+      test.finished = true;
+      finishTestRecord(test);
+    }
+    state.sessionCards = testSessionCards(test);
+    cards = state.sessionCards;
+    index = cards.length - 1;
+    state.sessionIndex = index;
+    saveState();
+    renderCard();
+  }
+
+  function beginPendingTest() {
+    var sunday = state.pendingSunday;
+    if (!sunday) return;
+    showTest(makeTest(sunday, false));
+    startTestRun();
+  }
+
+  function leaveTestScore() {
+    var test = state.activeTest;
+    if (test) {
+      state.tests[test.sunday] = state.tests[test.sunday] || { done: true, passed: true, first: test.firstCorrect, total: test.total, on: todayStamp() };
+      state.tests[test.sunday].seen = true;
+    }
+    state.activeTest = null;
+    state.sessionKey = "";
+    saveState();
+    startSession();
+    renderCard();
+  }
+
   function startSession() {
     var day = currentDay();
     var key = sessionKeyFor(day);
+    var pending;
+    var today = todayStamp();
+    var rec;
+
+    // A test in progress (or its score not yet seen) always resumes first.
+    if (state.activeTest && !(state.activeTest.finished && state.tests[state.activeTest.sunday] && state.tests[state.activeTest.sunday].seen)) {
+      state.sessionKey = key;
+      state.sessionDay = day;
+      state.sessionCards = testSessionCards(state.activeTest);
+      cards = state.sessionCards;
+      index = cards.length - 1;
+      if (state.activeTest.stage === "intro") index = 0;
+      state.sessionIndex = index;
+      saveState();
+      return;
+    }
+    if (state.activeTest && state.activeTest.finished) state.activeTest = null;
+
+    if (forceTest() && !(state.sessionKey === key && state.forcedTestShown === key)) {
+      state.forcedTestShown = key;
+      state.sessionKey = key;
+      state.sessionDay = day;
+      showTest(makeTest(isSunday(today) ? today : addDays(today, -new Date(today + "T12:00:00").getDay()), true));
+      index = 0;
+      state.sessionIndex = 0;
+      saveState();
+      return;
+    }
+
+    pending = pendingTests();
+    if (pending.length && state.testOfferLater !== today) {
+      state.sessionKey = key;
+      state.sessionDay = day;
+      state.sessionComplete = false;
+      state.scheduleApplied = false;
+      state.results = {};
+      state.pendingSunday = pending[0];
+      state.sessionCards = [];
+      if (!state.welcomeDone) state.sessionCards.push({ type: "welcome" });
+      if (!state.installSeen && !isStandalone()) state.sessionCards.push({ type: "install" });
+      if (isSunday(today) && pending[0] === today) {
+        state.sessionCards.push({ type: "test-intro", sunday: pending[0] });
+      } else {
+        state.sessionCards.push({ type: "test-offer", sunday: pending[0] });
+      }
+      cards = state.sessionCards;
+      index = 0;
+      state.sessionIndex = 0;
+      saveState();
+      return;
+    }
+
+    // Sunday after its test is done: show the score again, no lesson.
+    rec = isSunday(today) && !debugDay() ? testRecord(today) : null;
+
     if (state.sessionKey === key && state.sessionCards.length) {
       if (state.sessionComplete) {
         state.sessionCards = state.sessionCards.filter(function (card) {
@@ -1466,6 +1868,27 @@
     var current = 0;
     var card = currentCard();
     var counts;
+    if (state.view === "known") {
+      progressLabel.textContent = "Hrvatski";
+      barEl.hidden = true;
+      return;
+    }
+    if (state.activeTest && card && (card.type === "test" || card.type === "test-score" || card.type === "test-intro")) {
+      var tq = state.activeTest.queue;
+      var uniq = state.activeTest.total;
+      var solved = 0;
+      var seenIds = {};
+      for (i = 0; i < tq.length; i++) {
+        if (i < state.activeTest.pos && tq[i]) seenIds[tq[i].id] = true;
+      }
+      solved = Object.keys(seenIds).length;
+      progressEl.hidden = false;
+      barEl.hidden = false;
+      if (card.type === "test-score") solved = uniq;
+      progressLabel.textContent = "Test";
+      barFill.style.width = (uniq ? Math.round((solved / uniq) * 100) : 0) + "%";
+      return;
+    }
     for (i = 0; i < cards.length; i++) {
       if (isPractice(cards[i])) practice.push(i);
     }
@@ -1678,11 +2101,20 @@
   function renderCard() {
     var card = currentCard();
     var phrase = currentPhrase();
+    if (card && card.programDay && state.view !== "known") {
+      recordLearned([card.programDay]);
+    }
+    if (state && state.view === "known") {
+      card = { type: "known" };
+      phrase = null;
+    }
     var html = '<section class="card';
     if (card && card.type === "done") html += " is-done";
     if (card && card.type === "milestone") html += " is-mile";
     if (card && (card.type === "word" || card.type === "phrase")) html += " is-merged";
-    if (card && (card.type === "word" || card.type === "phrase" || card.type === "hear")) html += " is-cue";
+    if (card && (card.type === "word" || card.type === "phrase" || card.type === "hear" || card.type === "test")) html += " is-cue";
+    if (card && card.type === "test-score") html += " is-done";
+    if (card && card.type === "known") html += " is-known";
     html += '"><div class="card-body">';
     stopRecognition(true);
     resetMic();
@@ -1803,9 +2235,104 @@
         escapeHtml(practisedLine(practisedCount())) +
         "</p>" +
         '<p class="stat-line">' +
-        escapeHtml(learnedLine(phrasesLearned(), Object.keys(state.words || {}).length)) +
+        escapeHtml(learnedLine(phrasesLearned(), wordsLearned())) +
         "</p>" +
         '<div class="card-action"><button type="button" class="btn btn-replay" id="replay">Zopakuj dnešok</button></div>';
+    } else if (card.type === "rest") {
+      html +=
+        '<p class="emoji" aria-hidden="true">🌿</p>' +
+        '<p class="done-title">Dnes je nedeľa</p>' +
+        '<p class="done-line">Oddýchni si, zajtra pokračujeme.</p>';
+    } else if (card.type === "test-offer") {
+      html +=
+        '<p class="emoji" aria-hidden="true">📝</p>' +
+        '<p class="done-title">Nedeľný test</p>' +
+        '<p class="done-line">Máš pripravený krátky test. Môžeš ho spraviť teraz, alebo neskôr.</p>' +
+        '<div class="card-action"><button type="button" class="btn btn-later" id="later">Neskôr</button></div>';
+    } else if (card.type === "test-intro") {
+      html +=
+        '<p class="emoji" aria-hidden="true">📝</p>' +
+        '<p class="done-title">Nedeľný test</p>' +
+        '<p class="done-line">Skús si spomenúť na chorvátske vety a slová. Keď si nebudeš vedieť, ťukni na Ukáž.</p>';
+    } else if (card.type === "test" && phrase) {
+      var tStage = (state.activeTest && state.activeTest.cardStage) || "ask";
+      html +=
+        (card.retry ? '<p class="review-label">Ešte raz</p>' : '<p class="review-label">Nedeľný test</p>') +
+        '<p class="emoji" aria-hidden="true">' +
+        escapeHtml(phrase.emoji) +
+        "</p>" +
+        '<p class="croatian" id="reveal" lang="hr"' +
+        (tStage === "revealed" || tStage === "miss" ? "" : " hidden") +
+        ">" +
+        escapeHtml(phrase.hr) +
+        "</p>" +
+        '<p class="slovak" lang="sk">' +
+        escapeHtml(phrase.sk) +
+        "</p>";
+      if (tStage === "ask") {
+        html +=
+          '<div class="card-action"><button type="button" class="btn btn-mic" id="mic">Podrž a hovor</button></div>' +
+          '<section class="feedback" id="feedback" hidden aria-live="polite">' +
+          '<p class="feedback-ok" id="feedback-ok" hidden><span class="check" aria-hidden="true">✓</span>Výborne, sedí to!</p>' +
+          '<p class="feedback-heard" id="feedback-heard" hidden></p>' +
+          "</section>" +
+          '<div class="card-action"><button type="button" class="btn btn-show" id="show">Ukáž</button></div>' +
+          '<p class="notice" id="notice" hidden></p>';
+      } else if (tStage === "heard-miss") {
+        html +=
+          '<section class="feedback" id="feedback" aria-live="polite">' +
+          '<p class="feedback-heard" id="feedback-heard">' +
+          escapeHtml((state.activeTest && state.activeTest.heardText) || "") +
+          "</p>" +
+          "</section>" +
+          '<div class="card-action"><button type="button" class="btn btn-show" id="show">Ukáž</button></div>' +
+          '<p class="notice" id="notice" hidden>Nič to, na konci si to zopakuješ.</p>';
+      } else if (tStage === "revealed") {
+        html +=
+          '<div class="card-actions know-actions">' +
+          '<button type="button" class="btn btn-knew" id="knew">' +
+          g("Vedela som", "Vedel som", "Vedela som") +
+          "</button>" +
+          '<button type="button" class="btn btn-knew" id="notknew">' +
+          g("Nevedela som", "Nevedel som", "Nevedela som") +
+          "</button>" +
+          "</div>";
+      } else if (tStage === "ok") {
+        html +=
+          '<section class="feedback" id="feedback" aria-live="polite">' +
+          '<p class="feedback-ok" id="feedback-ok"><span class="check" aria-hidden="true">✓</span>Výborne, sedí to!</p>' +
+          "</section>";
+      } else if (tStage === "miss") {
+        html += '<p class="notice" id="notice">Nič to, na konci si to zopakuješ.</p>';
+      }
+    } else if (card.type === "test-score") {
+      var trec = testRecord(card.sunday) || {};
+      var tFirst = trec.first != null ? trec.first : 0;
+      var tTotal = trec.total != null ? trec.total : 0;
+      html +=
+        '<div class="done-burst">' +
+        '<span class="speck" style="left:18%;top:8%"></span>' +
+        '<span class="speck" style="left:72%;top:4%;background:#d7b39a"></span>' +
+        '<span class="speck" style="left:46%;top:0;background:#b7c9a8"></span>' +
+        '<span class="speck" style="left:30%;top:2%;background:#9fc3c0"></span>' +
+        '<span class="speck" style="left:60%;top:10%;background:#e2c27a"></span>' +
+        '<p class="emoji" aria-hidden="true">🎉</p>' +
+        "</div>" +
+        '<p class="done-title">Test je hotový!</p>' +
+        '<p class="score-line">' +
+        tFirst +
+        " z " +
+        tTotal +
+        " napoprvé</p>" +
+        '<p class="done-line">' +
+        escapeHtml(
+          tFirst === tTotal
+            ? "Všetko napoprvé. Klobúk dole!"
+            : g("Zvládla si to, všetko si nakoniec vedela.", "Zvládol si to, všetko si nakoniec vedel.", "Všetko je nakoniec hotové.")
+        ) +
+        "</p>";
+    } else if (card.type === "known") {
+      html += knownListHtml();
     } else if (card.type === "milestone") {
       html +=
         '<p class="emoji" aria-hidden="true">' +
@@ -1827,7 +2354,7 @@
 
     document.body.style.background = "";
     document.documentElement.style.background = "";
-    if (phrase && (card.type === "phrase" || card.type === "hear") && card.phraseId) {
+    if (phrase && (card.type === "phrase" || card.type === "hear" || card.type === "test") && card.phraseId) {
       document.body.style.background = situationColor(phrase);
       document.documentElement.style.background = situationColor(phrase);
     }
@@ -1873,17 +2400,263 @@
     var mic = micButton();
     if (mic) bindMic(mic);
     if (mic && !recognitionSupported()) showUnsupported();
+    bindExtraButtons();
 
     nextBtn.hidden = !card || card.type === "who" || index >= cards.length - 1;
     if (card && card.type === "milestone") nextBtn.hidden = false;
     if (card && card.type === "done" && index < cards.length - 1) nextBtn.hidden = false;
+    nextBtn.textContent = "Ďalej";
+    nextBtn.classList.remove("btn-back");
+    if (card && (card.type === "test-intro" || card.type === "test-offer")) {
+      nextBtn.hidden = false;
+      nextBtn.textContent = "Začať test";
+    }
+    if (card && card.type === "test") {
+      var st = (state.activeTest && state.activeTest.cardStage) || "ask";
+      nextBtn.hidden = !(st === "ok" || st === "miss" || st === "heard-miss");
+    }
+    if (card && card.type === "test-score") nextBtn.hidden = false;
+    if (card && card.type === "rest") nextBtn.hidden = true;
+    if (card && card.type === "known") {
+      nextBtn.hidden = false;
+      nextBtn.textContent = "Späť";
+      nextBtn.classList.add("btn-back");
+    }
     renderProgress();
+    renderKnownLink();
     refreshNotices();
     stage.scrollTop = 0;
     window.scrollTo(0, 0);
     fitLayout();
     probeCardAudio();
     tryAutoplay();
+  }
+
+  function testStage() {
+    return (state.activeTest && state.activeTest.cardStage) || "ask";
+  }
+
+  function setTestStage(stage, heardText) {
+    if (!state.activeTest) return;
+    state.activeTest.cardStage = stage;
+    if (heardText != null) state.activeTest.heardText = heardText;
+    saveState();
+  }
+
+  // Voice result on a test card. Uses the same lenient matching as lessons.
+  function testVoiceResult(matched, transcript) {
+    var card = currentCard();
+    if (!card || card.type !== "test") return false;
+    if (testStage() !== "ask") return true;
+    if (matched) {
+      setTestStage("ok");
+      revealCroatian(false);
+    } else {
+      setTestStage(
+        "heard-miss",
+        g("Počula som: ", "Počul som: ", "Počula som: ") + "„" + String(transcript || "").trim() + "“."
+      );
+    }
+    renderCard();
+    return true;
+  }
+
+  function bindExtraButtons() {
+    var knew = document.getElementById("knew");
+    var notknew = document.getElementById("notknew");
+    var later = document.getElementById("later");
+    var show = document.getElementById("show");
+    var card = currentCard();
+    if (knew) {
+      knew.addEventListener("click", function () {
+        setTestStage("answered-ok");
+        answerTest(true);
+      });
+    }
+    if (notknew) {
+      notknew.addEventListener("click", function () {
+        answerTest(false);
+      });
+    }
+    if (later) {
+      later.addEventListener("click", function () {
+        state.testOfferLater = todayStamp();
+        state.sessionKey = "";
+        saveState();
+        startSession();
+        renderCard();
+      });
+    }
+    if (show && card && card.type === "test") {
+      show.addEventListener("click", function () {
+        stopRecognition(true);
+        resetMic();
+        if (testStage() === "heard-miss") {
+          setTestStage("miss");
+        } else {
+          setTestStage("revealed");
+        }
+        renderCard();
+      });
+    }
+    markWideKnownRows();
+    var known = document.getElementById("known-link");
+    if (known) {
+      known.addEventListener("click", openKnown);
+    }
+    var plays = document.querySelectorAll(".known-play");
+    var i;
+    for (i = 0; i < plays.length; i++) {
+      plays[i].addEventListener("click", function (event) {
+        var id = event.currentTarget.getAttribute("data-id");
+        var item = phraseById(id) || wordById(id);
+        if (!item) return;
+        stopPlayback();
+        if (!audioFilesEnabled()) {
+          speakCroatian(item.hr, RATE, true);
+          return;
+        }
+        playClip(phraseAudioUrl(id, false), item.hr, RATE, true, null);
+      });
+    }
+  }
+
+  function learnedCount() {
+    var list = learnedItems();
+    var seen = {};
+    var n = 0;
+    var i;
+    for (i = 0; i < list.length; i++) {
+      if (!seen[list[i].id]) {
+        seen[list[i].id] = true;
+        n += 1;
+      }
+    }
+    return n;
+  }
+
+  function knownListHtml() {
+    var list = learnedItems();
+    var groups = {};
+    var days = [];
+    var html = '<p class="known-title">Čo už viem</p>';
+    var i;
+    var d;
+    var rows;
+    list.forEach(function (entry) {
+      var key = String(entry.day);
+      if (!groups[key]) {
+        groups[key] = [];
+        days.push(entry.day);
+      }
+      groups[key].push(entry);
+    });
+    days.sort(function (a, b) {
+      return b - a;
+    });
+    if (!list.length) html += '<p class="known-empty">Zatiaľ tu nič nie je.</p>';
+    for (d = 0; d < days.length; d++) {
+      rows = groups[String(days[d])];
+      rows.sort(function (a, b) {
+        if (a.kind !== b.kind) return a.kind === "phrase" ? -1 : 1;
+        return a.id < b.id ? -1 : 1;
+      });
+      html += '<h2 class="known-day">Deň ' + days[d] + "</h2>";
+      for (i = 0; i < rows.length; i++) {
+        html +=
+          '<div class="known-row">' +
+          '<span class="known-emoji' +
+          (rows[i].kind === "word" ? " is-word" : "") +
+          '" aria-hidden="true">' +
+          escapeHtml(rows[i].item.emoji) +
+          "</span>" +
+          '<span class="known-hr" lang="hr">' +
+          escapeHtml(rows[i].item.hr) +
+          "</span>" +
+          '<span class="known-sk" lang="sk">' +
+          escapeHtml(rows[i].item.sk) +
+          (rows[i].kind === "word" ? ' <span class="known-tag">slovo</span>' : "") +
+          "</span>" +
+          '<button type="button" class="known-play" data-id="' +
+          escapeHtml(rows[i].id) +
+          '" aria-label="Vypočuť">▶</button>' +
+          "</div>";
+      }
+    }
+    return html;
+  }
+
+  function wraps(el) {
+    var lh;
+    if (!el) return false;
+    lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.2;
+    return el.getBoundingClientRect().height > lh * 1.6;
+  }
+
+  function markWideKnownRows() {
+    var rows = document.querySelectorAll(".known-row");
+    var i;
+    var hr;
+    var sk;
+    for (i = 0; i < rows.length; i++) rows[i].classList.remove("is-wide");
+    for (i = 0; i < rows.length; i++) {
+      hr = rows[i].querySelector(".known-hr");
+      sk = rows[i].querySelector(".known-sk");
+      if (wraps(hr) || wraps(sk)) {
+        rows[i].classList.add("is-wide");
+      }
+    }
+  }
+
+  function openKnown() {
+    state.view = "known";
+    saveState();
+    renderCard();
+  }
+
+  function closeKnown() {
+    state.view = "";
+    saveState();
+    renderCard();
+  }
+
+  function renderKnownLink() {
+    var link = document.getElementById("known-link");
+    var card = currentCard();
+    var n = learnedCount();
+    var firstOfSession = index === 0;
+    var show;
+    if (!link) return;
+    show =
+      n > 0 &&
+      card &&
+      state.view !== "known" &&
+      card.type !== "who" &&
+      card.type !== "test" &&
+      card.type !== "test-intro" &&
+      card.type !== "test-offer" &&
+      card.type !== "test-score" &&
+      (firstOfSession || card.type === "done" || card.type === "rest" || card.type === "test-score");
+    link.hidden = !show;
+    link.textContent = "Čo už viem (" + n + ")";
+  }
+
+  var sessionCardsBeforeKnown = null;
+
+  function reportTest(test) {
+    var record;
+    if (!who || !endpoint()) return;
+    record = {
+      who: who,
+      date: todayStamp(),
+      type: "test",
+      sunday: test.sunday,
+      passed: true,
+      first: test.firstCorrect,
+      total: test.total,
+      v: 1
+    };
+    queueRecord(record);
   }
 
   function chooseWho(value) {
@@ -1916,6 +2689,8 @@
 
   function reportActivity(finished) {
     var counts;
+    if (!practiceTotalNow()) return;
+    if (state.view === "known") return;
     var record;
     var stamp;
     if (!who || !endpoint()) return;
@@ -1957,7 +2732,7 @@
 
   function queueRecord(record) {
     var queue = loadQueue();
-    queue[record.who + "|" + record.date] = record;
+    queue[record.who + "|" + record.date + (record.type === "test" ? "|test|" + record.sunday : "")] = record;
     saveQueue(queue);
     flushQueue();
   }
@@ -2026,7 +2801,29 @@
 
   function goNext() {
     var card = currentCard();
+    if (state.view === "known") {
+      closeKnown();
+      return;
+    }
     if (!card || card.type === "who") return;
+    if (card.type === "test-intro" || card.type === "test-offer") {
+      if (card.type === "test-offer" || !state.activeTest) {
+        state.pendingSunday = card.sunday;
+        showTest(makeTest(card.sunday, false));
+      }
+      startTestRun();
+      return;
+    }
+    if (card.type === "test") {
+      var st = testStage();
+      if (st === "ok") answerTest(true);
+      else if (st === "miss" || st === "heard-miss") answerTest(false);
+      return;
+    }
+    if (card.type === "test-score") {
+      leaveTestScore();
+      return;
+    }
     if (card.type === "milestone") {
       state.sessionCards = state.sessionCards.filter(function (item) {
         return item.type !== "milestone";
@@ -2063,6 +2860,9 @@
   }
 
   function goTo(nextIndex) {
+    var here = currentCard();
+    if (state.view === "known") return;
+    if (here && (here.type === "test" || here.type === "test-intro" || here.type === "test-offer" || here.type === "test-score")) return;
     if (nextIndex < 0 || nextIndex >= cards.length) return;
     if (cards[nextIndex] && cards[nextIndex].type === "milestone") return;
     index = nextIndex;
