@@ -66,9 +66,9 @@ body {
   margin: 0 auto;
   padding:
     calc(8pt + env(safe-area-inset-top, 0px))
-    calc(12pt + env(safe-area-inset-right, 0px))
+    calc(4pt + env(safe-area-inset-right, 0px))
     calc(8pt + env(safe-area-inset-bottom, 0px))
-    calc(12pt + env(safe-area-inset-left, 0px));
+    calc(4pt + env(safe-area-inset-left, 0px));
 }
 
 .progress {
@@ -802,4 +802,40 @@ body {
   .card.is-done .score-line {
     animation: none;
   }
+}
+
+/* Fixed message slot under Podrž a hovor: always reserves room for the
+   feedback and notices, so showing a message never moves the card. */
+.msg-slot {
+  height: 60pt;
+  margin-top: 4pt;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: visible;
+}
+.msg-slot .feedback {
+  margin-top: 4pt;
+}
+.msg-slot .notice {
+  margin-top: 3pt;
+}
+/* Use the card's side padding so the longest messages fit on 2 lines at 20pt. */
+.msg-slot .notice,
+.msg-slot .feedback {
+  margin-left: -16pt;
+  margin-right: -16pt;
+  max-width: none;
+  width: calc(100% + 32pt);
+}
+.msg-slot .slot-show {
+  margin-top: 6pt;
+}
+.msg-slot .slot-show:not(:has(button:not([hidden]))) {
+  display: none;
+}
+/* The swapped mic label stays on one line, so the button keeps its size. */
+.btn-mic {
+  white-space: nowrap;
 }

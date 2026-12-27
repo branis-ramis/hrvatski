@@ -18,6 +18,19 @@
   var LISTEN_TIMEOUT_MS = 15000;
   var RELEASE_GRACE_MS = 1000;
   var END_GRACE_MS = 700;
+  // iOS 27 WebKit bug 326069: after the first session, recognition can get
+  // silent audio. If audio started but no speech started within this time
+  // while the button is still held, treat it as that bug.
+  var SILENT_MIC_MS = 5000;
+  var silentMicTimer = null;
+  var audioStarted = false;
+  var speechStarted = false;
+  var soundStarted = false;
+  // Silent sessions in a row, kept in memory only (a full reopen tries the mic again).
+  var silentMicCount = 0;
+  var micSkipped = false;
+  var SILENT_MIC_TEXT = "Mikrofón dnes nechce počúvať. Povedz to nahlas a ukáž si to.";
+  var MIC_SKIP_LABEL = "Povedz nahlas a ukáž si";
   var BASE_PX = 17;
   var TYPE_CAP = 1.35;
 
@@ -245,7 +258,8 @@
       lessonCards: [],
       lessonCardsKey: "",
       practiceTest: null,
-      scheduleV15: true
+      scheduleV15: true,
+      scheduleV18: true
     };
   }
 
@@ -313,6 +327,37 @@
       }
       if (parsed.view === "known" && hadRest) parsed.view = "";
       parsed.scheduleV15 = true;
+    }
+    // v18: "Čo už viem" lists only cards actually shown. Earlier versions logged
+    // a whole program day as soon as its first card appeared. Keep finished
+    // program days, and from an unfinished session keep only the cards up to
+    // the current one.
+    if (!parsed.scheduleV18) {
+      var keptLog = {};
+      var logKey;
+      var throughDay = parsed.lessonsDoneThrough || 0;
+      var savedCards = parsed.sessionCards || [];
+      var shownUpTo = parsed.sessionComplete ? savedCards.length - 1 : Math.min(parsed.sessionIndex || 0, savedCards.length - 1);
+      var ci;
+      var shownCard;
+      var shownId;
+      for (logKey in parsed.lessonLog) {
+        if (!Object.prototype.hasOwnProperty.call(parsed.lessonLog, logKey)) continue;
+        if ((parsed.lessonLog[logKey].day || 0) <= throughDay) keptLog[logKey] = parsed.lessonLog[logKey];
+      }
+      for (ci = 0; ci <= shownUpTo; ci++) {
+        shownCard = savedCards[ci];
+        if (!shownCard || !shownCard.programDay) continue;
+        shownId = shownCard.type === "word" ? shownCard.wordId : shownCard.phraseId;
+        if (!shownId) continue;
+        keptLog[shownCard.programDay + ":" + shownId] = {
+          id: shownId,
+          day: shownCard.programDay,
+          kind: shownCard.type === "word" ? "word" : "phrase"
+        };
+      }
+      parsed.lessonLog = keptLog;
+      parsed.scheduleV18 = true;
     }
     return parsed;
   }
@@ -1023,8 +1068,63 @@
     listening = false;
     if (!mic) return;
     mic.classList.remove("is-holding");
-    mic.textContent = "Podrž a hovor";
+    mic.textContent = micSkipped ? MIC_SKIP_LABEL : "Podrž a hovor";
     fitLayout();
+  }
+
+  function clearSilentMicTimer() {
+    if (silentMicTimer) {
+      clearTimeout(silentMicTimer);
+      silentMicTimer = null;
+    }
+  }
+
+  // Speech (or any sound or result) means the mic works: forget earlier silence.
+  function noteMicHeard() {
+    speechStarted = true;
+    silentMicCount = 0;
+    clearSilentMicTimer();
+  }
+
+  // The mic got silent audio (assumed iOS bug): no error, calm message, and
+  // straight to the revealed answer so the parent can compare and continue.
+  function handleSilentMic() {
+    var card = currentCard();
+    var isTest = !!(card && card.type === "test" && state.view !== "known");
+    clearSilentMicTimer();
+    clearListenTimer();
+    clearGraceTimer();
+    sessionSeq += 1;
+    // End quietly: stop(), then abort() if the engine does not report the end.
+    detachRecognition(false);
+    listening = false;
+    resetMic();
+    recognitionSessionClosed();
+    silentMicCount += 1;
+    if (silentMicCount >= 2) micSkipped = true;
+    if (isTest) {
+      if (testStage() === "ask") setTestStage("revealed");
+      renderCard();
+      showNotice(SILENT_MIC_TEXT);
+      return;
+    }
+    hideFeedback();
+    revealCroatian(false);
+    resetMic();
+    showNotice(SILENT_MIC_TEXT);
+    fitLayout();
+  }
+
+  // Mic skipped for the rest of this app session: a tap reveals the answer.
+  function revealFromSkippedMic() {
+    var card = currentCard();
+    stopPlayback();
+    if (card && card.type === "test" && state.view !== "known") {
+      if (testStage() === "ask") setTestStage("revealed");
+      renderCard();
+      return;
+    }
+    revealCroatian();
   }
 
   var retiredRecognitions = [];
@@ -1117,6 +1217,7 @@
     var had = !!recognition || listening;
     clearListenTimer();
     clearGraceTimer();
+    clearSilentMicTimer();
     sessionSeq += 1;
     detachRecognition(abort);
     if (had) recognitionSessionClosed();
@@ -1343,6 +1444,10 @@
     heardList = [];
 
     stopPlayback();
+    clearSilentMicTimer();
+    audioStarted = false;
+    speechStarted = false;
+    soundStarted = false;
 
     // Never reuse a recognizer: abort anything left from earlier presses and
     // always construct a new instance for this press.
@@ -1363,6 +1468,29 @@
     mic.textContent = "Počúvam…";
     fitLayout();
 
+    recognition.onaudiostart = function () {
+      if (seq !== sessionSeq || !listening) return;
+      audioStarted = true;
+      clearSilentMicTimer();
+      silentMicTimer = setTimeout(function () {
+        silentMicTimer = null;
+        if (seq !== sessionSeq || !listening) return;
+        // Released already: a normal short press, keep the usual behaviour.
+        if (released || !holding) return;
+        if (speechStarted || finalText || interimText || heardList.length) return;
+        handleSilentMic();
+      }, SILENT_MIC_MS);
+    };
+    recognition.onspeechstart = function () {
+      if (seq !== sessionSeq) return;
+      noteMicHeard();
+    };
+    recognition.onsoundstart = function () {
+      if (seq !== sessionSeq) return;
+      soundStarted = true;
+      noteMicHeard();
+    };
+
     recognition.onresult = function (event) {
       var finals = [];
       var interims = [];
@@ -1371,6 +1499,7 @@
       var j;
       var piece;
       if (seq !== sessionSeq) return;
+      noteMicHeard();
       results = event.results || [];
       for (i = 0; i < results.length; i++) {
         for (j = 0; j < results[i].length; j++) {
@@ -1419,6 +1548,13 @@
 
     recognition.onend = function () {
       if (seq !== sessionSeq || !listening) return;
+      // Equivalent silent case: audio started, then the engine ended by itself
+      // while still held, with no sound, speech or result at all.
+      if (!released && holding && audioStarted && !speechStarted && !soundStarted &&
+          !finalText && !interimText && !heardList.length) {
+        handleSilentMic();
+        return;
+      }
       stopping = true;
       if (released) {
         // Wait out the grace period for a late final result.
@@ -1472,6 +1608,10 @@
   function bindMic(mic) {
     mic.addEventListener("pointerdown", function (event) {
       event.preventDefault();
+      if (micSkipped) {
+        revealFromSkippedMic();
+        return;
+      }
       if (mic.setPointerCapture) {
         try {
           mic.setPointerCapture(event.pointerId);
@@ -1633,6 +1773,22 @@
         };
       }
     }
+  }
+
+  // "Čo už viem" counts only items actually shown: a card is logged when it
+  // is displayed. Keyed by program day + id, so replays never count twice.
+  function recordSeenCard(card) {
+    var id = card.type === "word" ? card.wordId : card.phraseId;
+    var key;
+    if (!id || !card.programDay) return;
+    key = card.programDay + ":" + id;
+    if (state.lessonLog[key]) return;
+    state.lessonLog[key] = {
+      id: id,
+      day: card.programDay,
+      kind: card.type === "word" ? "word" : "phrase"
+    };
+    saveState();
   }
 
   function learnedItems() {
@@ -2557,7 +2713,7 @@
     var card = currentCard();
     var phrase = currentPhrase();
     if (card && card.programDay && state.view !== "known") {
-      recordLearned([card.programDay]);
+      recordSeenCard(card);
     }
     if (state && state.view === "known") {
       card = { type: "known" };
@@ -2627,14 +2783,16 @@
         '<button type="button" class="btn btn-slow" id="slow" aria-label="Pomaly">🐢</button>' +
         "</div>" +
         '<div class="card-action"><button type="button" class="btn btn-mic" id="mic">Podrž a hovor</button></div>' +
+        '<div class="msg-slot">' +
         '<section class="feedback" id="feedback" hidden aria-live="polite">' +
         '<p class="feedback-ok" id="feedback-ok" hidden><span class="check" aria-hidden="true">✓</span>Výborne, sedí to!</p>' +
         '<p class="feedback-heard" id="feedback-heard" hidden></p>' +
         "</section>" +
-        '<div class="card-action"><button type="button" class="btn btn-show" id="show"' +
+        '<p class="notice" id="notice" hidden></p>' +
+        '<div class="card-action slot-show"><button type="button" class="btn btn-show" id="show"' +
         (card.review ? "" : " hidden") +
         ">Ukáž</button></div>" +
-        '<p class="notice" id="notice" hidden></p>';
+        "</div>";
     } else if (card.type === "word" && phrase) {
       html +=
         '<p class="emoji" aria-hidden="true">' +
@@ -2653,14 +2811,16 @@
         '<button type="button" class="btn btn-slow" id="slow" aria-label="Pomaly">🐢</button>' +
         "</div>" +
         '<div class="card-action"><button type="button" class="btn btn-mic" id="mic">Podrž a hovor</button></div>' +
+        '<div class="msg-slot">' +
         '<section class="feedback" id="feedback" hidden aria-live="polite">' +
         '<p class="feedback-ok" id="feedback-ok" hidden><span class="check" aria-hidden="true">✓</span>Výborne, sedí to!</p>' +
         '<p class="feedback-heard" id="feedback-heard" hidden></p>' +
         "</section>" +
-        '<div class="card-action"><button type="button" class="btn btn-show" id="show"' +
+        '<p class="notice" id="notice" hidden></p>' +
+        '<div class="card-action slot-show"><button type="button" class="btn btn-show" id="show"' +
         (card.review ? "" : " hidden") +
         ">Ukáž</button></div>" +
-        '<p class="notice" id="notice" hidden></p>';
+        "</div>";
     } else if (card.type === "hear" && phrase) {
       html +=
         (card.review ? '<p class="review-label">Zopakuj si</p>' : "") +
@@ -2759,12 +2919,14 @@
       if (tStage === "ask") {
         html +=
           '<div class="card-action"><button type="button" class="btn btn-mic" id="mic">Podrž a hovor</button></div>' +
+          '<div class="msg-slot is-test">' +
           '<section class="feedback" id="feedback" hidden aria-live="polite">' +
           '<p class="feedback-ok" id="feedback-ok" hidden><span class="check" aria-hidden="true">✓</span>Výborne, sedí to!</p>' +
           '<p class="feedback-heard" id="feedback-heard" hidden></p>' +
           "</section>" +
-          '<div class="card-action"><button type="button" class="btn btn-show" id="show">Ukáž</button></div>' +
-          '<p class="notice" id="notice" hidden></p>';
+          '<p class="notice" id="notice" hidden></p>' +
+          "</div>" +
+          '<div class="card-action"><button type="button" class="btn btn-show" id="show">Ukáž</button></div>';
       } else if (tStage === "heard-miss") {
         html +=
           '<section class="feedback" id="feedback" aria-live="polite">' +
@@ -2783,7 +2945,8 @@
           '<button type="button" class="btn btn-knew" id="notknew">' +
           g("Nevedela som", "Nevedel som", "Nevedela som") +
           "</button>" +
-          "</div>";
+          "</div>" +
+          '<p class="notice" id="notice" hidden></p>';
       } else if (tStage === "ok") {
         html +=
           '<section class="feedback" id="feedback" aria-live="polite">' +
@@ -2889,6 +3052,7 @@
     }
     var mic = micButton();
     if (mic) bindMic(mic);
+    if (mic && micSkipped) mic.textContent = MIC_SKIP_LABEL;
     if (mic && !recognitionSupported()) showUnsupported();
     bindExtraButtons();
 
@@ -3253,6 +3417,51 @@
     flushQueue();
   }
 
+  var EVENT_TIMEOUT_MS = 4000;
+
+  // Fire-and-forget event upload: never awaited by the UI, errors swallowed,
+  // and aborted after a short timeout so a slow, 429 or 5xx reply never matters.
+  function sendEvent(url, body) {
+    var controller = null;
+    var timer = null;
+    var options = {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: body,
+      keepalive: true
+    };
+    try {
+      if (typeof AbortController === "function") {
+        controller = new AbortController();
+        options.signal = controller.signal;
+        timer = setTimeout(function () {
+          try {
+            controller.abort();
+          } catch (e) {}
+        }, EVENT_TIMEOUT_MS);
+      }
+    } catch (e) {}
+    function clear() {
+      if (timer) clearTimeout(timer);
+      timer = null;
+    }
+    try {
+      return fetch(url, options).then(
+        function (response) {
+          clear();
+          return response;
+        },
+        function () {
+          clear();
+          return null;
+        }
+      );
+    } catch (e) {
+      clear();
+      return Promise.resolve(null);
+    }
+  }
+
   function flushQueue() {
     var base = endpoint();
     var queue;
@@ -3279,12 +3488,7 @@
         return;
       }
       snapshot = JSON.stringify(record);
-      fetch(base + "/e", {
-        method: "POST",
-        headers: { "Content-Type": "text/plain" },
-        body: snapshot,
-        keepalive: true
-      })
+      sendEvent(base + "/e", snapshot)
         .then(function (response) {
           var latest;
           if (!response || response.status < 200 || response.status >= 300) return;
