@@ -244,7 +244,8 @@
       scheduleV11: true,
       lessonCards: [],
       lessonCardsKey: "",
-      practiceTest: null
+      practiceTest: null,
+      scheduleV15: true
     };
   }
 
@@ -299,6 +300,20 @@
       parsed.sessionCards = [];
       parsed.scheduleV11 = true;
     }
+    // v15: no rest days. Rebuild a saved rest session as today's lesson.
+    if (!parsed.scheduleV15) {
+      var hadRest = (parsed.sessionCards || []).some(function (card) {
+        return card && card.type === "rest";
+      });
+      if (hadRest) {
+        parsed.sessionKey = "";
+        parsed.sessionCards = [];
+        parsed.sessionComplete = false;
+        parsed.scheduleApplied = false;
+      }
+      if (parsed.view === "known" && hadRest) parsed.view = "";
+      parsed.scheduleV15 = true;
+    }
     return parsed;
   }
 
@@ -308,21 +323,40 @@
     } catch (e) {}
   }
 
-  // Program day = number of non-Sunday calendar days from the first open
-  // through today. Sundays do not advance it (they keep Saturday's number).
+  // Program day = number of calendar days from the first open through today.
+  // Every day, Sundays included, is a lesson day (v15: no rest days).
   function programDayOn(stamp) {
-    var end = isSunday(stamp) ? addDays(stamp, -1) : stamp;
-    var span = daysBetween(state.firstOpen, end);
-    var sundays = 0;
-    var k;
-    var cursor;
+    var span = daysBetween(state.firstOpen, stamp);
     if (span < 0) return 0;
-    cursor = state.firstOpen;
-    for (k = 0; k <= span; k++) {
-      if (isSunday(cursor)) sundays += 1;
-      cursor = addDays(cursor, 1);
+    return span + 1;
+  }
+
+  // Lesson days available before Sunday S (program day of the day before S).
+  function lessonDaysBefore(sunday) {
+    return Math.max(0, programDayOn(addDays(sunday, -1)));
+  }
+
+  // The latest Sunday before S that was itself a test Sunday, or "".
+  function previousTestSunday(sunday) {
+    var cursor = addDays(sunday, -7);
+    var guard = 0;
+    while (state.firstOpen && daysBetween(state.firstOpen, cursor) >= 0 && guard < 200) {
+      if (isTestSunday(cursor)) return cursor;
+      cursor = addDays(cursor, -7);
+      guard += 1;
     }
-    return span + 1 - sundays;
+    return "";
+  }
+
+  // A Sunday is a test Sunday when at least 6 lesson days lie before it,
+  // counted since the previous test Sunday (or since the start).
+  function isTestSunday(sunday) {
+    var prev;
+    if (!isSunday(sunday)) return false;
+    if (lessonDaysBefore(sunday) < 6) return false;
+    prev = previousTestSunday(sunday);
+    if (prev && lessonDaysBefore(sunday) - programDayOn(prev) < 6) return false;
+    return true;
   }
 
   function currentDay() {
@@ -1525,7 +1559,6 @@
     var forcedDay = debugDay();
     var programFinished = forcedDay ? forcedDay > MAX_DAY : (state.lessonsDoneThrough || 0) >= MAX_DAY;
     var days = forcedDay ? (forcedDay <= MAX_DAY ? [forcedDay] : []) : lessonDaysFor(day);
-    var sunday = isSunday(todayStamp()) && !forcedDay;
     if (!state.welcomeDone) built.push({ type: "welcome" });
     if (!state.installSeen && !isStandalone()) built.push({ type: "install" });
     if (programFinished && !days.length) {
@@ -1535,8 +1568,6 @@
       built.push({ type: "done" });
       state.lessonCards = built.filter(isPractice);
       state.lessonCardsKey = sessionKeyFor(day);
-    } else if (sunday) {
-      built.push({ type: "rest" });
     } else {
       // Program finished for today already (for example reopened later).
       built.push({ type: "done" });
@@ -1635,7 +1666,9 @@
   // earlier one was never done), plus up to 4 random older items.
   function testItemsFor(sunday, upToDay, forced) {
     var through = Math.min(MAX_DAY, upToDay != null ? upToDay : programDayOn(sunday));
-    var prevThrough = forced ? Math.max(0, through - 6) : Math.min(MAX_DAY, programDayOn(addDays(sunday, -7)));
+    // Previous Sunday is a lesson day too, so the week starts on it.
+    var prevSunday = previousTestSunday(sunday) || addDays(sunday, -7);
+    var prevThrough = forced ? Math.max(0, through - 6) : Math.max(0, Math.min(MAX_DAY, programDayOn(prevSunday)) - 1);
     var learned = learnedItems();
     var week = [];
     var older = [];
@@ -1673,8 +1706,9 @@
     return shuffle(week.concat(older));
   }
 
-  // Pending Sunday tests, oldest first. A Sunday is a test Sunday when at
-  // least 6 program days (a full first week of lessons) lie before it.
+  // Pending Sunday tests, oldest first. See isTestSunday for when a Sunday
+  // is a test Sunday. With fewer than 6 lessons actually done, there is too
+  // little to test, so no test is offered.
   function pendingTests() {
     var today = todayStamp();
     var list = [];
@@ -1685,7 +1719,8 @@
     while (daysBetween(cursor, today) >= 0 && guard < 800) {
       if (
         isSunday(cursor) &&
-        programDayOn(cursor) >= 6 &&
+        isTestSunday(cursor) &&
+        (state.lessonsDoneThrough || 0) >= 6 &&
         !testDone(cursor) &&
         !(state.activeTest && state.activeTest.sunday === cursor)
       ) {
@@ -1819,6 +1854,18 @@
     var key = sunday || lastPassedSunday();
     var rec = key ? state.tests[key] : null;
     return !!(rec && rec.done);
+  }
+
+  // Sunday key of a test completed today (so its redo stays reachable on the
+  // finished screen of that day), or "".
+  function testPassedToday() {
+    var t = todayStamp();
+    var keys = Object.keys(state.tests || {}).filter(function (k) {
+      var rec = state.tests[k];
+      return rec && rec.done && (rec.on === t || k === t);
+    });
+    keys.sort();
+    return keys.length ? keys[keys.length - 1] : "";
   }
 
   function lastPassedSunday() {
@@ -1996,9 +2043,6 @@
       saveState();
       return;
     }
-
-    // Sunday after its test is done: show the score again, no lesson.
-    rec = isSunday(today) && !debugDay() ? testRecord(today) : null;
 
     if (state.sessionKey === key && state.sessionCards.length) {
       if (state.sessionComplete) {
@@ -2502,7 +2546,10 @@
         '<p class="stat-line">' +
         escapeHtml(learnedLine(phrasesLearned(), wordsLearned())) +
         "</p>" +
-        '<div class="card-action"><button type="button" class="btn btn-replay" id="replay">Zopakuj dnešok</button></div>';
+        '<div class="card-action"><button type="button" class="btn btn-replay" id="replay">Zopakuj dnešok</button></div>' +
+        (testPassedToday()
+          ? '<div class="card-action"><button type="button" class="btn btn-replay" id="redo-test">Zopakuj test</button></div>'
+          : "");
     } else if (card.type === "program-done") {
       html +=
         '<div class="done-burst">' +
@@ -2536,14 +2583,6 @@
         '<p class="done-title">Cvičenie je hotové!</p>' +
         '<p class="done-line">Pekne ti to ide!</p>' +
         '<div class="card-action"><button type="button" class="btn btn-replay" id="redo-test">Zopakuj test</button></div>';
-    } else if (card.type === "rest") {
-      html +=
-        '<p class="emoji" aria-hidden="true">🌿</p>' +
-        '<p class="done-title">Dnes je nedeľa</p>' +
-        '<p class="done-line">Oddýchni si, zajtra pokračujeme.</p>' +
-        (redoTestAvailable()
-          ? '<div class="card-action"><button type="button" class="btn btn-replay" id="redo-test">Zopakuj test</button></div>'
-          : "");
     } else if (card.type === "test-offer") {
       html +=
         '<p class="emoji" aria-hidden="true">📝</p>' +
@@ -2721,7 +2760,6 @@
       nextBtn.hidden = !(st === "ok" || st === "miss" || st === "heard-miss");
     }
     if (card && card.type === "test-score") nextBtn.hidden = false;
-    if (card && card.type === "rest") nextBtn.hidden = true;
     if (card && card.type === "program-done") {
       nextBtn.hidden = false;
       nextBtn.textContent = "Pokračovať testom";
@@ -2833,7 +2871,7 @@
     if (redoTest) {
       redoTest.addEventListener("click", function () {
         var c = currentCard();
-        var sunday = c && c.sunday && state.tests[c.sunday] ? c.sunday : lastPassedSunday();
+        var sunday = c && c.sunday && state.tests[c.sunday] ? c.sunday : (c && c.type === "done" && testPassedToday()) || lastPassedSunday();
         if (state.practiceTest) state.practiceTest = null;
         startTestPractice(sunday);
       });
@@ -2882,7 +2920,7 @@
     days.sort(function (a, b) {
       return b - a;
     });
-    if (!list.length) html += '<p class="known-empty">Zatiaľ tu nič nie je.</p>';
+    if (!list.length) html += '<p class="known-empty">Tu uvidíš všetko, čo sa naučíš.</p>';
     for (d = 0; d < days.length; d++) {
       rows = groups[String(days[d])];
       rows.sort(function (a, b) {
@@ -2956,19 +2994,17 @@
     var n = learnedCount();
     var show;
     if (!link) return;
+    // Always visible except inside a test (and on the list itself).
     show =
-      n > 0 &&
-      card &&
+      !!card &&
       state.view !== "known" &&
-      (card.type === "welcome" ||
-        card.type === "install" ||
-        card.type === "phrase" ||
-        card.type === "word" ||
-        card.type === "hear" ||
-        card.type === "done" ||
-        card.type === "milestone" ||
-        card.type === "rest" ||
-        card.type === "program-done");
+      !state.practiceTest &&
+      card.type !== "test" &&
+      card.type !== "test-intro" &&
+      card.type !== "test-offer" &&
+      card.type !== "test-score" &&
+      card.type !== "practice-done" &&
+      card.type !== "known";
     link.hidden = !show;
     link.innerHTML =
       '<span class="known-link-icon" aria-hidden="true">📖</span>Čo už viem · ' + n;
