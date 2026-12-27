@@ -653,13 +653,64 @@
     return "./audio/" + monthFolderFor(id) + "/" + id + (slow ? "-slow" : "") + ".mp3";
   }
 
+  // iOS audio session routing.
+  // Speech recognition puts the iOS audio session into PlayAndRecord (WebKit
+  // SpeechRecognitionRealtimeMediaSourceManager sets CategoryType::PlayAndRecord).
+  // In "auto" mode WebKit keeps PlayAndRecord while audio keeps playing
+  // (MediaSessionManagerCocoa: captureCount || (isPlayingAudio && category ==
+  // PlayAndRecord)), and PlayAndRecord uses the VideoChat mode, which can send
+  // sound to the earpiece: quiet playback from the second card on.
+  // navigator.audioSession.type (Safari 16.4+) sets an explicit override that
+  // wins over that rule, so "playback" forces the normal loudspeaker route.
+  function setAudioSessionType(type) {
+    try {
+      if (navigator.audioSession && "type" in navigator.audioSession) {
+        navigator.audioSession.type = type;
+      }
+    } catch (e) {}
+  }
+
+  function usePlaybackSession() {
+    setAudioSessionType("playback");
+  }
+
+  function useRecordSession() {
+    setAudioSessionType("play-and-record");
+  }
+
   function getPlayer() {
     if (player) return player;
     player = document.createElement("audio");
     player.setAttribute("playsinline", "true");
     player.setAttribute("webkit-playsinline", "true");
     player.preload = "auto";
+    player.volume = 1;
     return player;
+  }
+
+  // After a microphone session, use a new <audio> element for later plays,
+  // so a play never reuses an element that iOS may have left in a bad state
+  // while the session was in PlayAndRecord.
+  var playerNeedsRefresh = false;
+
+  function refreshPlayerAfterMic() {
+    playerNeedsRefresh = true;
+  }
+
+  function refreshPlayerIfNeeded() {
+    var old;
+    if (!playerNeedsRefresh) return;
+    playerNeedsRefresh = false;
+    old = player;
+    if (old) {
+      try {
+        old.pause();
+      } catch (e) {}
+      old.onended = null;
+      old.onerror = null;
+    }
+    player = null;
+    getPlayer();
   }
 
   function stopPlayback() {
@@ -682,10 +733,13 @@
     var el;
     var attempt;
     var target = event && event.target;
-    if (!audioFilesEnabled() || audioUnlocked) return;
+    if (!audioFilesEnabled()) return;
+    if (audioUnlocked && !playerNeedsRefresh) return;
     // Starting a silent clip in the same gesture that opens the mic can clash
     // with the audio session on iOS, so the mic press does not unlock audio.
     if (target && target.closest && target.closest("#mic")) return;
+    usePlaybackSession();
+    refreshPlayerIfNeeded();
     el = getPlayer();
     try {
       el.src = SILENT_MP3;
@@ -694,6 +748,8 @@
         attempt
           .then(function () {
             audioUnlocked = true;
+            // Do not pause if a real clip already replaced the silent one.
+            if ((el.getAttribute("src") || "") !== SILENT_MP3) return;
             try {
               el.pause();
             } catch (e) {}
@@ -715,6 +771,7 @@
       if (onDone) onDone();
       return;
     }
+    usePlaybackSession();
     try {
       window.speechSynthesis.cancel();
     } catch (e) {}
@@ -753,8 +810,12 @@
   }
 
   function playClip(url, text, rate, fromGesture, onDone) {
-    var el = getPlayer();
-    var token = speakToken;
+    var el;
+    var token;
+    usePlaybackSession();
+    refreshPlayerIfNeeded();
+    el = getPlayer();
+    token = speakToken;
     var settled = false;
     lastRate = rate || RATE;
 
@@ -786,6 +847,8 @@
     try {
       el.pause();
     } catch (e) {}
+    el.muted = false;
+    el.volume = 1;
     el.src = url;
     try {
       var attempt = el.play();
@@ -964,26 +1027,99 @@
     fitLayout();
   }
 
-  function detachRecognition(abort) {
-    var rec = recognition;
-    recognition = null;
-    if (!rec) return;
+  var retiredRecognitions = [];
+  var ABORT_FALLBACK_MS = 400;
+
+  function clearRecognitionHandlers(rec) {
     try {
       rec.onresult = null;
       rec.onerror = null;
       rec.onend = null;
       rec.onspeechend = null;
       rec.onnomatch = null;
-      if (abort) rec.abort();
-      else rec.stop();
+      rec.onaudiostart = null;
+      rec.onaudioend = null;
+      rec.onstart = null;
+      rec.onsoundstart = null;
+      rec.onsoundend = null;
     } catch (e) {}
   }
 
+  // Fully end one recognition session: stop() (or abort()), then abort() as a
+  // fallback if the engine has not reported "end", and drop every handler.
+  function retireRecognition(rec, abort) {
+    var entry = { rec: rec, ended: false, timer: null };
+    if (!rec) return;
+    try {
+      rec.onresult = null;
+      rec.onerror = null;
+      rec.onspeechend = null;
+      rec.onnomatch = null;
+      rec.onend = function () {
+        entry.ended = true;
+        if (entry.timer) clearTimeout(entry.timer);
+        clearRecognitionHandlers(rec);
+        retiredRecognitions = retiredRecognitions.filter(function (item) {
+          return item !== entry;
+        });
+      };
+    } catch (e) {}
+    try {
+      if (abort) rec.abort();
+      else rec.stop();
+    } catch (e) {}
+    entry.timer = setTimeout(function () {
+      entry.timer = null;
+      if (!entry.ended) {
+        try {
+          rec.abort();
+        } catch (e) {}
+      }
+      clearRecognitionHandlers(rec);
+      retiredRecognitions = retiredRecognitions.filter(function (item) {
+        return item !== entry;
+      });
+    }, ABORT_FALLBACK_MS);
+    retiredRecognitions.push(entry);
+  }
+
+  // Before a new press, make sure every earlier session is aborted.
+  function abortRetiredRecognitions() {
+    var list = retiredRecognitions;
+    var i;
+    retiredRecognitions = [];
+    for (i = 0; i < list.length; i++) {
+      if (list[i].timer) clearTimeout(list[i].timer);
+      if (!list[i].ended) {
+        try {
+          list[i].rec.abort();
+        } catch (e) {}
+      }
+      clearRecognitionHandlers(list[i].rec);
+    }
+  }
+
+  function detachRecognition(abort) {
+    var rec = recognition;
+    recognition = null;
+    if (!rec) return;
+    retireRecognition(rec, abort);
+  }
+
+  // Whenever a recognition session is over: back to loudspeaker routing
+  // and a fresh audio element for the next play.
+  function recognitionSessionClosed() {
+    usePlaybackSession();
+    refreshPlayerAfterMic();
+  }
+
   function stopRecognition(abort) {
+    var had = !!recognition || listening;
     clearListenTimer();
     clearGraceTimer();
     sessionSeq += 1;
     detachRecognition(abort);
+    if (had) recognitionSessionClosed();
   }
 
   function explainRecognitionFailure(code) {
@@ -1057,6 +1193,7 @@
       sessionSeq += 1;
       detachRecognition(false);
       resetMic();
+      recognitionSessionClosed();
       testVoiceResult(matched, transcript);
       return;
     }
@@ -1068,6 +1205,7 @@
     sessionSeq += 1;
     detachRecognition(false);
     resetMic();
+    recognitionSessionClosed();
     if (phrase) {
       rememberResult(phrase.id, { recognitionRan: true, matched: matched });
     }
@@ -1102,6 +1240,7 @@
       sessionSeq += 1;
       detachRecognition(code !== "no-speech" && code !== "aborted" && code !== "nomatch");
       resetMic();
+      recognitionSessionClosed();
       // A mic problem never counts as a wrong answer and never blocks:
       // Ukáž is always there.
       showNotice(explainRecognitionFailure(code));
@@ -1112,6 +1251,7 @@
     sessionSeq += 1;
     detachRecognition(code !== "no-speech" && code !== "aborted" && code !== "nomatch");
     resetMic();
+    recognitionSessionClosed();
     hideFeedback();
     if (phrase && code !== "no-speech" && code !== "aborted" && code !== "nomatch") {
       rememberResult(phrase.id, { recognitionRan: true, matched: false });
@@ -1203,6 +1343,12 @@
     heardList = [];
 
     stopPlayback();
+
+    // Never reuse a recognizer: abort anything left from earlier presses and
+    // always construct a new instance for this press.
+    if (recognition) detachRecognition(true);
+    abortRetiredRecognitions();
+    useRecordSession();
 
     sessionSeq += 1;
     seq = sessionSeq;
