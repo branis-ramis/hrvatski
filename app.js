@@ -29,8 +29,8 @@
   // Silent sessions in a row, kept in memory only (a full reopen tries the mic again).
   var silentMicCount = 0;
   var micSkipped = false;
-  var SILENT_MIC_TEXT = "Mikrofón dnes nechce počúvať. Povedz to nahlas a ukáž si to.";
-  var MIC_SKIP_LABEL = "Povedz nahlas a ukáž si";
+  var SILENT_MIC_TEXT = "Povedz to nahlas a ukáž si.";
+  var MIC_SKIP_LABEL = "Povedz a ukáž";
   var BASE_PX = 17;
   var TYPE_CAP = 1.35;
 
@@ -622,22 +622,22 @@
       if (filePlayed || !fileFailed) return "";
       if (!synthesisUnavailable()) return "";
       if (!synthesisSupported()) {
-        return "Hlas sa tu nedá prehrať. Vetu si môžeš prečítať.";
+        return "Hlas sa tu nedá prehrať.";
       }
-      return "Chorvátsky hlas tu nie je. Vetu si môžeš prečítať.";
+      return "Chorvátsky hlas tu nie je.";
     }
     if (!synthesisSupported()) {
-      return "Hlas sa tu nedá prehrať. Vetu si môžeš prečítať.";
+      return "Hlas sa tu nedá prehrať.";
     }
     if (voicesReady && !croatianVoice) {
-      return "Chorvátsky hlas tu nie je. Vetu si môžeš prečítať.";
+      return "Chorvátsky hlas tu nie je.";
     }
     return "";
   }
 
   function sayNotice() {
     if (!recognitionSupported()) {
-      return "Povedz to nahlas a potom si to ukáž.";
+      return "Povedz to nahlas a ukáž si.";
     }
     return "";
   }
@@ -666,7 +666,7 @@
     if (state.view === "known") {
       showNotice("");
     } else if (card.type === "test") {
-      showNotice(testStage() === "ask" && !recognitionSupported() ? "Povedz to nahlas a potom si to ukáž." : "");
+      showNotice(testStage() === "ask" && !recognitionSupported() ? "Povedz to nahlas a ukáž si." : "");
     } else if (card.type === "phrase" || card.type === "word" || card.type === "hear") {
       showNotice(phraseNotice() || (card.type === "word" || card.type === "phrase" ? sayNotice() : ""));
     } else showNotice("");
@@ -1225,31 +1225,31 @@
 
   function explainRecognitionFailure(code) {
     if (code === "not-allowed") {
-      return "Mikrofón nie je povolený. Povoľ ho a skús to znova.";
+      return "Mikrofón nie je povolený.";
     }
     if (code === "service-not-allowed") {
-      return "Rozpoznávanie reči tu nie je povolené. Povedz to nahlas a potom si to ukáž.";
+      return "Mikrofón tu nie je povolený.";
     }
     if (code === "language-not-supported") {
-      return "Rozpoznávanie chorvátčiny tu nie je. Povedz to nahlas a potom si to ukáž.";
+      return "Chorvátčina tu nejde. Ukáž si.";
     }
     if (code === "no-speech" || code === "aborted" || code === "nomatch") {
       return g(
-        "Nič som nepočula, skús to znova a hovor nahlas.",
-        "Nič som nepočul, skús to znova a hovor nahlas.",
-        "Nič som nepočula, skús to znova a hovor nahlas."
+        "Nič som nepočula, skús znova.",
+        "Nič som nepočul, skús znova.",
+        "Nič som nepočula, skús znova."
       );
     }
     if (code === "network") {
-      return "Rozpoznávanie reči potrebuje internet. Skús to znova, keď budeš online.";
+      return "Treba internet, skús znova.";
     }
     if (code === "timeout") {
-      return "Rozpoznávanie reči neodpovedalo. Skús to znova, alebo to len povedz nahlas.";
+      return g("Nerozumela som, skús znova.", "Nerozumel som, skús znova.", "Nerozumela som, skús znova.");
     }
     if (code === "unsupported") {
-      return "Povedz to nahlas a potom si to ukáž.";
+      return "Povedz to nahlas a ukáž si.";
     }
-    return "Rozpoznávanie reči sa nepodarilo. Skús to znova, alebo to len povedz nahlas.";
+    return "Nepodarilo sa, skús znova.";
   }
 
   function hideFeedback() {
@@ -1421,7 +1421,7 @@
     var mic = micButton();
     if (mic) mic.hidden = true;
     showRevealButton();
-    showNotice("Povedz to nahlas a potom si to ukáž.");
+    showNotice("Povedz to nahlas a ukáž si.");
   }
 
   function startListening() {
