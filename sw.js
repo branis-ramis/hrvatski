@@ -1,4 +1,4 @@
-var CACHE = "hrvatski-v12";
+var CACHE = "hrvatski-v13";
 var SHELL = [
   "./",
   "./index.html",
@@ -16,7 +16,11 @@ var SHELL = [
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll(SHELL);
+      // Bypass the browser HTTP cache (GitHub Pages sends max-age=600),
+      // otherwise a new version can precache the previous version's files.
+      return cache.addAll(SHELL.map(function (url) {
+        return new Request(url, { cache: "reload" });
+      }));
     }).then(function () {
       return self.skipWaiting();
     })

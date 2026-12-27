@@ -3281,6 +3281,11 @@
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("./sw.js").then(function (registration) {
         registration.update();
+        // A home-screen app on iOS is often resumed, not reloaded,
+        // so also check for a new version whenever it comes back.
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) registration.update().catch(function () {});
+        });
       }).catch(function () {});
     });
   }
