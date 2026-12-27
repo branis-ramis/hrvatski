@@ -221,7 +221,11 @@
       tests: {},
       activeTest: null,
       testOfferLater: "",
-      view: ""
+      view: "",
+      scheduleV11: true,
+      lessonCards: [],
+      lessonCardsKey: "",
+      practiceTest: null
     };
   }
 
@@ -535,7 +539,13 @@
   }
 
   function currentCard() {
+    if (state && state.practiceTest && state.view !== "known") return practiceCard();
     return cards[index] || null;
+  }
+
+  function testHolder() {
+    if (state.practiceTest) return state.practiceTest;
+    return state.activeTest;
   }
 
   function currentPhrase() {
@@ -1469,6 +1479,8 @@
     if (days.length) {
       built = built.concat(buildLessonCards(days));
       built.push({ type: "done" });
+      state.lessonCards = built.filter(isPractice);
+      state.lessonCardsKey = sessionKeyFor(day);
       } else if (sunday) {
       built.push({ type: "rest" });
     } else {
@@ -1692,7 +1704,10 @@
       passed: passed,
       first: test.firstCorrect,
       total: test.total,
-      on: todayStamp()
+      on: todayStamp(),
+      items: test.queue.slice(0, test.total).map(function (entry) {
+        return { id: entry.id, kind: entry.kind };
+      })
     };
     reportTest(test);
   }
@@ -1704,7 +1719,10 @@
     entry = test.queue[test.pos];
     if (!entry) return;
     if (!entry.retry && correct) test.firstCorrect += 1;
-    if (!correct) test.queue.push({ id: entry.id, kind: entry.kind, retry: true });
+    if (!correct) {
+      entry.missed = true;
+      test.queue.push({ id: entry.id, kind: entry.kind, retry: true });
+    }
     test.pos += 1;
     test.cardStage = "ask";
     test.heardText = "";
@@ -1726,6 +1744,72 @@
     if (!sunday) return;
     showTest(makeTest(sunday, false));
     startTestRun();
+  }
+
+  function redoTestAvailable(sunday) {
+    var key = sunday || lastPassedSunday();
+    var rec = key ? state.tests[key] : null;
+    return !!(rec && rec.done);
+  }
+
+  function lastPassedSunday() {
+    var keys = Object.keys(state.tests || {}).filter(function (k) {
+      return state.tests[k] && state.tests[k].done;
+    });
+    keys.sort();
+    return keys.length ? keys[keys.length - 1] : "";
+  }
+
+  function startTestPractice(sunday) {
+    var rec = state.tests[sunday];
+    var items = rec && rec.items ? rec.items : [];
+    var queue = [];
+    var i;
+    if (!items.length && rec) {
+      items = testItemsFor(sunday, null).map(function (entry) {
+        return { id: entry.id, kind: entry.kind };
+      });
+    }
+    if (!items.length) return;
+    for (i = 0; i < items.length; i++) queue.push({ id: items[i].id, kind: items[i].kind, retry: false });
+    state.practiceTest = { sunday: sunday, queue: queue, pos: 0, total: queue.length, cardStage: "ask", heardText: "" };
+    saveState();
+    renderCard();
+  }
+
+  function practiceCard() {
+    var pt = state.practiceTest;
+    var entry;
+    if (!pt) return null;
+    if (pt.pos >= pt.queue.length) return { type: "practice-done", sunday: pt.sunday };
+    entry = pt.queue[pt.pos];
+    var card = { type: "test", retry: !!entry.retry, practice: true };
+    if (entry.kind === "word") card.wordId = entry.id;
+    else card.phraseId = entry.id;
+    return card;
+  }
+
+  function answerPractice(correct) {
+    var pt = state.practiceTest;
+    var entry;
+    if (!pt) return;
+    entry = pt.queue[pt.pos];
+    if (!entry) return;
+    if (!correct) {
+      entry.missed = true;
+      pt.queue.push({ id: entry.id, kind: entry.kind, retry: true });
+    }
+    pt.pos += 1;
+    pt.cardStage = "ask";
+    pt.heardText = "";
+    saveState();
+    renderCard();
+  }
+
+  function endTestPractice() {
+    state.practiceTest = null;
+    saveState();
+    renderCard();
   }
 
   function leaveTestScore() {
@@ -1824,6 +1908,7 @@
     state.scheduleApplied = false;
     state.sessionIndex = 0;
     state.results = {};
+    state.replaying = false;
     state.sessionCards = buildSessionCards(day);
     cards = state.sessionCards;
     index = 0;
@@ -1836,8 +1921,24 @@
     for (i = 0; i < state.sessionCards.length; i++) {
       if (isPractice(state.sessionCards[i])) practice.push(state.sessionCards[i]);
     }
+    if (!practice.length && state.lessonCards && state.lessonCards.length) {
+      practice = state.lessonCards.slice();
+    }
+    if (!practice.length) {
+      // Fallback: rebuild the cards of the last finished program day(s).
+      var d = state.sessionDay || currentDay();
+      practice = buildLessonCards([debugDay() ? d : Math.max(1, state.lessonsDoneThrough || d)]);
+    }
+    practice = practice.map(function (card) {
+      var copy = {};
+      var k;
+      for (k in card) if (Object.prototype.hasOwnProperty.call(card, k)) copy[k] = card[k];
+      copy.practice = true;
+      return copy;
+    });
     practice.push({ type: "done" });
     state.sessionCards = practice;
+    state.replaying = true;
     state.sessionComplete = false;
     state.sessionIndex = 0;
     state.results = {};
@@ -1873,19 +1974,40 @@
       barEl.hidden = true;
       return;
     }
+    if (state.practiceTest && card && (card.type === "test" || card.type === "practice-done")) {
+      var ptq = state.practiceTest.queue;
+      var psolved = 0;
+      var pseen = {};
+      var pupTo = state.practiceTest.pos;
+      if (state.practiceTest.cardStage === "ok") pupTo += 1;
+      for (i = 0; i < ptq.length && i < pupTo; i++) {
+        if (ptq[i] && !ptq[i].missed) pseen[ptq[i].id] = true;
+      }
+      psolved = Object.keys(pseen).length;
+      if (card.type === "practice-done") psolved = state.practiceTest.total;
+      progressEl.hidden = false;
+      barEl.hidden = false;
+      progressLabel.textContent = psolved + " z " + state.practiceTest.total;
+      barFill.style.width = (state.practiceTest.total ? Math.round((psolved / state.practiceTest.total) * 100) : 0) + "%";
+      return;
+    }
     if (state.activeTest && card && (card.type === "test" || card.type === "test-score" || card.type === "test-intro")) {
       var tq = state.activeTest.queue;
       var uniq = state.activeTest.total;
       var solved = 0;
       var seenIds = {};
-      for (i = 0; i < tq.length; i++) {
-        if (i < state.activeTest.pos && tq[i]) seenIds[tq[i].id] = true;
+      var upTo = state.activeTest.pos;
+      var stg = state.activeTest.cardStage;
+      // The current card counts once it has been answered correctly.
+      if (stg === "ok" || stg === "answered-ok") upTo += 1;
+      for (i = 0; i < tq.length && i < upTo; i++) {
+        if (tq[i] && !tq[i].missed) seenIds[tq[i].id] = true;
       }
       solved = Object.keys(seenIds).length;
       progressEl.hidden = false;
       barEl.hidden = false;
       if (card.type === "test-score") solved = uniq;
-      progressLabel.textContent = "Test";
+      progressLabel.textContent = solved + " z " + uniq;
       barFill.style.width = (uniq ? Math.round((solved / uniq) * 100) : 0) + "%";
       return;
     }
@@ -2238,11 +2360,20 @@
         escapeHtml(learnedLine(phrasesLearned(), wordsLearned())) +
         "</p>" +
         '<div class="card-action"><button type="button" class="btn btn-replay" id="replay">Zopakuj dnešok</button></div>';
+    } else if (card.type === "practice-done") {
+      html +=
+        '<p class="emoji" aria-hidden="true">🌿</p>' +
+        '<p class="done-title">Cvičenie je hotové!</p>' +
+        '<p class="done-line">Pekne ti to ide!</p>' +
+        '<div class="card-action"><button type="button" class="btn btn-replay" id="redo-test">Zopakuj test</button></div>';
     } else if (card.type === "rest") {
       html +=
         '<p class="emoji" aria-hidden="true">🌿</p>' +
         '<p class="done-title">Dnes je nedeľa</p>' +
-        '<p class="done-line">Oddýchni si, zajtra pokračujeme.</p>';
+        '<p class="done-line">Oddýchni si, zajtra pokračujeme.</p>' +
+        (redoTestAvailable()
+          ? '<div class="card-action"><button type="button" class="btn btn-replay" id="redo-test">Zopakuj test</button></div>'
+          : "");
     } else if (card.type === "test-offer") {
       html +=
         '<p class="emoji" aria-hidden="true">📝</p>' +
@@ -2255,9 +2386,10 @@
         '<p class="done-title">Nedeľný test</p>' +
         '<p class="done-line">Skús si spomenúť na chorvátske vety a slová. Keď si nebudeš vedieť, ťukni na Ukáž.</p>';
     } else if (card.type === "test" && phrase) {
-      var tStage = (state.activeTest && state.activeTest.cardStage) || "ask";
+      var tStage = testStage();
+      var practicing = !!state.practiceTest;
       html +=
-        (card.retry ? '<p class="review-label">Ešte raz</p>' : '<p class="review-label">Nedeľný test</p>') +
+        (card.retry ? '<p class="review-label">Ešte raz</p>' : '<p class="review-label">' + (practicing ? "Cvičenie" : "Nedeľný test") + '</p>') +
         '<p class="emoji" aria-hidden="true">' +
         escapeHtml(phrase.emoji) +
         "</p>" +
@@ -2282,7 +2414,7 @@
         html +=
           '<section class="feedback" id="feedback" aria-live="polite">' +
           '<p class="feedback-heard" id="feedback-heard">' +
-          escapeHtml((state.activeTest && state.activeTest.heardText) || "") +
+          escapeHtml((testHolder() && testHolder().heardText) || "") +
           "</p>" +
           "</section>" +
           '<div class="card-action"><button type="button" class="btn btn-show" id="show">Ukáž</button></div>' +
@@ -2290,7 +2422,7 @@
       } else if (tStage === "revealed") {
         html +=
           '<div class="card-actions know-actions">' +
-          '<button type="button" class="btn btn-knew" id="knew">' +
+          '<button type="button" class="btn btn-knew is-primary" id="knew">' +
           g("Vedela som", "Vedel som", "Vedela som") +
           "</button>" +
           '<button type="button" class="btn btn-knew" id="notknew">' +
@@ -2330,7 +2462,10 @@
             ? "Všetko napoprvé. Klobúk dole!"
             : g("Zvládla si to, všetko si nakoniec vedela.", "Zvládol si to, všetko si nakoniec vedel.", "Všetko je nakoniec hotové.")
         ) +
-        "</p>";
+        "</p>" +
+        (redoTestAvailable(card.sunday)
+          ? '<div class="card-action"><button type="button" class="btn btn-replay" id="redo-test">Zopakuj test</button></div>'
+          : "");
     } else if (card.type === "known") {
       html += knownListHtml();
     } else if (card.type === "milestone") {
@@ -2412,11 +2547,15 @@
       nextBtn.textContent = "Začať test";
     }
     if (card && card.type === "test") {
-      var st = (state.activeTest && state.activeTest.cardStage) || "ask";
+      var st = testStage();
       nextBtn.hidden = !(st === "ok" || st === "miss" || st === "heard-miss");
     }
     if (card && card.type === "test-score") nextBtn.hidden = false;
     if (card && card.type === "rest") nextBtn.hidden = true;
+    if (card && card.type === "practice-done") nextBtn.hidden = false;
+    if (state.practiceTest && card && card.type === "test") {
+      nextBtn.hidden = !(testStage() === "ok" || testStage() === "miss" || testStage() === "heard-miss");
+    }
     if (card && card.type === "known") {
       nextBtn.hidden = false;
       nextBtn.textContent = "Späť";
@@ -2433,12 +2572,14 @@
   }
 
   function testStage() {
-    return (state.activeTest && state.activeTest.cardStage) || "ask";
+    var holder = testHolder();
+    return (holder && holder.cardStage) || "ask";
   }
 
   function setTestStage(stage, heardText) {
-    if (!state.activeTest) return;
-    state.activeTest.cardStage = stage;
+    var holder = testHolder();
+    if (!holder) return;
+    holder.cardStage = stage;
     if (heardText != null) state.activeTest.heardText = heardText;
     saveState();
   }
@@ -2469,12 +2610,20 @@
     var card = currentCard();
     if (knew) {
       knew.addEventListener("click", function () {
+        if (state.practiceTest) {
+          answerPractice(true);
+          return;
+        }
         setTestStage("answered-ok");
         answerTest(true);
       });
     }
     if (notknew) {
       notknew.addEventListener("click", function () {
+        if (state.practiceTest) {
+          answerPractice(false);
+          return;
+        }
         answerTest(false);
       });
     }
@@ -2500,6 +2649,15 @@
       });
     }
     markWideKnownRows();
+    var redoTest = document.getElementById("redo-test");
+    if (redoTest) {
+      redoTest.addEventListener("click", function () {
+        var c = currentCard();
+        var sunday = c && c.sunday && state.tests[c.sunday] ? c.sunday : lastPassedSunday();
+        if (state.practiceTest) state.practiceTest = null;
+        startTestPractice(sunday);
+      });
+    }
     var known = document.getElementById("known-link");
     if (known) {
       known.addEventListener("click", openKnown);
@@ -2624,21 +2782,24 @@
     var link = document.getElementById("known-link");
     var card = currentCard();
     var n = learnedCount();
-    var firstOfSession = index === 0;
     var show;
     if (!link) return;
     show =
       n > 0 &&
       card &&
       state.view !== "known" &&
-      card.type !== "who" &&
-      card.type !== "test" &&
-      card.type !== "test-intro" &&
-      card.type !== "test-offer" &&
-      card.type !== "test-score" &&
-      (firstOfSession || card.type === "done" || card.type === "rest" || card.type === "test-score");
+      (card.type === "welcome" ||
+        card.type === "install" ||
+        card.type === "phrase" ||
+        card.type === "word" ||
+        card.type === "hear" ||
+        card.type === "done" ||
+        card.type === "milestone" ||
+        card.type === "rest");
     link.hidden = !show;
-    link.textContent = "Čo už viem (" + n + ")";
+    link.innerHTML =
+      '<span class="known-link-icon" aria-hidden="true">📖</span>Čo už viem · ' + n;
+    link.setAttribute("aria-label", "Čo už viem, " + n);
   }
 
   var sessionCardsBeforeKnown = null;
@@ -2805,6 +2966,16 @@
       closeKnown();
       return;
     }
+    if (state.practiceTest) {
+      if (card && card.type === "practice-done") {
+        endTestPractice();
+        return;
+      }
+      var pst = testStage();
+      if (pst === "ok") answerPractice(true);
+      else if (pst === "miss" || pst === "heard-miss") answerPractice(false);
+      return;
+    }
     if (!card || card.type === "who") return;
     if (card.type === "test-intro" || card.type === "test-offer") {
       if (card.type === "test-offer" || !state.activeTest) {
@@ -2852,8 +3023,10 @@
     if (index < cards.length - 1) {
       index += 1;
       state.sessionIndex = index;
-      if (cards[index] && cards[index].type === "done") finishDay();
-      else reportActivity(false);
+      if (cards[index] && cards[index].type === "done") {
+        if (state.replaying) state.sessionComplete = true;
+        else finishDay();
+      } else if (!state.replaying) reportActivity(false);
       saveState();
       renderCard();
     }
@@ -2862,6 +3035,7 @@
   function goTo(nextIndex) {
     var here = currentCard();
     if (state.view === "known") return;
+    if (state.practiceTest) return;
     if (here && (here.type === "test" || here.type === "test-intro" || here.type === "test-offer" || here.type === "test-score")) return;
     if (nextIndex < 0 || nextIndex >= cards.length) return;
     if (cards[nextIndex] && cards[nextIndex].type === "milestone") return;

@@ -19,11 +19,14 @@
   <body>
     <div class="shell">
       <header class="progress" id="progress">
-        <p class="progress-label" id="progress-label">Hrvatski</p>
+        <div class="progress-row">
+          <span class="progress-side" aria-hidden="true"></span>
+          <p class="progress-label" id="progress-label">Hrvatski</p>
+          <button type="button" class="known-link" id="known-link" hidden><span class="known-link-icon" aria-hidden="true">📖</span>Čo už viem · 0</button>
+        </div>
         <div class="bar" id="bar" hidden>
           <div class="bar-fill" id="bar-fill"></div>
         </div>
-        <button type="button" class="known-link" id="known-link" hidden>Čo už viem (0)</button>
       </header>
 
       <main class="stage" id="stage"></main>
