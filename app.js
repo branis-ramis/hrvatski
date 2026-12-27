@@ -13,6 +13,7 @@
   var STORE_KEY = "hrvatski-v1";
   var WHO_KEY = "hrvatski-who";
   var QUEUE_KEY = "hrvatski-events";
+  var SENT_KEY = "hrvatski-events-sent";
   var RATE = 0.86;
   var SLOW_RATE = 0.58;
   var MAX_RECORD_MS = 10000;
@@ -3288,6 +3289,10 @@
       counts.done = counts.total;
     }
     if (state.finishedDates[stamp]) finished = true;
+    // v21: one "opened" event and one "finished" event per parent per day,
+    // not one per card. Mid-lesson card changes send nothing.
+    if (!finished && dayEventKnown(who + "|" + stamp, false)) return;
+    if (finished && dayEventKnown(who + "|" + stamp, true)) return;
     record = {
       who: who,
       date: stamp,
@@ -3313,6 +3318,43 @@
     try {
       localStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
     } catch (e) {}
+  }
+
+  function loadSent() {
+    try {
+      var raw = localStorage.getItem(SENT_KEY);
+      var parsed = raw ? JSON.parse(raw) : {};
+      if (parsed && typeof parsed === "object") return parsed;
+    } catch (e) {}
+    return {};
+  }
+
+  function saveSent(sent) {
+    var keys = Object.keys(sent);
+    var cutoff = addDays(todayStamp(), -60);
+    var i;
+    var parts;
+    // Keep the map small: drop entries older than 60 days.
+    for (i = 0; i < keys.length; i++) {
+      parts = keys[i].split("|");
+      if (parts[1] && parts[1] < cutoff) delete sent[keys[i]];
+    }
+    try {
+      localStorage.setItem(SENT_KEY, JSON.stringify(sent));
+    } catch (e) {}
+  }
+
+  // True if this day's event (opened, or finished when wantFinished) was
+  // already sent or is already waiting in the queue.
+  function dayEventKnown(key, wantFinished) {
+    var sent = loadSent()[key];
+    var queued = loadQueue()[key];
+    if (wantFinished) {
+      if (sent === "finished") return true;
+      return !!(queued && queued.finished);
+    }
+    if (sent) return true;
+    return !!queued;
   }
 
   function queueRecord(record) {
@@ -3401,6 +3443,13 @@
           if (latest[key] && JSON.stringify(latest[key]) === snapshot) {
             delete latest[key];
             saveQueue(latest);
+          }
+          if (record.type !== "test") {
+            var sent = loadSent();
+            if (!(sent[key] === "finished" && !record.finished)) {
+              sent[key] = record.finished ? "finished" : "opened";
+            }
+            saveSent(sent);
           }
         })
         .catch(function () {})
