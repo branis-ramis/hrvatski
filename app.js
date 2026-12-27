@@ -15,18 +15,13 @@
   var QUEUE_KEY = "hrvatski-events";
   var RATE = 0.86;
   var SLOW_RATE = 0.58;
-  var LISTEN_TIMEOUT_MS = 15000;
-  var RELEASE_GRACE_MS = 1000;
-  var END_GRACE_MS = 700;
-  // iOS 27 WebKit bug 326069: after the first session, recognition can get
-  // silent audio. If audio started but no speech started within this time
-  // while the button is still held, treat it as that bug.
-  var SILENT_MIC_MS = 5000;
-  var silentMicTimer = null;
-  var audioStarted = false;
-  var speechStarted = false;
-  var soundStarted = false;
-  // Silent sessions in a row, kept in memory only (a full reopen tries the mic again).
+  var MAX_RECORD_MS = 10000;
+  var RELEASE_TAIL_MS = 250;
+  var STT_TIMEOUT_MS = 8000;
+  var MIN_AUDIO_BYTES = 100;
+  var MAX_AUDIO_BYTES = 300 * 1024;
+  var CHECKING_TEXT = "Chvíľku…";
+  // Failed/silent sessions in a row, kept in memory only (a full reopen tries the mic again).
   var silentMicCount = 0;
   var micSkipped = false;
   var SILENT_MIC_TEXT = "Povedz to nahlas a ukáž si.";
@@ -41,9 +36,6 @@
   var barEl = document.getElementById("bar");
   var barFill = document.getElementById("bar-fill");
 
-  var SpeechRecognitionCtor =
-    window.SpeechRecognition || window.webkitSpeechRecognition || null;
-
   var phrases = [];
   var words = [];
   var situations = {};
@@ -52,17 +44,17 @@
   var index = 0;
   var croatianVoice = null;
   var voicesReady = false;
-  var recognition = null;
+  var activeStream = null;
+  var mediaRecorder = null;
+  var recordChunks = [];
+  var recordMime = "";
   var listenTimer = null;
+  var releaseTailTimer = null;
+  var sttController = null;
   var listening = false;
+  var checking = false;
   var holding = false;
-  var gotResult = false;
   var released = false;
-  var stopping = false;
-  var finalText = "";
-  var interimText = "";
-  var heardList = [];
-  var graceTimer = null;
   var sessionSeq = 0;
   var touchX = null;
   var autoplayPending = false;
@@ -176,7 +168,12 @@
   }
 
   function recognitionSupported() {
-    return typeof SpeechRecognitionCtor === "function";
+    return !!(
+      navigator.mediaDevices &&
+      typeof navigator.mediaDevices.getUserMedia === "function" &&
+      typeof window.MediaRecorder === "function" &&
+      endpoint()
+    );
   }
 
   function synthesisSupported() {
@@ -1051,10 +1048,10 @@
     }
   }
 
-  function clearGraceTimer() {
-    if (graceTimer) {
-      clearTimeout(graceTimer);
-      graceTimer = null;
+  function clearReleaseTailTimer() {
+    if (releaseTailTimer) {
+      clearTimeout(releaseTailTimer);
+      releaseTailTimer = null;
     }
   }
 
@@ -1072,36 +1069,70 @@
     fitLayout();
   }
 
-  function clearSilentMicTimer() {
-    if (silentMicTimer) {
-      clearTimeout(silentMicTimer);
-      silentMicTimer = null;
+  function stopStreamTracks(stream) {
+    var tracks;
+    var i;
+    if (!stream) return;
+    try {
+      tracks = stream.getTracks ? stream.getTracks() : [];
+      for (i = 0; i < tracks.length; i++) {
+        try {
+          tracks[i].stop();
+        } catch (e) {}
+      }
+    } catch (e) {}
+  }
+
+  function abortSttRequest() {
+    var ctrl = sttController;
+    sttController = null;
+    if (!ctrl) return;
+    try {
+      ctrl.abort();
+    } catch (e) {}
+  }
+
+  function releaseActiveMedia() {
+    var rec = mediaRecorder;
+    var stream = activeStream;
+    clearListenTimer();
+    clearReleaseTailTimer();
+    abortSttRequest();
+    mediaRecorder = null;
+    activeStream = null;
+    recordChunks = [];
+    if (rec) {
+      try {
+        rec.ondataavailable = null;
+        rec.onerror = null;
+        rec.onstop = null;
+        if (rec.state && rec.state !== "inactive") rec.stop();
+      } catch (e) {}
     }
+    stopStreamTracks(stream);
   }
 
-  // Speech (or any sound or result) means the mic works: forget earlier silence.
-  function noteMicHeard() {
-    speechStarted = true;
-    silentMicCount = 0;
-    clearSilentMicTimer();
+  // Whenever a microphone session is over: back to loudspeaker routing
+  // and replace the <audio> element on the next play.
+  function recognitionSessionClosed() {
+    usePlaybackSession();
+    refreshPlayerAfterMic();
   }
 
-  // The mic got silent audio (assumed iOS bug): no error, calm message, and
-  // straight to the revealed answer so the parent can compare and continue.
+  // Calm fallback when offline, over cap, denied, silent, or STT errors:
+  // no error loop, calm 1-line message in the fixed slot, and straight to Ukáž.
   function handleSilentMic() {
     var card = currentCard();
     var isTest = !!(card && card.type === "test" && state.view !== "known");
-    clearSilentMicTimer();
-    clearListenTimer();
-    clearGraceTimer();
     sessionSeq += 1;
-    // End quietly: stop(), then abort() if the engine does not report the end.
-    detachRecognition(false);
+    releaseActiveMedia();
+    checking = false;
     listening = false;
-    resetMic();
+    holding = false;
     recognitionSessionClosed();
     silentMicCount += 1;
     if (silentMicCount >= 2) micSkipped = true;
+    resetMic();
     if (isTest) {
       if (testStage() === "ask") setTestStage("revealed");
       renderCard();
@@ -1127,129 +1158,13 @@
     revealCroatian();
   }
 
-  var retiredRecognitions = [];
-  var ABORT_FALLBACK_MS = 400;
-
-  function clearRecognitionHandlers(rec) {
-    try {
-      rec.onresult = null;
-      rec.onerror = null;
-      rec.onend = null;
-      rec.onspeechend = null;
-      rec.onnomatch = null;
-      rec.onaudiostart = null;
-      rec.onaudioend = null;
-      rec.onstart = null;
-      rec.onsoundstart = null;
-      rec.onsoundend = null;
-    } catch (e) {}
-  }
-
-  // Fully end one recognition session: stop() (or abort()), then abort() as a
-  // fallback if the engine has not reported "end", and drop every handler.
-  function retireRecognition(rec, abort) {
-    var entry = { rec: rec, ended: false, timer: null };
-    if (!rec) return;
-    try {
-      rec.onresult = null;
-      rec.onerror = null;
-      rec.onspeechend = null;
-      rec.onnomatch = null;
-      rec.onend = function () {
-        entry.ended = true;
-        if (entry.timer) clearTimeout(entry.timer);
-        clearRecognitionHandlers(rec);
-        retiredRecognitions = retiredRecognitions.filter(function (item) {
-          return item !== entry;
-        });
-      };
-    } catch (e) {}
-    try {
-      if (abort) rec.abort();
-      else rec.stop();
-    } catch (e) {}
-    entry.timer = setTimeout(function () {
-      entry.timer = null;
-      if (!entry.ended) {
-        try {
-          rec.abort();
-        } catch (e) {}
-      }
-      clearRecognitionHandlers(rec);
-      retiredRecognitions = retiredRecognitions.filter(function (item) {
-        return item !== entry;
-      });
-    }, ABORT_FALLBACK_MS);
-    retiredRecognitions.push(entry);
-  }
-
-  // Before a new press, make sure every earlier session is aborted.
-  function abortRetiredRecognitions() {
-    var list = retiredRecognitions;
-    var i;
-    retiredRecognitions = [];
-    for (i = 0; i < list.length; i++) {
-      if (list[i].timer) clearTimeout(list[i].timer);
-      if (!list[i].ended) {
-        try {
-          list[i].rec.abort();
-        } catch (e) {}
-      }
-      clearRecognitionHandlers(list[i].rec);
-    }
-  }
-
-  function detachRecognition(abort) {
-    var rec = recognition;
-    recognition = null;
-    if (!rec) return;
-    retireRecognition(rec, abort);
-  }
-
-  // Whenever a recognition session is over: back to loudspeaker routing
-  // and a fresh audio element for the next play.
-  function recognitionSessionClosed() {
-    usePlaybackSession();
-    refreshPlayerAfterMic();
-  }
-
-  function stopRecognition(abort) {
-    var had = !!recognition || listening;
-    clearListenTimer();
-    clearGraceTimer();
-    clearSilentMicTimer();
+  function stopRecognition() {
+    var had = !!mediaRecorder || !!activeStream || listening || checking;
     sessionSeq += 1;
-    detachRecognition(abort);
+    releaseActiveMedia();
+    checking = false;
+    resetMic();
     if (had) recognitionSessionClosed();
-  }
-
-  function explainRecognitionFailure(code) {
-    if (code === "not-allowed") {
-      return "Mikrofón nie je povolený.";
-    }
-    if (code === "service-not-allowed") {
-      return "Mikrofón tu nie je povolený.";
-    }
-    if (code === "language-not-supported") {
-      return "Chorvátčina tu nejde. Ukáž si.";
-    }
-    if (code === "no-speech" || code === "aborted" || code === "nomatch") {
-      return g(
-        "Nič som nepočula, skús znova.",
-        "Nič som nepočul, skús znova.",
-        "Nič som nepočula, skús znova."
-      );
-    }
-    if (code === "network") {
-      return "Treba internet, skús znova.";
-    }
-    if (code === "timeout") {
-      return g("Nerozumela som, skús znova.", "Nerozumel som, skús znova.", "Nerozumela som, skús znova.");
-    }
-    if (code === "unsupported") {
-      return "Povedz to nahlas a ukáž si.";
-    }
-    return "Nepodarilo sa, skús znova.";
   }
 
   function hideFeedback() {
@@ -1275,38 +1190,22 @@
     saveState();
   }
 
-  function bestHeard(phrase) {
-    var i;
-    for (i = 0; i < heardList.length; i++) {
-      if (phraseMatches(heardList[i], phrase)) return { text: heardList[i], matched: true };
-    }
-    return { text: finalText || interimText || heardList[0] || "", matched: false };
-  }
-
   function finishWithTranscript(transcript, matchedKnown) {
     var phrase = currentPhrase();
     var matched = matchedKnown != null ? matchedKnown : phraseMatches(transcript, phrase);
     var feedback = document.getElementById("feedback");
     if (currentCard() && currentCard().type === "test" && state.view !== "known") {
-      gotResult = true;
-      clearListenTimer();
-      clearGraceTimer();
       sessionSeq += 1;
-      detachRecognition(false);
+      checking = false;
       resetMic();
-      recognitionSessionClosed();
       testVoiceResult(matched, transcript);
       return;
     }
     var ok = document.getElementById("feedback-ok");
     var heard = document.getElementById("feedback-heard");
-    gotResult = true;
-    clearListenTimer();
-    clearGraceTimer();
     sessionSeq += 1;
-    detachRecognition(false);
+    checking = false;
     resetMic();
-    recognitionSessionClosed();
     if (phrase) {
       rememberResult(phrase.id, { recognitionRan: true, matched: matched });
     }
@@ -1330,58 +1229,6 @@
       showNotice("Skús to znova, alebo si to ukáž.");
     }
     fitLayout();
-  }
-
-  function finishWithError(code) {
-    var phrase = currentPhrase();
-    var testCard = currentCard();
-    if (testCard && testCard.type === "test" && state.view !== "known") {
-      clearListenTimer();
-      clearGraceTimer();
-      sessionSeq += 1;
-      detachRecognition(code !== "no-speech" && code !== "aborted" && code !== "nomatch");
-      resetMic();
-      recognitionSessionClosed();
-      // A mic problem never counts as a wrong answer and never blocks:
-      // Ukáž is always there.
-      showNotice(explainRecognitionFailure(code));
-      return;
-    }
-    clearListenTimer();
-    clearGraceTimer();
-    sessionSeq += 1;
-    detachRecognition(code !== "no-speech" && code !== "aborted" && code !== "nomatch");
-    resetMic();
-    recognitionSessionClosed();
-    hideFeedback();
-    if (phrase && code !== "no-speech" && code !== "aborted" && code !== "nomatch") {
-      rememberResult(phrase.id, { recognitionRan: true, matched: false });
-    }
-    showRevealButton();
-    showNotice(explainRecognitionFailure(code));
-  }
-
-  // Decide once the engine has had time to deliver its final result.
-  function settleSession() {
-    var phrase = currentPhrase();
-    var best;
-    if (!listening || gotResult) return;
-    best = bestHeard(phrase);
-    if (best.matched || best.text) {
-      finishWithTranscript(best.text, best.matched);
-      return;
-    }
-    finishWithError("no-speech");
-  }
-
-  function armGrace(ms) {
-    var seq = sessionSeq;
-    clearGraceTimer();
-    graceTimer = setTimeout(function () {
-      graceTimer = null;
-      if (seq !== sessionSeq) return;
-      settleSession();
-    }, ms);
   }
 
   function showRevealButton() {
@@ -1424,6 +1271,102 @@
     showNotice("Povedz to nahlas a ukáž si.");
   }
 
+  function pickRecorderMime() {
+    var candidates = [
+      "audio/mp4",
+      "audio/mp4;codecs=mp4a.40.2",
+      "audio/webm;codecs=opus",
+      "audio/webm"
+    ];
+    var i;
+    if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
+      return "";
+    }
+    for (i = 0; i < candidates.length; i++) {
+      try {
+        if (MediaRecorder.isTypeSupported(candidates[i])) return candidates[i];
+      } catch (e) {}
+    }
+    return "";
+  }
+
+  function createMediaRecorder(stream, mime) {
+    var attempts = [];
+    var i;
+    if (mime) {
+      attempts.push({ mimeType: mime, audioBitsPerSecond: 32000 });
+      attempts.push({ mimeType: mime });
+    }
+    attempts.push({ audioBitsPerSecond: 32000 });
+    attempts.push({});
+    for (i = 0; i < attempts.length; i++) {
+      try {
+        return new MediaRecorder(stream, attempts[i]);
+      } catch (e) {}
+    }
+    return new MediaRecorder(stream);
+  }
+
+  function uploadStt(blob, seq) {
+    var base = endpoint();
+    var url;
+    var controller = null;
+    var timer = null;
+    var options;
+    if (!base || navigator.onLine === false) {
+      handleSilentMic();
+      return;
+    }
+    checking = true;
+    resetMic();
+    showNotice(CHECKING_TEXT);
+    url = base + "/stt?who=" + encodeURIComponent(who || "mama");
+    options = {
+      method: "POST",
+      headers: { "Content-Type": blob.type || recordMime || "audio/mp4" },
+      body: blob
+    };
+    if (typeof AbortController === "function") {
+      controller = new AbortController();
+      sttController = controller;
+      options.signal = controller.signal;
+      timer = setTimeout(function () {
+        try {
+          controller.abort();
+        } catch (e) {}
+      }, STT_TIMEOUT_MS);
+    }
+    function clearTimer() {
+      if (timer) clearTimeout(timer);
+      timer = null;
+      if (sttController === controller) sttController = null;
+    }
+    fetch(url, options)
+      .then(function (response) {
+        if (!response || !response.ok) throw new Error("stt-" + (response ? response.status : 0));
+        return response.json();
+      })
+      .then(function (data) {
+        var text;
+        clearTimer();
+        if (seq !== sessionSeq) return;
+        checking = false;
+        text = data && typeof data.text === "string" ? data.text.trim() : "";
+        if (!text) {
+          handleSilentMic();
+          return;
+        }
+        silentMicCount = 0;
+        finishWithTranscript(text);
+      })
+      .catch(function () {
+        clearTimer();
+        if (seq !== sessionSeq) return;
+        checking = false;
+        handleSilentMic();
+      });
+  }
+
   function startListening() {
     var phrase = currentPhrase();
     var mic = micButton();
@@ -1432,177 +1375,140 @@
       showUnsupported();
       return;
     }
-    if (listening || !mic || !phrase) return;
+    if (listening || checking || !mic || !phrase) return;
+    if (navigator.onLine === false) {
+      handleSilentMic();
+      return;
+    }
 
     hideFeedback();
     showNotice("");
-    gotResult = false;
-    released = false;
-    stopping = false;
-    finalText = "";
-    interimText = "";
-    heardList = [];
-
     stopPlayback();
-    clearSilentMicTimer();
-    audioStarted = false;
-    speechStarted = false;
-    soundStarted = false;
-
-    // Never reuse a recognizer: abort anything left from earlier presses and
-    // always construct a new instance for this press.
-    if (recognition) detachRecognition(true);
-    abortRetiredRecognitions();
-    useRecordSession();
+    releaseActiveMedia();
 
     sessionSeq += 1;
     seq = sessionSeq;
-    recognition = new SpeechRecognitionCtor();
-    recognition.lang = "hr-HR";
-    recognition.continuous = false;
-    recognition.interimResults = true;
-    recognition.maxAlternatives = 5;
-
     listening = true;
+    holding = true;
+    released = false;
+    recordChunks = [];
+
     mic.classList.add("is-holding");
     mic.textContent = "Počúvam…";
     fitLayout();
 
-    recognition.onaudiostart = function () {
-      if (seq !== sessionSeq || !listening) return;
-      audioStarted = true;
-      clearSilentMicTimer();
-      silentMicTimer = setTimeout(function () {
-        silentMicTimer = null;
-        if (seq !== sessionSeq || !listening) return;
-        // Released already: a normal short press, keep the usual behaviour.
-        if (released || !holding) return;
-        if (speechStarted || finalText || interimText || heardList.length) return;
-        handleSilentMic();
-      }, SILENT_MIC_MS);
-    };
-    recognition.onspeechstart = function () {
-      if (seq !== sessionSeq) return;
-      noteMicHeard();
-    };
-    recognition.onsoundstart = function () {
-      if (seq !== sessionSeq) return;
-      soundStarted = true;
-      noteMicHeard();
-    };
+    useRecordSession();
 
-    recognition.onresult = function (event) {
-      var finals = [];
-      var interims = [];
-      var results;
-      var i;
-      var j;
-      var piece;
-      if (seq !== sessionSeq) return;
-      noteMicHeard();
-      results = event.results || [];
-      for (i = 0; i < results.length; i++) {
-        for (j = 0; j < results[i].length; j++) {
-          piece = results[i][j] && results[i][j].transcript;
-          if (!piece) continue;
-          if (heardList.indexOf(piece) === -1) heardList.push(piece);
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(
+      function (stream) {
+        var recorder;
+        if (seq !== sessionSeq) {
+          stopStreamTracks(stream);
+          recognitionSessionClosed();
+          return;
         }
-        piece = results[i][0] && results[i][0].transcript;
-        if (!piece) continue;
-        if (results[i].isFinal === false) interims.push(piece);
-        else finals.push(piece);
-      }
-      if (finals.length) finalText = finals.join(" ").trim();
-      if (interims.length) interimText = interims.join(" ").trim();
-      // A correct final answer can be shown straight away.
-      if (finals.length && bestHeard(phrase).matched) {
-        finishWithTranscript(bestHeard(phrase).text, true);
-        return;
-      }
-      // After release (or after the engine ended) a final result settles soon.
-      if (finals.length && (released || stopping)) armGrace(250);
-    };
+        if (released) {
+          stopStreamTracks(stream);
+          listening = false;
+          resetMic();
+          recognitionSessionClosed();
+          return;
+        }
+        activeStream = stream;
+        recordMime = pickRecorderMime();
+        try {
+          recorder = createMediaRecorder(stream, recordMime);
+        } catch (e) {
+          handleSilentMic();
+          return;
+        }
+        mediaRecorder = recorder;
+        recordMime = recorder.mimeType || recordMime || "audio/mp4";
 
-    recognition.onerror = function (event) {
-      var code = (event && event.error) || "chyba";
-      if (seq !== sessionSeq || !listening) return;
-      if (code === "no-speech" || code === "aborted" || code === "nomatch") {
-        // Often fired by stop() on release before the final result arrives.
-        // Keep whatever was heard and give the result a moment.
-        stopping = true;
-        if (!graceTimer) armGrace(released ? RELEASE_GRACE_MS : END_GRACE_MS);
-        return;
-      }
-      if ((finalText || interimText) && code !== "not-allowed" && code !== "service-not-allowed") {
-        settleSession();
-        return;
-      }
-      finishWithError(code);
-    };
+        recorder.ondataavailable = function (event) {
+          if (seq !== sessionSeq) return;
+          if (event && event.data && event.data.size > 0) {
+            recordChunks.push(event.data);
+          }
+        };
 
-    recognition.onnomatch = function () {
-      if (seq !== sessionSeq || !listening) return;
-      stopping = true;
-      if (!graceTimer) armGrace(released ? RELEASE_GRACE_MS : END_GRACE_MS);
-    };
+        recorder.onerror = function () {
+          if (seq !== sessionSeq) {
+            stopStreamTracks(stream);
+            return;
+          }
+          handleSilentMic();
+        };
 
-    recognition.onend = function () {
-      if (seq !== sessionSeq || !listening) return;
-      // Equivalent silent case: audio started, then the engine ended by itself
-      // while still held, with no sound, speech or result at all.
-      if (!released && holding && audioStarted && !speechStarted && !soundStarted &&
-          !finalText && !interimText && !heardList.length) {
+        recorder.onstop = function () {
+          var blob;
+          var mime = recorder.mimeType || recordMime || "audio/mp4";
+          stopStreamTracks(stream);
+          if (activeStream === stream) activeStream = null;
+          if (mediaRecorder === recorder) mediaRecorder = null;
+          clearListenTimer();
+          clearReleaseTailTimer();
+          listening = false;
+          holding = false;
+          recognitionSessionClosed();
+          if (seq !== sessionSeq) return;
+          blob = new Blob(recordChunks, { type: mime });
+          recordChunks = [];
+          if (!blob || blob.size < MIN_AUDIO_BYTES || blob.size > MAX_AUDIO_BYTES) {
+            handleSilentMic();
+            return;
+          }
+          uploadStt(blob, seq);
+        };
+
+        listenTimer = setTimeout(function () {
+          listenTimer = null;
+          if (seq !== sessionSeq) return;
+          if (mediaRecorder && mediaRecorder.state === "recording") {
+            try {
+              mediaRecorder.stop();
+            } catch (e) {
+              handleSilentMic();
+            }
+          }
+        }, MAX_RECORD_MS);
+
+        try {
+          recorder.start();
+        } catch (e) {
+          handleSilentMic();
+        }
+      },
+      function () {
+        if (seq !== sessionSeq) {
+          recognitionSessionClosed();
+          return;
+        }
         handleSilentMic();
-        return;
       }
-      stopping = true;
-      if (released) {
-        // Wait out the grace period for a late final result.
-        if (!graceTimer) armGrace(RELEASE_GRACE_MS);
-        else if (finalText) armGrace(250);
-        return;
-      }
-      // Ended by itself while still held: short wait for a trailing result.
-      if (bestHeard(phrase).matched) {
-        settleSession();
-        return;
-      }
-      armGrace(END_GRACE_MS);
-    };
-
-    listenTimer = setTimeout(function () {
-      if (seq !== sessionSeq || !listening) return;
-      if (finalText || interimText) {
-        settleSession();
-        return;
-      }
-      finishWithError("timeout");
-    }, LISTEN_TIMEOUT_MS);
-
-    try {
-      recognition.start();
-    } catch (e) {
-      finishWithError("start-failed");
-    }
+    );
   }
 
   function releaseHold() {
-    var rec = recognition;
+    var rec = mediaRecorder;
+    var seq = sessionSeq;
     if (!holding) return;
     holding = false;
     released = true;
     if (!listening) return;
-    if (!rec) {
-      settleSession();
-      return;
-    }
-    if (!stopping) {
-      try {
-        rec.stop();
-      } catch (e) {}
-    }
-    stopping = true;
-    armGrace(RELEASE_GRACE_MS);
+    if (!rec || rec.state !== "recording") return;
+    clearReleaseTailTimer();
+    releaseTailTimer = setTimeout(function () {
+      releaseTailTimer = null;
+      if (seq !== sessionSeq) return;
+      if (mediaRecorder === rec && rec.state === "recording") {
+        try {
+          rec.stop();
+        } catch (e) {
+          handleSilentMic();
+        }
+      }
+    }, RELEASE_TAIL_MS);
   }
 
   function bindMic(mic) {
@@ -1617,7 +1523,6 @@
           mic.setPointerCapture(event.pointerId);
         } catch (e) {}
       }
-      holding = true;
       startListening();
     });
     mic.addEventListener("pointerup", releaseHold);
