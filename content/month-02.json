@@ -300,7 +300,7 @@
    "situation": "building",
    "sk": "Dvor je vzadu.",
    "hr": "Dvorište je iza.",
-   "emoji": "🌿",
+   "emoji": "🏡",
    "accept": [
     "Dvorište je straga."
    ]
@@ -726,7 +726,7 @@
    "slot": 2,
    "hr": "dvorište",
    "sk": "dvor",
-   "emoji": "🌿",
+   "emoji": "🏡",
    "accept": []
   },
   {
