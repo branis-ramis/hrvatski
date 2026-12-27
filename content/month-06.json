@@ -1,0 +1,1086 @@
+{
+ "month": 6,
+ "theme": {
+  "sk": "Banka, peniaze a nákupy",
+  "hr": "Banka, novac i kupnja",
+  "en": "Bank, money and everyday shopping"
+ },
+ "situations": {
+  "bank": {
+   "sk": "Banka a bankomat",
+   "hr": "Banka i bankomat",
+   "color": "#DCEAF5"
+  },
+  "money": {
+   "sk": "Peniaze a platba",
+   "hr": "Novac i plaćanje",
+   "color": "#FBE8C8"
+  },
+  "shopping": {
+   "sk": "Nákupy a oblečenie",
+   "hr": "Kupnja i odjeća",
+   "color": "#E1EFD9"
+  }
+ },
+ "phrases": [
+  {
+   "id": "m06-001",
+   "day": 1,
+   "situation": "bank",
+   "sk": "Kde je bankomat?",
+   "hr": "Gdje je bankomat?",
+   "emoji": "🏧"
+  },
+  {
+   "id": "m06-002",
+   "day": 1,
+   "situation": "bank",
+   "sk": "Kde je najbližšia banka?",
+   "hr": "Gdje je najbliža banka?",
+   "emoji": "🏦"
+  },
+  {
+   "id": "m06-003",
+   "day": 2,
+   "situation": "bank",
+   "sk": "Chcem vybrať peniaze.",
+   "hr": "Želim podići novac.",
+   "emoji": "💶"
+  },
+  {
+   "id": "m06-004",
+   "day": 2,
+   "situation": "bank",
+   "sk": "Aký je poplatok?",
+   "hr": "Kolika je naknada?",
+   "emoji": "🧾"
+  },
+  {
+   "id": "m06-005",
+   "day": 3,
+   "situation": "money",
+   "sk": "Nefunguje mi karta.",
+   "hr": "Ne radi mi kartica.",
+   "emoji": "💳"
+  },
+  {
+   "id": "m06-006",
+   "day": 3,
+   "situation": "money",
+   "sk": "Skúsim to znova.",
+   "hr": "Pokušat ću ponovno.",
+   "emoji": "🔄",
+   "accept": [
+    "Probat ću opet."
+   ]
+  },
+  {
+   "id": "m06-007",
+   "day": 4,
+   "situation": "money",
+   "sk": "Môžem zaplatiť mobilom?",
+   "hr": "Mogu li platiti mobitelom?",
+   "emoji": "📱"
+  },
+  {
+   "id": "m06-008",
+   "day": 4,
+   "situation": "money",
+   "sk": "Potrebujem doklad, prosím.",
+   "hr": "Trebam račun, molim.",
+   "emoji": "🧾"
+  },
+  {
+   "id": "m06-009",
+   "day": 5,
+   "situation": "bank",
+   "sk": "Kedy je otvorená banka?",
+   "hr": "Kada radi banka?",
+   "emoji": "🕐"
+  },
+  {
+   "id": "m06-010",
+   "day": 5,
+   "situation": "bank",
+   "sk": "Môžete mi rozmeniť?",
+   "hr": "Možete li mi razmijeniti?",
+   "emoji": "🪙",
+   "accept": [
+    "Možete li mi usitniti?"
+   ]
+  },
+  {
+   "id": "m06-011",
+   "day": 6,
+   "situation": "money",
+   "sk": "Mám len päťdesiat eur.",
+   "hr": "Imam samo pedeset eura.",
+   "emoji": "💶"
+  },
+  {
+   "id": "m06-012",
+   "day": 6,
+   "situation": "money",
+   "sk": "Všetko sedí, ďakujem.",
+   "hr": "Sve štima, hvala.",
+   "emoji": "✅",
+   "accept": [
+    "Sve je u redu, hvala."
+   ]
+  },
+  {
+   "id": "m06-013",
+   "day": 7,
+   "situation": "shopping",
+   "sk": "Hľadám letnú košeľu.",
+   "hr": "Tražim ljetnu košulju.",
+   "emoji": "👕"
+  },
+  {
+   "id": "m06-014",
+   "day": 7,
+   "situation": "shopping",
+   "sk": "Môžem si to vyskúšať?",
+   "hr": "Mogu li ovo probati?",
+   "emoji": "🪞",
+   "accept": [
+    "Mogu li isprobati?"
+   ]
+  },
+  {
+   "id": "m06-015",
+   "day": 8,
+   "situation": "shopping",
+   "sk": "Kde je skúšobná kabínka?",
+   "hr": "Gdje je kabina za presvlačenje?",
+   "emoji": "🚪"
+  },
+  {
+   "id": "m06-016",
+   "day": 8,
+   "situation": "shopping",
+   "sk": "Máte väčšiu veľkosť?",
+   "hr": "Imate li veći broj?",
+   "emoji": "📏"
+  },
+  {
+   "id": "m06-017",
+   "day": 9,
+   "situation": "shopping",
+   "sk": "Máte menšiu veľkosť?",
+   "hr": "Imate li manji broj?",
+   "emoji": "📏"
+  },
+  {
+   "id": "m06-018",
+   "day": 9,
+   "situation": "shopping",
+   "sk": "Sedí mi to dobre.",
+   "hr": "Dobro mi pristaje.",
+   "emoji": "👌",
+   "accept": [
+    "Dobro mi stoji."
+   ]
+  },
+  {
+   "id": "m06-019",
+   "day": 10,
+   "situation": "shopping",
+   "sk": "Máte to v modrej?",
+   "hr": "Imate li u plavoj boji?",
+   "emoji": "🔵"
+  },
+  {
+   "id": "m06-020",
+   "day": 10,
+   "situation": "shopping",
+   "sk": "Je to z bavlny?",
+   "hr": "Je li ovo pamuk?",
+   "emoji": "🧶"
+  },
+  {
+   "id": "m06-021",
+   "day": 11,
+   "situation": "money",
+   "sk": "Je na to zľava?",
+   "hr": "Ima li popust?",
+   "emoji": "🏷️",
+   "accept": [
+    "Je li ovo na sniženju?"
+   ]
+  },
+  {
+   "id": "m06-022",
+   "day": 11,
+   "situation": "money",
+   "sk": "To je dobrá cena.",
+   "hr": "To je dobra cijena.",
+   "emoji": "👍"
+  },
+  {
+   "id": "m06-023",
+   "day": 12,
+   "situation": "bank",
+   "sk": "Chcem uhradiť šek.",
+   "hr": "Želim platiti uplatnicu.",
+   "emoji": "📄"
+  },
+  {
+   "id": "m06-024",
+   "day": 12,
+   "situation": "bank",
+   "sk": "Kde je poradové číslo?",
+   "hr": "Gdje je broj za red?",
+   "emoji": "🔢"
+  },
+  {
+   "id": "m06-025",
+   "day": 13,
+   "situation": "shopping",
+   "sk": "Hľadám darček pre vnučku.",
+   "hr": "Tražim poklon za unuku.",
+   "emoji": "🎁",
+   "accept": [
+    "Tražim dar za unuku."
+   ]
+  },
+  {
+   "id": "m06-026",
+   "day": 13,
+   "situation": "shopping",
+   "sk": "Zabalíte mi to ako darček?",
+   "hr": "Možete li zamotati kao poklon?",
+   "emoji": "🎀"
+  },
+  {
+   "id": "m06-027",
+   "day": 14,
+   "situation": "shopping",
+   "sk": "Môžem to vymeniť?",
+   "hr": "Mogu li ovo zamijeniti?",
+   "emoji": "🔄"
+  },
+  {
+   "id": "m06-028",
+   "day": 14,
+   "situation": "shopping",
+   "sk": "Mám pokladničný blok.",
+   "hr": "Imam račun.",
+   "emoji": "🧾"
+  },
+  {
+   "id": "m06-029",
+   "day": 15,
+   "situation": "bank",
+   "sk": "Zabudol som PIN.",
+   "hr": "Zaboravio sam PIN.",
+   "emoji": "🔐",
+   "accept": [
+    "Zaboravila sam PIN."
+   ]
+  },
+  {
+   "id": "m06-030",
+   "day": 15,
+   "situation": "bank",
+   "sk": "Chcem vložiť peniaze.",
+   "hr": "Želim uplatiti novac.",
+   "emoji": "🏦"
+  },
+  {
+   "id": "m06-031",
+   "day": 16,
+   "situation": "shopping",
+   "sk": "Kde je drogéria?",
+   "hr": "Gdje je drogerija?",
+   "emoji": "🧴"
+  },
+  {
+   "id": "m06-032",
+   "day": 16,
+   "situation": "shopping",
+   "sk": "Kde je kníhkupectvo?",
+   "hr": "Gdje je knjižara?",
+   "emoji": "📚"
+  },
+  {
+   "id": "m06-033",
+   "day": 17,
+   "situation": "shopping",
+   "sk": "Potrebujem pohodlné topánky.",
+   "hr": "Trebam udobne cipele.",
+   "emoji": "👟"
+  },
+  {
+   "id": "m06-034",
+   "day": 17,
+   "situation": "shopping",
+   "sk": "Nosím číslo štyridsať.",
+   "hr": "Nosim broj četrdeset.",
+   "emoji": "👞"
+  },
+  {
+   "id": "m06-035",
+   "day": 18,
+   "situation": "money",
+   "sk": "Beriete všetky karty?",
+   "hr": "Primate li sve kartice?",
+   "emoji": "💳"
+  },
+  {
+   "id": "m06-036",
+   "day": 18,
+   "situation": "money",
+   "sk": "Mám bezkontaktnú kartu.",
+   "hr": "Imam beskontaktnu karticu.",
+   "emoji": "📶"
+  },
+  {
+   "id": "m06-037",
+   "day": 19,
+   "situation": "shopping",
+   "sk": "Dokedy máte otvorené?",
+   "hr": "Do kada radite?",
+   "emoji": "🕐"
+  },
+  {
+   "id": "m06-038",
+   "day": 19,
+   "situation": "shopping",
+   "sk": "Máte otvorené aj v nedeľu?",
+   "hr": "Radite li i nedjeljom?",
+   "emoji": "📅"
+  },
+  {
+   "id": "m06-039",
+   "day": 20,
+   "situation": "shopping",
+   "sk": "Kde je nákupné centrum?",
+   "hr": "Gdje je trgovački centar?",
+   "emoji": "🏬"
+  },
+  {
+   "id": "m06-040",
+   "day": 20,
+   "situation": "shopping",
+   "sk": "Je tu niekde optika?",
+   "hr": "Ima li ovdje optika?",
+   "emoji": "👓"
+  },
+  {
+   "id": "m06-041",
+   "day": 21,
+   "situation": "money",
+   "sk": "Koľko mám zaplatiť?",
+   "hr": "Koliko trebam platiti?",
+   "emoji": "💶"
+  },
+  {
+   "id": "m06-042",
+   "day": 21,
+   "situation": "money",
+   "sk": "Tu máte presne.",
+   "hr": "Evo točno.",
+   "emoji": "🪙"
+  },
+  {
+   "id": "m06-043",
+   "day": 22,
+   "situation": "bank",
+   "sk": "Potrebujem výpis z účtu.",
+   "hr": "Trebam izvod s računa.",
+   "emoji": "📄"
+  },
+  {
+   "id": "m06-044",
+   "day": 22,
+   "situation": "bank",
+   "sk": "Tu je môj občiansky.",
+   "hr": "Evo moje osobne iskaznice.",
+   "emoji": "🪪",
+   "accept": [
+    "Evo moje osobne."
+   ]
+  },
+  {
+   "id": "m06-045",
+   "day": 23,
+   "situation": "shopping",
+   "sk": "Máte batérie do hodiniek?",
+   "hr": "Imate li baterije za sat?",
+   "emoji": "🔋"
+  },
+  {
+   "id": "m06-046",
+   "day": 23,
+   "situation": "shopping",
+   "sk": "Hľadám nabíjačku na mobil.",
+   "hr": "Tražim punjač za mobitel.",
+   "emoji": "🔌"
+  },
+  {
+   "id": "m06-047",
+   "day": 24,
+   "situation": "shopping",
+   "sk": "Kde predávajú suveníry?",
+   "hr": "Gdje se prodaju suveniri?",
+   "emoji": "🧲"
+  },
+  {
+   "id": "m06-048",
+   "day": 24,
+   "situation": "shopping",
+   "sk": "Toto je veľmi pekné.",
+   "hr": "Ovo je jako lijepo.",
+   "emoji": "✨"
+  },
+  {
+   "id": "m06-049",
+   "day": 25,
+   "situation": "money",
+   "sk": "To je pre mňa drahé.",
+   "hr": "To mi je skupo.",
+   "emoji": "💶"
+  },
+  {
+   "id": "m06-050",
+   "day": 25,
+   "situation": "money",
+   "sk": "Máte niečo lacnejšie?",
+   "hr": "Imate li nešto jeftinije?",
+   "emoji": "🏷️"
+  },
+  {
+   "id": "m06-051",
+   "day": 26,
+   "situation": "shopping",
+   "sk": "Kde je kvetinárstvo?",
+   "hr": "Gdje je cvjećarnica?",
+   "emoji": "💐"
+  },
+  {
+   "id": "m06-052",
+   "day": 26,
+   "situation": "shopping",
+   "sk": "Jednu kyticu, prosím.",
+   "hr": "Jedan buket, molim.",
+   "emoji": "🌷"
+  },
+  {
+   "id": "m06-053",
+   "day": 27,
+   "situation": "bank",
+   "sk": "Kde je zmenáreň?",
+   "hr": "Gdje je mjenjačnica?",
+   "emoji": "💱"
+  },
+  {
+   "id": "m06-054",
+   "day": 27,
+   "situation": "bank",
+   "sk": "Tu sa platí eurami.",
+   "hr": "Ovdje se plaća eurima.",
+   "emoji": "💶"
+  },
+  {
+   "id": "m06-055",
+   "day": 28,
+   "situation": "shopping",
+   "sk": "Dáte mi väčšiu tašku?",
+   "hr": "Može veća vrećica?",
+   "emoji": "🛍️"
+  },
+  {
+   "id": "m06-056",
+   "day": 28,
+   "situation": "shopping",
+   "sk": "Ďakujem, bola to radosť.",
+   "hr": "Hvala, bilo mi je drago.",
+   "emoji": "😊"
+  },
+  {
+   "id": "m06-057",
+   "day": 29,
+   "situation": "money",
+   "sk": "Máte vernostnú kartu?",
+   "hr": "Imate li karticu vjernosti?",
+   "emoji": "💳"
+  },
+  {
+   "id": "m06-058",
+   "day": 29,
+   "situation": "money",
+   "sk": "Nemám, ďakujem.",
+   "hr": "Nemam, hvala.",
+   "emoji": "🙅"
+  },
+  {
+   "id": "m06-059",
+   "day": 30,
+   "situation": "shopping",
+   "sk": "Kúpili sme všetko potrebné.",
+   "hr": "Kupili smo sve potrebno.",
+   "emoji": "🛒"
+  },
+  {
+   "id": "m06-060",
+   "day": 30,
+   "situation": "shopping",
+   "sk": "Príjemný nákup!",
+   "hr": "Ugodnu kupnju!",
+   "emoji": "🛍️"
+  }
+ ],
+ "words": [
+  {
+   "id": "m06-w01",
+   "day": 1,
+   "slot": 1,
+   "hr": "banka",
+   "sk": "banka",
+   "emoji": "🏦",
+   "accept": []
+  },
+  {
+   "id": "m06-w02",
+   "day": 1,
+   "slot": 2,
+   "hr": "bankomat",
+   "sk": "bankomat",
+   "emoji": "🏧",
+   "accept": []
+  },
+  {
+   "id": "m06-w03",
+   "day": 2,
+   "slot": 1,
+   "hr": "novac",
+   "sk": "peniaze",
+   "emoji": "💶",
+   "accept": []
+  },
+  {
+   "id": "m06-w04",
+   "day": 2,
+   "slot": 2,
+   "hr": "euro",
+   "sk": "euro",
+   "emoji": "💶",
+   "accept": []
+  },
+  {
+   "id": "m06-w05",
+   "day": 3,
+   "slot": 1,
+   "hr": "kartica",
+   "sk": "karta",
+   "emoji": "💳",
+   "accept": []
+  },
+  {
+   "id": "m06-w06",
+   "day": 3,
+   "slot": 2,
+   "hr": "gotovina",
+   "sk": "hotovosť",
+   "emoji": "💵",
+   "accept": []
+  },
+  {
+   "id": "m06-w07",
+   "day": 4,
+   "slot": 1,
+   "hr": "kovanica",
+   "sk": "minca",
+   "emoji": "🪙",
+   "accept": []
+  },
+  {
+   "id": "m06-w08",
+   "day": 4,
+   "slot": 2,
+   "hr": "novčanica",
+   "sk": "bankovka",
+   "emoji": "💵",
+   "accept": []
+  },
+  {
+   "id": "m06-w09",
+   "day": 5,
+   "slot": 1,
+   "hr": "blagajna",
+   "sk": "pokladňa",
+   "emoji": "🏪",
+   "accept": []
+  },
+  {
+   "id": "m06-w10",
+   "day": 5,
+   "slot": 2,
+   "hr": "popust",
+   "sk": "zľava",
+   "emoji": "🏷️",
+   "accept": [
+    "sniženje"
+   ]
+  },
+  {
+   "id": "m06-w11",
+   "day": 6,
+   "slot": 1,
+   "hr": "trgovina",
+   "sk": "obchod",
+   "emoji": "🏬",
+   "accept": [
+    "dućan"
+   ]
+  },
+  {
+   "id": "m06-w12",
+   "day": 6,
+   "slot": 2,
+   "hr": "kupnja",
+   "sk": "nákup",
+   "emoji": "🛒",
+   "accept": []
+  },
+  {
+   "id": "m06-w13",
+   "day": 7,
+   "slot": 1,
+   "hr": "poklon",
+   "sk": "darček",
+   "emoji": "🎁",
+   "accept": [
+    "dar"
+   ]
+  },
+  {
+   "id": "m06-w14",
+   "day": 7,
+   "slot": 2,
+   "hr": "suvenir",
+   "sk": "suvenír",
+   "emoji": "🧲",
+   "accept": []
+  },
+  {
+   "id": "m06-w15",
+   "day": 8,
+   "slot": 1,
+   "hr": "košulja",
+   "sk": "košeľa",
+   "emoji": "👔",
+   "accept": []
+  },
+  {
+   "id": "m06-w16",
+   "day": 8,
+   "slot": 2,
+   "hr": "majica",
+   "sk": "tričko",
+   "emoji": "👕",
+   "accept": []
+  },
+  {
+   "id": "m06-w17",
+   "day": 9,
+   "slot": 1,
+   "hr": "hlače",
+   "sk": "nohavice",
+   "emoji": "👖",
+   "accept": []
+  },
+  {
+   "id": "m06-w18",
+   "day": 9,
+   "slot": 2,
+   "hr": "haljina",
+   "sk": "šaty",
+   "emoji": "👗",
+   "accept": []
+  },
+  {
+   "id": "m06-w19",
+   "day": 10,
+   "slot": 1,
+   "hr": "suknja",
+   "sk": "sukňa",
+   "emoji": "👗",
+   "accept": []
+  },
+  {
+   "id": "m06-w20",
+   "day": 10,
+   "slot": 2,
+   "hr": "jakna",
+   "sk": "bunda",
+   "emoji": "🧥",
+   "accept": []
+  },
+  {
+   "id": "m06-w21",
+   "day": 11,
+   "slot": 1,
+   "hr": "kaput",
+   "sk": "kabát",
+   "emoji": "🧥",
+   "accept": []
+  },
+  {
+   "id": "m06-w22",
+   "day": 11,
+   "slot": 2,
+   "hr": "džemper",
+   "sk": "sveter",
+   "emoji": "🧶",
+   "accept": [
+    "vesta"
+   ]
+  },
+  {
+   "id": "m06-w23",
+   "day": 12,
+   "slot": 1,
+   "hr": "čarape",
+   "sk": "ponožky",
+   "emoji": "🧦",
+   "accept": []
+  },
+  {
+   "id": "m06-w24",
+   "day": 12,
+   "slot": 2,
+   "hr": "šal",
+   "sk": "šál",
+   "emoji": "🧣",
+   "accept": []
+  },
+  {
+   "id": "m06-w25",
+   "day": 13,
+   "slot": 1,
+   "hr": "rukavice",
+   "sk": "rukavice",
+   "emoji": "🧤",
+   "accept": []
+  },
+  {
+   "id": "m06-w26",
+   "day": 13,
+   "slot": 2,
+   "hr": "remen",
+   "sk": "opasok",
+   "emoji": "👖",
+   "accept": []
+  },
+  {
+   "id": "m06-w27",
+   "day": 14,
+   "slot": 1,
+   "hr": "džep",
+   "sk": "vrecko",
+   "emoji": "🧥",
+   "accept": []
+  },
+  {
+   "id": "m06-w28",
+   "day": 14,
+   "slot": 2,
+   "hr": "gumb",
+   "sk": "gombík",
+   "emoji": "🔘",
+   "accept": []
+  },
+  {
+   "id": "m06-w29",
+   "day": 15,
+   "slot": 1,
+   "hr": "pamuk",
+   "sk": "bavlna",
+   "emoji": "🧶",
+   "accept": []
+  },
+  {
+   "id": "m06-w30",
+   "day": 15,
+   "slot": 2,
+   "hr": "vuna",
+   "sk": "ovčia vlna",
+   "emoji": "🐑",
+   "accept": []
+  },
+  {
+   "id": "m06-w31",
+   "day": 16,
+   "slot": 1,
+   "hr": "veličina",
+   "sk": "veľkosť",
+   "emoji": "📏",
+   "accept": [
+    "broj"
+   ]
+  },
+  {
+   "id": "m06-w32",
+   "day": 16,
+   "slot": 2,
+   "hr": "boja",
+   "sk": "farba",
+   "emoji": "🎨",
+   "accept": []
+  },
+  {
+   "id": "m06-w33",
+   "day": 17,
+   "slot": 1,
+   "hr": "bijela",
+   "sk": "biela",
+   "emoji": "⚪",
+   "accept": []
+  },
+  {
+   "id": "m06-w34",
+   "day": 17,
+   "slot": 2,
+   "hr": "crna",
+   "sk": "čierna",
+   "emoji": "⚫",
+   "accept": []
+  },
+  {
+   "id": "m06-w35",
+   "day": 18,
+   "slot": 1,
+   "hr": "plava",
+   "sk": "modrá",
+   "emoji": "🔵",
+   "accept": []
+  },
+  {
+   "id": "m06-w36",
+   "day": 18,
+   "slot": 2,
+   "hr": "crvena",
+   "sk": "červená",
+   "emoji": "🔴",
+   "accept": []
+  },
+  {
+   "id": "m06-w37",
+   "day": 19,
+   "slot": 1,
+   "hr": "zelena",
+   "sk": "zelená",
+   "emoji": "🟢",
+   "accept": []
+  },
+  {
+   "id": "m06-w38",
+   "day": 19,
+   "slot": 2,
+   "hr": "žuta",
+   "sk": "žltá",
+   "emoji": "🟡",
+   "accept": []
+  },
+  {
+   "id": "m06-w39",
+   "day": 20,
+   "slot": 1,
+   "hr": "mobitel",
+   "sk": "mobil",
+   "emoji": "📱",
+   "accept": []
+  },
+  {
+   "id": "m06-w40",
+   "day": 20,
+   "slot": 2,
+   "hr": "punjač",
+   "sk": "nabíjačka",
+   "emoji": "🔌",
+   "accept": []
+  },
+  {
+   "id": "m06-w41",
+   "day": 21,
+   "slot": 1,
+   "hr": "baterija",
+   "sk": "batéria",
+   "emoji": "🔋",
+   "accept": []
+  },
+  {
+   "id": "m06-w42",
+   "day": 21,
+   "slot": 2,
+   "hr": "parfem",
+   "sk": "parfum",
+   "emoji": "🧴",
+   "accept": []
+  },
+  {
+   "id": "m06-w43",
+   "day": 22,
+   "slot": 1,
+   "hr": "šampon",
+   "sk": "šampón",
+   "emoji": "🧴",
+   "accept": []
+  },
+  {
+   "id": "m06-w44",
+   "day": 22,
+   "slot": 2,
+   "hr": "buket",
+   "sk": "kytica",
+   "emoji": "💐",
+   "accept": []
+  },
+  {
+   "id": "m06-w45",
+   "day": 23,
+   "slot": 1,
+   "hr": "knjižara",
+   "sk": "kníhkupectvo",
+   "emoji": "📚",
+   "accept": []
+  },
+  {
+   "id": "m06-w46",
+   "day": 23,
+   "slot": 2,
+   "hr": "novine",
+   "sk": "noviny",
+   "emoji": "📰",
+   "accept": []
+  },
+  {
+   "id": "m06-w47",
+   "day": 24,
+   "slot": 1,
+   "hr": "olovka",
+   "sk": "ceruzka",
+   "emoji": "✏️",
+   "accept": []
+  },
+  {
+   "id": "m06-w48",
+   "day": 24,
+   "slot": 2,
+   "hr": "papir",
+   "sk": "papier",
+   "emoji": "📄",
+   "accept": []
+  },
+  {
+   "id": "m06-w49",
+   "day": 25,
+   "slot": 1,
+   "hr": "škare",
+   "sk": "nožnice",
+   "emoji": "✂️",
+   "accept": []
+  },
+  {
+   "id": "m06-w50",
+   "day": 25,
+   "slot": 2,
+   "hr": "igla",
+   "sk": "ihla",
+   "emoji": "🪡",
+   "accept": []
+  },
+  {
+   "id": "m06-w51",
+   "day": 26,
+   "slot": 1,
+   "hr": "konac",
+   "sk": "niť",
+   "emoji": "🧵",
+   "accept": []
+  },
+  {
+   "id": "m06-w52",
+   "day": 26,
+   "slot": 2,
+   "hr": "prsten",
+   "sk": "prsteň",
+   "emoji": "💍",
+   "accept": []
+  },
+  {
+   "id": "m06-w53",
+   "day": 27,
+   "slot": 1,
+   "hr": "ogrlica",
+   "sk": "náhrdelník",
+   "emoji": "📿",
+   "accept": []
+  },
+  {
+   "id": "m06-w54",
+   "day": 27,
+   "slot": 2,
+   "hr": "skupo",
+   "sk": "drahé",
+   "emoji": "💶",
+   "accept": []
+  },
+  {
+   "id": "m06-w55",
+   "day": 28,
+   "slot": 1,
+   "hr": "jeftino",
+   "sk": "lacné",
+   "emoji": "🏷️",
+   "accept": []
+  },
+  {
+   "id": "m06-w56",
+   "day": 28,
+   "slot": 2,
+   "hr": "novo",
+   "sk": "nové",
+   "emoji": "✨",
+   "accept": []
+  },
+  {
+   "id": "m06-w57",
+   "day": 29,
+   "slot": 1,
+   "hr": "staro",
+   "sk": "staré",
+   "emoji": "🕰️",
+   "accept": []
+  },
+  {
+   "id": "m06-w58",
+   "day": 29,
+   "slot": 2,
+   "hr": "udobno",
+   "sk": "pohodlné",
+   "emoji": "👟",
+   "accept": []
+  },
+  {
+   "id": "m06-w59",
+   "day": 30,
+   "slot": 1,
+   "hr": "odjeća",
+   "sk": "oblečenie",
+   "emoji": "👗",
+   "accept": []
+  },
+  {
+   "id": "m06-w60",
+   "day": 30,
+   "slot": 2,
+   "hr": "obuća",
+   "sk": "obuv",
+   "emoji": "👞",
+   "accept": []
+  }
+ ]
+}

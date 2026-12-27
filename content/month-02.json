@@ -1,0 +1,1157 @@
+{
+ "month": 2,
+ "theme": {
+  "sk": "Susedia a dom",
+  "hr": "Susjedi i dom",
+  "en": "Neighbours and home"
+ },
+ "situations": {
+  "neighbours": {
+   "sk": "Susedia",
+   "hr": "Susjedi",
+   "color": "#FBE8C8"
+  },
+  "home": {
+   "sk": "Domov",
+   "hr": "Dom",
+   "color": "#E1EFD9"
+  },
+  "building": {
+   "sk": "Byt a dom",
+   "hr": "Stan i kuća",
+   "color": "#DCEAF5"
+  }
+ },
+ "phrases": [
+  {
+   "id": "m02-001",
+   "day": 1,
+   "situation": "neighbours",
+   "sk": "Sme vaši susedia.",
+   "hr": "Mi smo vaši susjedi.",
+   "emoji": "🏡"
+  },
+  {
+   "id": "m02-002",
+   "day": 1,
+   "situation": "neighbours",
+   "sk": "Teší ma, sused.",
+   "hr": "Drago mi je, susjede.",
+   "emoji": "🤝",
+   "accept": [
+    "Drago mi je, susjed.",
+    "Drago mi je, susjedo."
+   ]
+  },
+  {
+   "id": "m02-003",
+   "day": 2,
+   "situation": "neighbours",
+   "sk": "Sme zo Slovenska.",
+   "hr": "Mi smo iz Slovačke.",
+   "emoji": "🇸🇰"
+  },
+  {
+   "id": "m02-004",
+   "day": 2,
+   "situation": "neighbours",
+   "sk": "Bývame vedľa vás.",
+   "hr": "Stanujemo pokraj vas.",
+   "emoji": "🚪",
+   "accept": [
+    "Živimo pokraj vas.",
+    "Stanujemo pored vas."
+   ]
+  },
+  {
+   "id": "m02-005",
+   "day": 3,
+   "situation": "neighbours",
+   "sk": "Ako sa dnes máte?",
+   "hr": "Kako ste danas?",
+   "emoji": "😊"
+  },
+  {
+   "id": "m02-006",
+   "day": 3,
+   "situation": "neighbours",
+   "sk": "Môžem vám pomôcť?",
+   "hr": "Mogu li vam pomoći?",
+   "emoji": "🤲"
+  },
+  {
+   "id": "m02-007",
+   "day": 4,
+   "situation": "building",
+   "sk": "Kde je výťah?",
+   "hr": "Gdje je dizalo?",
+   "emoji": "🛗",
+   "accept": [
+    "Gdje je lift?"
+   ]
+  },
+  {
+   "id": "m02-008",
+   "day": 4,
+   "situation": "building",
+   "sk": "Na druhom poschodí.",
+   "hr": "Na drugom katu.",
+   "emoji": "🔢"
+  },
+  {
+   "id": "m02-009",
+   "day": 5,
+   "situation": "home",
+   "sk": "Poďte ďalej, prosím.",
+   "hr": "Uđite, molim vas.",
+   "emoji": "🚪",
+   "accept": [
+    "Izvolite ući."
+   ]
+  },
+  {
+   "id": "m02-010",
+   "day": 5,
+   "situation": "home",
+   "sk": "Sadnite si, prosím.",
+   "hr": "Sjednite, molim vas.",
+   "emoji": "🪑"
+  },
+  {
+   "id": "m02-011",
+   "day": 6,
+   "situation": "neighbours",
+   "sk": "Dáte si kávu?",
+   "hr": "Hoćete li kavu?",
+   "emoji": "☕",
+   "accept": [
+    "Želite li kavu?"
+   ]
+  },
+  {
+   "id": "m02-012",
+   "day": 6,
+   "situation": "neighbours",
+   "sk": "Ďakujem za pomoc.",
+   "hr": "Hvala na pomoći.",
+   "emoji": "🙏"
+  },
+  {
+   "id": "m02-013",
+   "day": 7,
+   "situation": "building",
+   "sk": "Kde sú poštové schránky?",
+   "hr": "Gdje su poštanski sandučići?",
+   "emoji": "📬",
+   "accept": [
+    "Gdje su sandučići?"
+   ]
+  },
+  {
+   "id": "m02-014",
+   "day": 7,
+   "situation": "building",
+   "sk": "Kde sa hádže odpad?",
+   "hr": "Gdje se baca smeće?",
+   "emoji": "🗑️",
+   "accept": [
+    "Gdje je kontejner?"
+   ]
+  },
+  {
+   "id": "m02-015",
+   "day": 8,
+   "situation": "neighbours",
+   "sk": "Prepáčte, že ruším.",
+   "hr": "Oprostite što smetam.",
+   "emoji": "🙇"
+  },
+  {
+   "id": "m02-016",
+   "day": 8,
+   "situation": "neighbours",
+   "sk": "Nie je za čo.",
+   "hr": "Nema na čemu.",
+   "emoji": "😌",
+   "accept": [
+    "Nije ništa.",
+    "Sve je u redu."
+   ]
+  },
+  {
+   "id": "m02-017",
+   "day": 9,
+   "situation": "home",
+   "sk": "Tu je veľmi pekne.",
+   "hr": "Ovdje je jako lijepo.",
+   "emoji": "✨",
+   "accept": [
+    "Ovdje je vrlo lijepo."
+   ]
+  },
+  {
+   "id": "m02-018",
+   "day": 9,
+   "situation": "home",
+   "sk": "Máme pekný balkón.",
+   "hr": "Imamo lijep balkon.",
+   "emoji": "🪴"
+  },
+  {
+   "id": "m02-019",
+   "day": 10,
+   "situation": "building",
+   "sk": "Kde môžem zaparkovať?",
+   "hr": "Gdje mogu parkirati?",
+   "emoji": "🅿️"
+  },
+  {
+   "id": "m02-020",
+   "day": 10,
+   "situation": "building",
+   "sk": "Toto je naše miesto.",
+   "hr": "Ovo je naše mjesto.",
+   "emoji": "🚗"
+  },
+  {
+   "id": "m02-021",
+   "day": 11,
+   "situation": "neighbours",
+   "sk": "Pochádzate odtiaľto?",
+   "hr": "Jeste li odavde?",
+   "emoji": "📍"
+  },
+  {
+   "id": "m02-022",
+   "day": 11,
+   "situation": "neighbours",
+   "sk": "Kde bývate?",
+   "hr": "Gdje stanujete?",
+   "emoji": "🏘️",
+   "accept": [
+    "Gdje živite?"
+   ]
+  },
+  {
+   "id": "m02-023",
+   "day": 12,
+   "situation": "home",
+   "sk": "Otvorte okno, prosím.",
+   "hr": "Otvorite prozor, molim.",
+   "emoji": "🪟"
+  },
+  {
+   "id": "m02-024",
+   "day": 12,
+   "situation": "home",
+   "sk": "Zatvorte dvere, prosím.",
+   "hr": "Zatvorite vrata, molim.",
+   "emoji": "🚪"
+  },
+  {
+   "id": "m02-025",
+   "day": 13,
+   "situation": "neighbours",
+   "sk": "Prišiel vám balík.",
+   "hr": "Stigao vam je paket.",
+   "emoji": "📦",
+   "accept": [
+    "Došao vam je paket."
+   ]
+  },
+  {
+   "id": "m02-026",
+   "day": 13,
+   "situation": "neighbours",
+   "sk": "Môžem vám ho prevziať.",
+   "hr": "Mogu ga preuzeti.",
+   "emoji": "🤝",
+   "accept": [
+    "Mogu vam ga preuzeti."
+   ]
+  },
+  {
+   "id": "m02-027",
+   "day": 14,
+   "situation": "home",
+   "sk": "Kuchyňa je tu.",
+   "hr": "Kuhinja je ovdje.",
+   "emoji": "🍳"
+  },
+  {
+   "id": "m02-028",
+   "day": 14,
+   "situation": "home",
+   "sk": "Kúpeľňa je vľavo.",
+   "hr": "Kupaonica je lijevo.",
+   "emoji": "🚿"
+  },
+  {
+   "id": "m02-029",
+   "day": 15,
+   "situation": "building",
+   "sk": "Spálňa je vpravo.",
+   "hr": "Spavaća soba je desno.",
+   "emoji": "🛏️"
+  },
+  {
+   "id": "m02-030",
+   "day": 15,
+   "situation": "building",
+   "sk": "Dvor je vzadu.",
+   "hr": "Dvorište je iza.",
+   "emoji": "🌿",
+   "accept": [
+    "Dvorište je straga."
+   ]
+  },
+  {
+   "id": "m02-031",
+   "day": 16,
+   "situation": "neighbours",
+   "sk": "Pekný večer vám prajem.",
+   "hr": "Ugodnu večer želim.",
+   "emoji": "🌆",
+   "accept": [
+    "Ugodnu večer!"
+   ]
+  },
+  {
+   "id": "m02-032",
+   "day": 16,
+   "situation": "neighbours",
+   "sk": "Pozdravte doma všetkých.",
+   "hr": "Pozdravite sve kod kuće.",
+   "emoji": "👋",
+   "accept": [
+    "Pozdravite sve doma."
+   ]
+  },
+  {
+   "id": "m02-033",
+   "day": 17,
+   "situation": "home",
+   "sk": "Kde je vypínač?",
+   "hr": "Gdje je prekidač?",
+   "emoji": "💡"
+  },
+  {
+   "id": "m02-034",
+   "day": 17,
+   "situation": "home",
+   "sk": "Kde sú kľúče?",
+   "hr": "Gdje su ključevi?",
+   "emoji": "🔑"
+  },
+  {
+   "id": "m02-035",
+   "day": 18,
+   "situation": "neighbours",
+   "sk": "Máte krásnu záhradu.",
+   "hr": "Imate prekrasan vrt.",
+   "emoji": "🌻",
+   "accept": [
+    "Imate lijep vrt."
+   ]
+  },
+  {
+   "id": "m02-036",
+   "day": 18,
+   "situation": "neighbours",
+   "sk": "Ďakujem za kvety.",
+   "hr": "Hvala na cvijeću.",
+   "emoji": "💐"
+  },
+  {
+   "id": "m02-037",
+   "day": 19,
+   "situation": "building",
+   "sk": "Kto je pri dverách?",
+   "hr": "Tko je na vratima?",
+   "emoji": "🔔"
+  },
+  {
+   "id": "m02-038",
+   "day": 19,
+   "situation": "building",
+   "sk": "Hneď idem otvoriť.",
+   "hr": "Odmah ću otvoriti.",
+   "emoji": "🚶",
+   "accept": [
+    "Dolazim odmah."
+   ]
+  },
+  {
+   "id": "m02-039",
+   "day": 20,
+   "situation": "home",
+   "sk": "Všetko je pripravené.",
+   "hr": "Sve je spremno.",
+   "emoji": "✅"
+  },
+  {
+   "id": "m02-040",
+   "day": 20,
+   "situation": "home",
+   "sk": "Cíťte sa ako doma.",
+   "hr": "Osjećajte se kao doma.",
+   "emoji": "🏠",
+   "accept": [
+    "Osjećajte se kao kod kuće."
+   ]
+  },
+  {
+   "id": "m02-041",
+   "day": 21,
+   "situation": "neighbours",
+   "sk": "Máte chvíľku času?",
+   "hr": "Imate li trenutak?",
+   "emoji": "⏱️",
+   "accept": [
+    "Imate li vremena?"
+   ]
+  },
+  {
+   "id": "m02-042",
+   "day": 21,
+   "situation": "neighbours",
+   "sk": "Môžem si požičať soľ?",
+   "hr": "Mogu li posuditi sol?",
+   "emoji": "🧂"
+  },
+  {
+   "id": "m02-043",
+   "day": 22,
+   "situation": "building",
+   "sk": "Zvonček je pri bráne.",
+   "hr": "Zvono je kod ulaza.",
+   "emoji": "🔔",
+   "accept": [
+    "Zvono je na vratima."
+   ]
+  },
+  {
+   "id": "m02-044",
+   "day": 22,
+   "situation": "building",
+   "sk": "Vchod je otvorený.",
+   "hr": "Ulaz je otvoren.",
+   "emoji": "🚪"
+  },
+  {
+   "id": "m02-045",
+   "day": 23,
+   "situation": "home",
+   "sk": "Je tu príjemne teplo.",
+   "hr": "Ovdje je ugodno toplo.",
+   "emoji": "☀️"
+  },
+  {
+   "id": "m02-046",
+   "day": 23,
+   "situation": "home",
+   "sk": "Zapnite klimatizáciu, prosím.",
+   "hr": "Uključite klimu, molim.",
+   "emoji": "❄️",
+   "accept": [
+    "Upalite klimu, molim."
+   ]
+  },
+  {
+   "id": "m02-047",
+   "day": 24,
+   "situation": "neighbours",
+   "sk": "Upiekla som koláč.",
+   "hr": "Ispekla sam kolač.",
+   "emoji": "🍰",
+   "accept": [
+    "Ispekao sam kolač."
+   ]
+  },
+  {
+   "id": "m02-048",
+   "day": 24,
+   "situation": "neighbours",
+   "sk": "Nech sa páči, ochutnajte.",
+   "hr": "Izvolite, probajte.",
+   "emoji": "😋"
+  },
+  {
+   "id": "m02-049",
+   "day": 25,
+   "situation": "building",
+   "sk": "Schody sú tam.",
+   "hr": "Stepenice su tamo.",
+   "emoji": "🪜",
+   "accept": [
+    "Stube su tamo."
+   ]
+  },
+  {
+   "id": "m02-050",
+   "day": 25,
+   "situation": "building",
+   "sk": "Sme na prízemí.",
+   "hr": "Mi smo u prizemlju.",
+   "emoji": "🏠"
+  },
+  {
+   "id": "m02-051",
+   "day": 26,
+   "situation": "neighbours",
+   "sk": "Učím sa po chorvátsky.",
+   "hr": "Učim hrvatski.",
+   "emoji": "📘",
+   "accept": [
+    "Učim hrvatski jezik."
+   ]
+  },
+  {
+   "id": "m02-052",
+   "day": 26,
+   "situation": "neighbours",
+   "sk": "Hovorím len trochu.",
+   "hr": "Govorim samo malo.",
+   "emoji": "🗣️",
+   "accept": [
+    "Pričam samo malo."
+   ]
+  },
+  {
+   "id": "m02-053",
+   "day": 27,
+   "situation": "home",
+   "sk": "Ideme na prechádzku.",
+   "hr": "Idemo u šetnju.",
+   "emoji": "🚶"
+  },
+  {
+   "id": "m02-054",
+   "day": 27,
+   "situation": "home",
+   "sk": "Vrátime sa večer.",
+   "hr": "Vratit ćemo se navečer.",
+   "emoji": "🌙",
+   "accept": [
+    "Vraćamo se navečer."
+   ]
+  },
+  {
+   "id": "m02-055",
+   "day": 28,
+   "situation": "neighbours",
+   "sk": "Kedy sa vidíme?",
+   "hr": "Kada se vidimo?",
+   "emoji": "📅",
+   "accept": [
+    "Kad se vidimo?"
+   ]
+  },
+  {
+   "id": "m02-056",
+   "day": 28,
+   "situation": "neighbours",
+   "sk": "Dobre sa vyspite.",
+   "hr": "Lijepo spavajte.",
+   "emoji": "😴",
+   "accept": [
+    "Dobro spavajte."
+   ]
+  },
+  {
+   "id": "m02-057",
+   "day": 29,
+   "situation": "home",
+   "sk": "Toto je náš dom.",
+   "hr": "Ovo je naša kuća.",
+   "emoji": "🏡"
+  },
+  {
+   "id": "m02-058",
+   "day": 29,
+   "situation": "home",
+   "sk": "Páči sa nám tu.",
+   "hr": "Sviđa nam se ovdje.",
+   "emoji": "💛"
+  },
+  {
+   "id": "m02-059",
+   "day": 30,
+   "situation": "neighbours",
+   "sk": "Všetko dobré, sused!",
+   "hr": "Svako dobro, susjede!",
+   "emoji": "🌟",
+   "accept": [
+    "Svako dobro!"
+   ]
+  },
+  {
+   "id": "m02-060",
+   "day": 30,
+   "situation": "neighbours",
+   "sk": "Dovidenia, vidíme sa čoskoro.",
+   "hr": "Doviđenja, vidimo se uskoro.",
+   "emoji": "👋"
+  }
+ ],
+ "words": [
+  {
+   "id": "m02-w01",
+   "day": 1,
+   "slot": 1,
+   "hr": "kuća",
+   "sk": "dom",
+   "emoji": "🏠",
+   "accept": []
+  },
+  {
+   "id": "m02-w02",
+   "day": 1,
+   "slot": 2,
+   "hr": "stan",
+   "sk": "byt",
+   "emoji": "🏢",
+   "accept": []
+  },
+  {
+   "id": "m02-w03",
+   "day": 2,
+   "slot": 1,
+   "hr": "vrata",
+   "sk": "dvere",
+   "emoji": "🚪",
+   "accept": []
+  },
+  {
+   "id": "m02-w04",
+   "day": 2,
+   "slot": 2,
+   "hr": "soba",
+   "sk": "izba",
+   "emoji": "🛋️",
+   "accept": []
+  },
+  {
+   "id": "m02-w05",
+   "day": 3,
+   "slot": 1,
+   "hr": "kuhinja",
+   "sk": "kuchyňa",
+   "emoji": "🍳",
+   "accept": []
+  },
+  {
+   "id": "m02-w06",
+   "day": 3,
+   "slot": 2,
+   "hr": "kupaonica",
+   "sk": "kúpeľňa",
+   "emoji": "🛁",
+   "accept": []
+  },
+  {
+   "id": "m02-w07",
+   "day": 4,
+   "slot": 1,
+   "hr": "krevet",
+   "sk": "posteľ",
+   "emoji": "🛏️",
+   "accept": []
+  },
+  {
+   "id": "m02-w08",
+   "day": 4,
+   "slot": 2,
+   "hr": "stol",
+   "sk": "stôl",
+   "emoji": "🪵",
+   "accept": []
+  },
+  {
+   "id": "m02-w09",
+   "day": 5,
+   "slot": 1,
+   "hr": "lampa",
+   "sk": "lampa",
+   "emoji": "💡",
+   "accept": [
+    "svjetiljka"
+   ]
+  },
+  {
+   "id": "m02-w10",
+   "day": 5,
+   "slot": 2,
+   "hr": "tepih",
+   "sk": "koberec",
+   "emoji": "🧶",
+   "accept": [
+    "sag"
+   ]
+  },
+  {
+   "id": "m02-w11",
+   "day": 6,
+   "slot": 1,
+   "hr": "balkon",
+   "sk": "balkón",
+   "emoji": "🪴",
+   "accept": []
+  },
+  {
+   "id": "m02-w12",
+   "day": 6,
+   "slot": 2,
+   "hr": "stepenice",
+   "sk": "schody",
+   "emoji": "🪜",
+   "accept": [
+    "stube"
+   ]
+  },
+  {
+   "id": "m02-w13",
+   "day": 7,
+   "slot": 1,
+   "hr": "dizalo",
+   "sk": "výťah",
+   "emoji": "🛗",
+   "accept": [
+    "lift"
+   ]
+  },
+  {
+   "id": "m02-w14",
+   "day": 7,
+   "slot": 2,
+   "hr": "dvorište",
+   "sk": "dvor",
+   "emoji": "🌿",
+   "accept": []
+  },
+  {
+   "id": "m02-w15",
+   "day": 8,
+   "slot": 1,
+   "hr": "ograda",
+   "sk": "plot",
+   "emoji": "🪵",
+   "accept": []
+  },
+  {
+   "id": "m02-w16",
+   "day": 8,
+   "slot": 2,
+   "hr": "krov",
+   "sk": "strecha",
+   "emoji": "🏘️",
+   "accept": []
+  },
+  {
+   "id": "m02-w17",
+   "day": 9,
+   "slot": 1,
+   "hr": "zid",
+   "sk": "stena",
+   "emoji": "🧱",
+   "accept": []
+  },
+  {
+   "id": "m02-w18",
+   "day": 9,
+   "slot": 2,
+   "hr": "pod",
+   "sk": "podlaha",
+   "emoji": "🪵",
+   "accept": []
+  },
+  {
+   "id": "m02-w19",
+   "day": 10,
+   "slot": 1,
+   "hr": "jastuk",
+   "sk": "vankúš",
+   "emoji": "🛏️",
+   "accept": []
+  },
+  {
+   "id": "m02-w20",
+   "day": 10,
+   "slot": 2,
+   "hr": "deka",
+   "sk": "deka",
+   "emoji": "🧣",
+   "accept": [
+    "pokrivač"
+   ]
+  },
+  {
+   "id": "m02-w21",
+   "day": 11,
+   "slot": 1,
+   "hr": "ručnik",
+   "sk": "uterák",
+   "emoji": "🧺",
+   "accept": []
+  },
+  {
+   "id": "m02-w22",
+   "day": 11,
+   "slot": 2,
+   "hr": "sapun",
+   "sk": "mydlo",
+   "emoji": "🧼",
+   "accept": []
+  },
+  {
+   "id": "m02-w23",
+   "day": 12,
+   "slot": 1,
+   "hr": "zrcalo",
+   "sk": "zrkadlo",
+   "emoji": "🪞",
+   "accept": [
+    "ogledalo"
+   ]
+  },
+  {
+   "id": "m02-w24",
+   "day": 12,
+   "slot": 2,
+   "hr": "ormar",
+   "sk": "skriňa",
+   "emoji": "🚪",
+   "accept": []
+  },
+  {
+   "id": "m02-w25",
+   "day": 13,
+   "slot": 1,
+   "hr": "polica",
+   "sk": "polica",
+   "emoji": "📚",
+   "accept": []
+  },
+  {
+   "id": "m02-w26",
+   "day": 13,
+   "slot": 2,
+   "hr": "hladnjak",
+   "sk": "chladnička",
+   "emoji": "🧊",
+   "accept": [
+    "frižider"
+   ]
+  },
+  {
+   "id": "m02-w27",
+   "day": 14,
+   "slot": 1,
+   "hr": "pećnica",
+   "sk": "rúra",
+   "emoji": "🔥",
+   "accept": []
+  },
+  {
+   "id": "m02-w28",
+   "day": 14,
+   "slot": 2,
+   "hr": "štednjak",
+   "sk": "sporák",
+   "emoji": "🍳",
+   "accept": []
+  },
+  {
+   "id": "m02-w29",
+   "day": 15,
+   "slot": 1,
+   "hr": "tanjur",
+   "sk": "tanier",
+   "emoji": "🍽️",
+   "accept": []
+  },
+  {
+   "id": "m02-w30",
+   "day": 15,
+   "slot": 2,
+   "hr": "čaša",
+   "sk": "pohár",
+   "emoji": "🥛",
+   "accept": []
+  },
+  {
+   "id": "m02-w31",
+   "day": 16,
+   "slot": 1,
+   "hr": "vilica",
+   "sk": "vidlička",
+   "emoji": "🍴",
+   "accept": []
+  },
+  {
+   "id": "m02-w32",
+   "day": 16,
+   "slot": 2,
+   "hr": "nož",
+   "sk": "nôž",
+   "emoji": "🔪",
+   "accept": []
+  },
+  {
+   "id": "m02-w33",
+   "day": 17,
+   "slot": 1,
+   "hr": "lonac",
+   "sk": "hrniec",
+   "emoji": "🍲",
+   "accept": []
+  },
+  {
+   "id": "m02-w34",
+   "day": 17,
+   "slot": 2,
+   "hr": "tava",
+   "sk": "panvica",
+   "emoji": "🍳",
+   "accept": []
+  },
+  {
+   "id": "m02-w35",
+   "day": 18,
+   "slot": 1,
+   "hr": "metla",
+   "sk": "metla",
+   "emoji": "🧹",
+   "accept": []
+  },
+  {
+   "id": "m02-w36",
+   "day": 18,
+   "slot": 2,
+   "hr": "smeće",
+   "sk": "odpadky",
+   "emoji": "🗑️",
+   "accept": [
+    "otpad"
+   ]
+  },
+  {
+   "id": "m02-w37",
+   "day": 19,
+   "slot": 1,
+   "hr": "sandučić",
+   "sk": "schránka",
+   "emoji": "📬",
+   "accept": []
+  },
+  {
+   "id": "m02-w38",
+   "day": 19,
+   "slot": 2,
+   "hr": "zvono",
+   "sk": "zvonček",
+   "emoji": "🔔",
+   "accept": []
+  },
+  {
+   "id": "m02-w39",
+   "day": 20,
+   "slot": 1,
+   "hr": "hodnik",
+   "sk": "chodba",
+   "emoji": "🚪",
+   "accept": []
+  },
+  {
+   "id": "m02-w40",
+   "day": 20,
+   "slot": 2,
+   "hr": "kat",
+   "sk": "poschodie",
+   "emoji": "🏢",
+   "accept": []
+  },
+  {
+   "id": "m02-w41",
+   "day": 21,
+   "slot": 1,
+   "hr": "garaža",
+   "sk": "garáž",
+   "emoji": "🚗",
+   "accept": []
+  },
+  {
+   "id": "m02-w42",
+   "day": 21,
+   "slot": 2,
+   "hr": "ulica",
+   "sk": "ulica",
+   "emoji": "🛣️",
+   "accept": []
+  },
+  {
+   "id": "m02-w43",
+   "day": 22,
+   "slot": 1,
+   "hr": "susjeda",
+   "sk": "suseda",
+   "emoji": "👩",
+   "accept": []
+  },
+  {
+   "id": "m02-w44",
+   "day": 22,
+   "slot": 2,
+   "hr": "gost",
+   "sk": "hosť",
+   "emoji": "🧑",
+   "accept": []
+  },
+  {
+   "id": "m02-w45",
+   "day": 23,
+   "slot": 1,
+   "hr": "svjetlo",
+   "sk": "svetlo",
+   "emoji": "💡",
+   "accept": []
+  },
+  {
+   "id": "m02-w46",
+   "day": 23,
+   "slot": 2,
+   "hr": "mrak",
+   "sk": "tma",
+   "emoji": "🌑",
+   "accept": []
+  },
+  {
+   "id": "m02-w47",
+   "day": 24,
+   "slot": 1,
+   "hr": "voda",
+   "sk": "voda",
+   "emoji": "💧",
+   "accept": []
+  },
+  {
+   "id": "m02-w48",
+   "day": 24,
+   "slot": 2,
+   "hr": "struja",
+   "sk": "elektrina",
+   "emoji": "⚡",
+   "accept": []
+  },
+  {
+   "id": "m02-w49",
+   "day": 25,
+   "slot": 1,
+   "hr": "grijanje",
+   "sk": "kúrenie",
+   "emoji": "🔥",
+   "accept": []
+  },
+  {
+   "id": "m02-w50",
+   "day": 25,
+   "slot": 2,
+   "hr": "klima",
+   "sk": "klimatizácia",
+   "emoji": "❄️",
+   "accept": []
+  },
+  {
+   "id": "m02-w51",
+   "day": 26,
+   "slot": 1,
+   "hr": "terasa",
+   "sk": "terasa",
+   "emoji": "⛱️",
+   "accept": []
+  },
+  {
+   "id": "m02-w52",
+   "day": 26,
+   "slot": 2,
+   "hr": "zavjesa",
+   "sk": "záclona",
+   "emoji": "🪟",
+   "accept": []
+  },
+  {
+   "id": "m02-w53",
+   "day": 27,
+   "slot": 1,
+   "hr": "fotelja",
+   "sk": "kreslo",
+   "emoji": "🛋️",
+   "accept": []
+  },
+  {
+   "id": "m02-w54",
+   "day": 27,
+   "slot": 2,
+   "hr": "kauč",
+   "sk": "gauč",
+   "emoji": "🛋️",
+   "accept": [
+    "sofa"
+   ]
+  },
+  {
+   "id": "m02-w55",
+   "day": 28,
+   "slot": 1,
+   "hr": "slika",
+   "sk": "obraz",
+   "emoji": "🖼️",
+   "accept": []
+  },
+  {
+   "id": "m02-w56",
+   "day": 28,
+   "slot": 2,
+   "hr": "vaza",
+   "sk": "váza",
+   "emoji": "🏺",
+   "accept": []
+  },
+  {
+   "id": "m02-w57",
+   "day": 29,
+   "slot": 1,
+   "hr": "četkica",
+   "sk": "zubná kefka",
+   "emoji": "🪥",
+   "accept": []
+  },
+  {
+   "id": "m02-w58",
+   "day": 29,
+   "slot": 2,
+   "hr": "češalj",
+   "sk": "hrebeň",
+   "emoji": "🪮",
+   "accept": []
+  },
+  {
+   "id": "m02-w59",
+   "day": 30,
+   "slot": 1,
+   "hr": "vješalica",
+   "sk": "vešiak",
+   "emoji": "🧥",
+   "accept": []
+  },
+  {
+   "id": "m02-w60",
+   "day": 30,
+   "slot": 2,
+   "hr": "dom",
+   "sk": "domov",
+   "emoji": "🏡",
+   "accept": []
+  }
+ ]
+}

@@ -1,0 +1,1071 @@
+{
+ "month": 8,
+ "theme": {
+  "sk": "Úrady, pošta a lekáreň",
+  "hr": "Uredi, pošta i ljekarna",
+  "en": "Offices, post and pharmacy"
+ },
+ "situations": {
+  "office": {
+   "sk": "Úrady a doklady",
+   "hr": "Uredi i dokumenti",
+   "color": "#DCEAF5"
+  },
+  "post": {
+   "sk": "Pošta a doručenie",
+   "hr": "Pošta i dostava",
+   "color": "#FBE3DC"
+  },
+  "pharmacy": {
+   "sk": "Lekáreň a zdravie",
+   "hr": "Ljekarna i zdravlje",
+   "color": "#E1EFD9"
+  }
+ },
+ "phrases": [
+  {
+   "id": "m08-001",
+   "day": 1,
+   "situation": "office",
+   "sk": "Mám dohodnutý termín.",
+   "hr": "Imam dogovoren termin.",
+   "emoji": "📅"
+  },
+  {
+   "id": "m08-002",
+   "day": 1,
+   "situation": "office",
+   "sk": "Kde je toto okienko?",
+   "hr": "Gdje je ovaj šalter?",
+   "emoji": "🪟"
+  },
+  {
+   "id": "m08-003",
+   "day": 2,
+   "situation": "office",
+   "sk": "Potrebujem potvrdenie.",
+   "hr": "Trebam potvrdu.",
+   "emoji": "📄"
+  },
+  {
+   "id": "m08-004",
+   "day": 2,
+   "situation": "office",
+   "sk": "Kde sa to podáva?",
+   "hr": "Gdje se to predaje?",
+   "emoji": "🗂️"
+  },
+  {
+   "id": "m08-005",
+   "day": 3,
+   "situation": "office",
+   "sk": "Tu je môj pas.",
+   "hr": "Evo moje putovnice.",
+   "emoji": "🛂"
+  },
+  {
+   "id": "m08-006",
+   "day": 3,
+   "situation": "office",
+   "sk": "Potrebujem kópiu dokladu.",
+   "hr": "Trebam kopiju dokumenta.",
+   "emoji": "🖨️"
+  },
+  {
+   "id": "m08-007",
+   "day": 4,
+   "situation": "pharmacy",
+   "sk": "Niečo proti kašľu, prosím.",
+   "hr": "Nešto protiv kašlja, molim.",
+   "emoji": "🍯"
+  },
+  {
+   "id": "m08-008",
+   "day": 4,
+   "situation": "pharmacy",
+   "sk": "Niečo proti bolesti hlavy.",
+   "hr": "Nešto protiv glavobolje.",
+   "emoji": "💊"
+  },
+  {
+   "id": "m08-009",
+   "day": 5,
+   "situation": "pharmacy",
+   "sk": "Ako sa to užíva?",
+   "hr": "Kako se ovo uzima?",
+   "emoji": "📋"
+  },
+  {
+   "id": "m08-010",
+   "day": 5,
+   "situation": "pharmacy",
+   "sk": "Koľkokrát denne?",
+   "hr": "Koliko puta dnevno?",
+   "emoji": "🕐"
+  },
+  {
+   "id": "m08-011",
+   "day": 6,
+   "situation": "post",
+   "sk": "Chcem poslať tento balík.",
+   "hr": "Želim poslati ovaj paket.",
+   "emoji": "📦"
+  },
+  {
+   "id": "m08-012",
+   "day": 6,
+   "situation": "post",
+   "sk": "Doporučene, prosím.",
+   "hr": "Preporučeno, molim.",
+   "emoji": "✉️"
+  },
+  {
+   "id": "m08-013",
+   "day": 7,
+   "situation": "post",
+   "sk": "Na Slovensko, prosím.",
+   "hr": "U Slovačku, molim.",
+   "emoji": "🇸🇰"
+  },
+  {
+   "id": "m08-014",
+   "day": 7,
+   "situation": "post",
+   "sk": "Kedy to príde?",
+   "hr": "Kada će stići?",
+   "emoji": "📅"
+  },
+  {
+   "id": "m08-015",
+   "day": 8,
+   "situation": "office",
+   "sk": "Kde sa mám podpísať?",
+   "hr": "Gdje se trebam potpisati?",
+   "emoji": "🖊️"
+  },
+  {
+   "id": "m08-016",
+   "day": 8,
+   "situation": "office",
+   "sk": "Aké doklady potrebujem?",
+   "hr": "Koje dokumente trebam?",
+   "emoji": "📋"
+  },
+  {
+   "id": "m08-017",
+   "day": 9,
+   "situation": "pharmacy",
+   "sk": "Potrebujem náplasť.",
+   "hr": "Trebam flaster.",
+   "emoji": "🩹"
+  },
+  {
+   "id": "m08-018",
+   "day": 9,
+   "situation": "pharmacy",
+   "sk": "Máte krém na uštipnutie?",
+   "hr": "Imate li kremu za ubode?",
+   "emoji": "🦟"
+  },
+  {
+   "id": "m08-019",
+   "day": 10,
+   "situation": "pharmacy",
+   "sk": "Bolí ma hrdlo.",
+   "hr": "Boli me grlo.",
+   "emoji": "🧣"
+  },
+  {
+   "id": "m08-020",
+   "day": 10,
+   "situation": "pharmacy",
+   "sk": "Bolí ma brucho.",
+   "hr": "Boli me trbuh.",
+   "emoji": "🍵"
+  },
+  {
+   "id": "m08-021",
+   "day": 11,
+   "situation": "office",
+   "sk": "Môžem si zobrať formulár?",
+   "hr": "Mogu li uzeti obrazac?",
+   "emoji": "📝"
+  },
+  {
+   "id": "m08-022",
+   "day": 11,
+   "situation": "office",
+   "sk": "Vyplním to tu.",
+   "hr": "Ispunit ću ovdje.",
+   "emoji": "✍️"
+  },
+  {
+   "id": "m08-023",
+   "day": 12,
+   "situation": "post",
+   "sk": "Toto je moja adresa.",
+   "hr": "Ovo je moja adresa.",
+   "emoji": "🏠"
+  },
+  {
+   "id": "m08-024",
+   "day": 12,
+   "situation": "post",
+   "sk": "Toto je moje telefónne číslo.",
+   "hr": "Ovo je moj broj telefona.",
+   "emoji": "📱",
+   "accept": [
+    "Ovo je moj broj mobitela."
+   ]
+  },
+  {
+   "id": "m08-025",
+   "day": 13,
+   "situation": "pharmacy",
+   "sk": "Pred jedlom alebo po jedle?",
+   "hr": "Prije ili poslije jela?",
+   "emoji": "🍽️"
+  },
+  {
+   "id": "m08-026",
+   "day": 13,
+   "situation": "pharmacy",
+   "sk": "Je to bez predpisu?",
+   "hr": "Je li bez recepta?",
+   "emoji": "💊"
+  },
+  {
+   "id": "m08-027",
+   "day": 14,
+   "situation": "office",
+   "sk": "Potrebujem nahlásiť pobyt.",
+   "hr": "Trebam prijaviti boravak.",
+   "emoji": "🏛️"
+  },
+  {
+   "id": "m08-028",
+   "day": 14,
+   "situation": "office",
+   "sk": "Kedy to bude hotové?",
+   "hr": "Kada će biti gotovo?",
+   "emoji": "⏰"
+  },
+  {
+   "id": "m08-029",
+   "day": 15,
+   "situation": "pharmacy",
+   "sk": "Máte kvapky do očí?",
+   "hr": "Imate li kapi za oči?",
+   "emoji": "👁️"
+  },
+  {
+   "id": "m08-030",
+   "day": 15,
+   "situation": "pharmacy",
+   "sk": "Máte kvapky do nosa?",
+   "hr": "Imate li kapi za nos?",
+   "emoji": "👃"
+  },
+  {
+   "id": "m08-031",
+   "day": 16,
+   "situation": "post",
+   "sk": "Čakám na kuriéra.",
+   "hr": "Čekam dostavu.",
+   "emoji": "🚚",
+   "accept": [
+    "Čekam kurira."
+   ]
+  },
+  {
+   "id": "m08-032",
+   "day": 16,
+   "situation": "post",
+   "sk": "Nechajte to pri dverách.",
+   "hr": "Ostavite pred vratima.",
+   "emoji": "🚪"
+  },
+  {
+   "id": "m08-033",
+   "day": 17,
+   "situation": "office",
+   "sk": "Kde je mestský úrad?",
+   "hr": "Gdje je gradski ured?",
+   "emoji": "🏛️",
+   "accept": [
+    "Gdje je općina?"
+   ]
+  },
+  {
+   "id": "m08-034",
+   "day": 17,
+   "situation": "office",
+   "sk": "Kde je polícia?",
+   "hr": "Gdje je policija?",
+   "emoji": "🚔"
+  },
+  {
+   "id": "m08-035",
+   "day": 18,
+   "situation": "pharmacy",
+   "sk": "Mám alergiu na peľ.",
+   "hr": "Imam alergiju na pelud.",
+   "emoji": "🌸"
+  },
+  {
+   "id": "m08-036",
+   "day": 18,
+   "situation": "pharmacy",
+   "sk": "Mám miernu teplotu.",
+   "hr": "Imam blagu temperaturu.",
+   "emoji": "🌡️"
+  },
+  {
+   "id": "m08-037",
+   "day": 19,
+   "situation": "pharmacy",
+   "sk": "Potrebujem recept od lekára.",
+   "hr": "Trebam recept od liječnika.",
+   "emoji": "🩺",
+   "accept": [
+    "Trebam recept od doktora."
+   ]
+  },
+  {
+   "id": "m08-038",
+   "day": 19,
+   "situation": "pharmacy",
+   "sk": "Mám európsky preukaz poistenia.",
+   "hr": "Imam europsku zdravstvenu iskaznicu.",
+   "emoji": "💳"
+  },
+  {
+   "id": "m08-039",
+   "day": 20,
+   "situation": "post",
+   "sk": "Koľko stojí poštovné?",
+   "hr": "Koliko košta poštarina?",
+   "emoji": "💶"
+  },
+  {
+   "id": "m08-040",
+   "day": 20,
+   "situation": "post",
+   "sk": "Jednu veľkú obálku, prosím.",
+   "hr": "Jednu veliku omotnicu, molim.",
+   "emoji": "✉️",
+   "accept": [
+    "Jednu veliku kuvertu, molim."
+   ]
+  },
+  {
+   "id": "m08-041",
+   "day": 21,
+   "situation": "office",
+   "sk": "Kto je posledný v rade?",
+   "hr": "Tko je zadnji u redu?",
+   "emoji": "🧍"
+  },
+  {
+   "id": "m08-042",
+   "day": 21,
+   "situation": "office",
+   "sk": "Som na rade za vami.",
+   "hr": "Ja sam iza vas.",
+   "emoji": "👆"
+  },
+  {
+   "id": "m08-043",
+   "day": 22,
+   "situation": "pharmacy",
+   "sk": "Potrebujem vitamín C.",
+   "hr": "Trebam vitamin C.",
+   "emoji": "🍊"
+  },
+  {
+   "id": "m08-044",
+   "day": 22,
+   "situation": "pharmacy",
+   "sk": "Máte dezinfekciu na ruky?",
+   "hr": "Imate li dezinfekciju za ruke?",
+   "emoji": "🧴"
+  },
+  {
+   "id": "m08-045",
+   "day": 23,
+   "situation": "office",
+   "sk": "Môžete mi to napísať?",
+   "hr": "Možete li mi to napisati?",
+   "emoji": "✍️"
+  },
+  {
+   "id": "m08-046",
+   "day": 23,
+   "situation": "office",
+   "sk": "Nerozumel som tomuto slovu.",
+   "hr": "Nisam razumio ovu riječ.",
+   "emoji": "❓",
+   "accept": [
+    "Nisam razumjela ovu riječ."
+   ]
+  },
+  {
+   "id": "m08-047",
+   "day": 24,
+   "situation": "post",
+   "sk": "Aké je PSČ?",
+   "hr": "Koji je poštanski broj?",
+   "emoji": "🔢"
+  },
+  {
+   "id": "m08-048",
+   "day": 24,
+   "situation": "post",
+   "sk": "Zavolajte mi, keď prídete.",
+   "hr": "Nazovite me kad stignete.",
+   "emoji": "📞"
+  },
+  {
+   "id": "m08-049",
+   "day": 25,
+   "situation": "pharmacy",
+   "sk": "Kde je pohotovostná lekáreň?",
+   "hr": "Gdje je dežurna ljekarna?",
+   "emoji": "🏥"
+  },
+  {
+   "id": "m08-050",
+   "day": 25,
+   "situation": "pharmacy",
+   "sk": "Už sa cítim lepšie.",
+   "hr": "Već se osjećam bolje.",
+   "emoji": "😊"
+  },
+  {
+   "id": "m08-051",
+   "day": 26,
+   "situation": "office",
+   "sk": "Kde je vstup do budovy?",
+   "hr": "Gdje je ulaz u zgradu?",
+   "emoji": "🏢"
+  },
+  {
+   "id": "m08-052",
+   "day": 26,
+   "situation": "office",
+   "sk": "Aké sú úradné hodiny?",
+   "hr": "Koje je radno vrijeme?",
+   "emoji": "🕐"
+  },
+  {
+   "id": "m08-053",
+   "day": 27,
+   "situation": "pharmacy",
+   "sk": "Bolí ma chrbát.",
+   "hr": "Bole me leđa.",
+   "emoji": "💆"
+  },
+  {
+   "id": "m08-054",
+   "day": 27,
+   "situation": "pharmacy",
+   "sk": "Máte masť na kĺby?",
+   "hr": "Imate li mast za zglobove?",
+   "emoji": "🧴"
+  },
+  {
+   "id": "m08-055",
+   "day": 28,
+   "situation": "office",
+   "sk": "Všetko je vybavené.",
+   "hr": "Sve je riješeno.",
+   "emoji": "✅"
+  },
+  {
+   "id": "m08-056",
+   "day": 28,
+   "situation": "office",
+   "sk": "Ďakujem za vašu ochotu.",
+   "hr": "Hvala na vašoj ljubaznosti.",
+   "emoji": "🙏"
+  },
+  {
+   "id": "m08-057",
+   "day": 29,
+   "situation": "post",
+   "sk": "Balík prišiel v poriadku.",
+   "hr": "Paket je stigao u redu.",
+   "emoji": "📦"
+  },
+  {
+   "id": "m08-058",
+   "day": 29,
+   "situation": "post",
+   "sk": "Ďakujem za doručenie.",
+   "hr": "Hvala na dostavi.",
+   "emoji": "🚚"
+  },
+  {
+   "id": "m08-059",
+   "day": 30,
+   "situation": "pharmacy",
+   "sk": "Ďakujem za radu.",
+   "hr": "Hvala na savjetu.",
+   "emoji": "🙏"
+  },
+  {
+   "id": "m08-060",
+   "day": 30,
+   "situation": "pharmacy",
+   "sk": "Opatrujte sa!",
+   "hr": "Čuvajte se!",
+   "emoji": "💚"
+  }
+ ],
+ "words": [
+  {
+   "id": "m08-w01",
+   "day": 1,
+   "slot": 1,
+   "hr": "ured",
+   "sk": "úrad",
+   "emoji": "🏛️",
+   "accept": []
+  },
+  {
+   "id": "m08-w02",
+   "day": 1,
+   "slot": 2,
+   "hr": "dokument",
+   "sk": "doklad",
+   "emoji": "📄",
+   "accept": []
+  },
+  {
+   "id": "m08-w03",
+   "day": 2,
+   "slot": 1,
+   "hr": "putovnica",
+   "sk": "cestovný pas",
+   "emoji": "🛂",
+   "accept": []
+  },
+  {
+   "id": "m08-w04",
+   "day": 2,
+   "slot": 2,
+   "hr": "iskaznica",
+   "sk": "preukaz",
+   "emoji": "🪪",
+   "accept": []
+  },
+  {
+   "id": "m08-w05",
+   "day": 3,
+   "slot": 1,
+   "hr": "potvrda",
+   "sk": "potvrdenie",
+   "emoji": "📜",
+   "accept": []
+  },
+  {
+   "id": "m08-w06",
+   "day": 3,
+   "slot": 2,
+   "hr": "potpis",
+   "sk": "podpis",
+   "emoji": "✍️",
+   "accept": []
+  },
+  {
+   "id": "m08-w07",
+   "day": 4,
+   "slot": 1,
+   "hr": "pečat",
+   "sk": "pečiatka",
+   "emoji": "🖋️",
+   "accept": []
+  },
+  {
+   "id": "m08-w08",
+   "day": 4,
+   "slot": 2,
+   "hr": "obrazac",
+   "sk": "formulár",
+   "emoji": "📝",
+   "accept": []
+  },
+  {
+   "id": "m08-w09",
+   "day": 5,
+   "slot": 1,
+   "hr": "termin",
+   "sk": "termín",
+   "emoji": "📅",
+   "accept": []
+  },
+  {
+   "id": "m08-w10",
+   "day": 5,
+   "slot": 2,
+   "hr": "šalter",
+   "sk": "okienko",
+   "emoji": "🪟",
+   "accept": []
+  },
+  {
+   "id": "m08-w11",
+   "day": 6,
+   "slot": 1,
+   "hr": "red",
+   "sk": "rad",
+   "emoji": "🧍",
+   "accept": []
+  },
+  {
+   "id": "m08-w12",
+   "day": 6,
+   "slot": 2,
+   "hr": "kopija",
+   "sk": "kópia",
+   "emoji": "🖨️",
+   "accept": []
+  },
+  {
+   "id": "m08-w13",
+   "day": 7,
+   "slot": 1,
+   "hr": "pošta",
+   "sk": "pošta",
+   "emoji": "🏤",
+   "accept": []
+  },
+  {
+   "id": "m08-w14",
+   "day": 7,
+   "slot": 2,
+   "hr": "paket",
+   "sk": "balík",
+   "emoji": "📦",
+   "accept": []
+  },
+  {
+   "id": "m08-w15",
+   "day": 8,
+   "slot": 1,
+   "hr": "pismo",
+   "sk": "list (pošta)",
+   "emoji": "✉️",
+   "accept": []
+  },
+  {
+   "id": "m08-w16",
+   "day": 8,
+   "slot": 2,
+   "hr": "marka",
+   "sk": "známka",
+   "emoji": "📮",
+   "accept": []
+  },
+  {
+   "id": "m08-w17",
+   "day": 9,
+   "slot": 1,
+   "hr": "adresa",
+   "sk": "adresa",
+   "emoji": "🏠",
+   "accept": []
+  },
+  {
+   "id": "m08-w18",
+   "day": 9,
+   "slot": 2,
+   "hr": "dostava",
+   "sk": "doručenie",
+   "emoji": "🚚",
+   "accept": []
+  },
+  {
+   "id": "m08-w19",
+   "day": 10,
+   "slot": 1,
+   "hr": "ljekarna",
+   "sk": "lekáreň",
+   "emoji": "💊",
+   "accept": [
+    "apoteka"
+   ]
+  },
+  {
+   "id": "m08-w20",
+   "day": 10,
+   "slot": 2,
+   "hr": "liječnik",
+   "sk": "lekár",
+   "emoji": "🩺",
+   "accept": [
+    "doktor"
+   ]
+  },
+  {
+   "id": "m08-w21",
+   "day": 11,
+   "slot": 1,
+   "hr": "bolnica",
+   "sk": "nemocnica",
+   "emoji": "🏥",
+   "accept": []
+  },
+  {
+   "id": "m08-w22",
+   "day": 11,
+   "slot": 2,
+   "hr": "lijek",
+   "sk": "liek",
+   "emoji": "💊",
+   "accept": []
+  },
+  {
+   "id": "m08-w23",
+   "day": 12,
+   "slot": 1,
+   "hr": "tableta",
+   "sk": "tabletka",
+   "emoji": "💊",
+   "accept": []
+  },
+  {
+   "id": "m08-w24",
+   "day": 12,
+   "slot": 2,
+   "hr": "sirup",
+   "sk": "sirup",
+   "emoji": "🍯",
+   "accept": []
+  },
+  {
+   "id": "m08-w25",
+   "day": 13,
+   "slot": 1,
+   "hr": "flaster",
+   "sk": "náplasť",
+   "emoji": "🩹",
+   "accept": []
+  },
+  {
+   "id": "m08-w26",
+   "day": 13,
+   "slot": 2,
+   "hr": "zavoj",
+   "sk": "obväz",
+   "emoji": "🩹",
+   "accept": []
+  },
+  {
+   "id": "m08-w27",
+   "day": 14,
+   "slot": 1,
+   "hr": "recept",
+   "sk": "predpis / recept",
+   "emoji": "📋",
+   "accept": []
+  },
+  {
+   "id": "m08-w28",
+   "day": 14,
+   "slot": 2,
+   "hr": "vitamin",
+   "sk": "vitamín",
+   "emoji": "🍊",
+   "accept": []
+  },
+  {
+   "id": "m08-w29",
+   "day": 15,
+   "slot": 1,
+   "hr": "toplomjer",
+   "sk": "teplomer",
+   "emoji": "🌡️",
+   "accept": []
+  },
+  {
+   "id": "m08-w30",
+   "day": 15,
+   "slot": 2,
+   "hr": "kapi",
+   "sk": "kvapky",
+   "emoji": "💧",
+   "accept": []
+  },
+  {
+   "id": "m08-w31",
+   "day": 16,
+   "slot": 1,
+   "hr": "glava",
+   "sk": "hlava",
+   "emoji": "🗣️",
+   "accept": []
+  },
+  {
+   "id": "m08-w32",
+   "day": 16,
+   "slot": 2,
+   "hr": "oko",
+   "sk": "oko",
+   "emoji": "👁️",
+   "accept": []
+  },
+  {
+   "id": "m08-w33",
+   "day": 17,
+   "slot": 1,
+   "hr": "uho",
+   "sk": "ucho",
+   "emoji": "👂",
+   "accept": []
+  },
+  {
+   "id": "m08-w34",
+   "day": 17,
+   "slot": 2,
+   "hr": "nos",
+   "sk": "nos",
+   "emoji": "👃",
+   "accept": []
+  },
+  {
+   "id": "m08-w35",
+   "day": 18,
+   "slot": 1,
+   "hr": "usta",
+   "sk": "ústa",
+   "emoji": "👄",
+   "accept": []
+  },
+  {
+   "id": "m08-w36",
+   "day": 18,
+   "slot": 2,
+   "hr": "zub",
+   "sk": "zub",
+   "emoji": "🦷",
+   "accept": []
+  },
+  {
+   "id": "m08-w37",
+   "day": 19,
+   "slot": 1,
+   "hr": "grlo",
+   "sk": "hrdlo",
+   "emoji": "🧣",
+   "accept": []
+  },
+  {
+   "id": "m08-w38",
+   "day": 19,
+   "slot": 2,
+   "hr": "ruka",
+   "sk": "ruka",
+   "emoji": "✋",
+   "accept": []
+  },
+  {
+   "id": "m08-w39",
+   "day": 20,
+   "slot": 1,
+   "hr": "noga",
+   "sk": "noha",
+   "emoji": "🦵",
+   "accept": []
+  },
+  {
+   "id": "m08-w40",
+   "day": 20,
+   "slot": 2,
+   "hr": "leđa",
+   "sk": "chrbát",
+   "emoji": "💆",
+   "accept": []
+  },
+  {
+   "id": "m08-w41",
+   "day": 21,
+   "slot": 1,
+   "hr": "trbuh",
+   "sk": "brucho",
+   "emoji": "🫁",
+   "accept": []
+  },
+  {
+   "id": "m08-w42",
+   "day": 21,
+   "slot": 2,
+   "hr": "koža",
+   "sk": "pokožka",
+   "emoji": "🧴",
+   "accept": []
+  },
+  {
+   "id": "m08-w43",
+   "day": 22,
+   "slot": 1,
+   "hr": "prst",
+   "sk": "prst",
+   "emoji": "☝️",
+   "accept": []
+  },
+  {
+   "id": "m08-w44",
+   "day": 22,
+   "slot": 2,
+   "hr": "koljeno",
+   "sk": "koleno",
+   "emoji": "🦵",
+   "accept": []
+  },
+  {
+   "id": "m08-w45",
+   "day": 23,
+   "slot": 1,
+   "hr": "zdravlje",
+   "sk": "zdravie",
+   "emoji": "💚",
+   "accept": []
+  },
+  {
+   "id": "m08-w46",
+   "day": 23,
+   "slot": 2,
+   "hr": "kašalj",
+   "sk": "kašeľ",
+   "emoji": "🤧",
+   "accept": []
+  },
+  {
+   "id": "m08-w47",
+   "day": 24,
+   "slot": 1,
+   "hr": "alergija",
+   "sk": "alergia",
+   "emoji": "🌸",
+   "accept": []
+  },
+  {
+   "id": "m08-w48",
+   "day": 24,
+   "slot": 2,
+   "hr": "mast",
+   "sk": "masť",
+   "emoji": "🧴",
+   "accept": []
+  },
+  {
+   "id": "m08-w49",
+   "day": 25,
+   "slot": 1,
+   "hr": "policija",
+   "sk": "polícia",
+   "emoji": "🚔",
+   "accept": []
+  },
+  {
+   "id": "m08-w50",
+   "day": 25,
+   "slot": 2,
+   "hr": "općina",
+   "sk": "obec / obecný úrad",
+   "emoji": "🏛️",
+   "accept": []
+  },
+  {
+   "id": "m08-w51",
+   "day": 26,
+   "slot": 1,
+   "hr": "zgrada",
+   "sk": "budova",
+   "emoji": "🏢",
+   "accept": []
+  },
+  {
+   "id": "m08-w52",
+   "day": 26,
+   "slot": 2,
+   "hr": "ulaz",
+   "sk": "vchod",
+   "emoji": "🚪",
+   "accept": []
+  },
+  {
+   "id": "m08-w53",
+   "day": 27,
+   "slot": 1,
+   "hr": "izlaz",
+   "sk": "východ",
+   "emoji": "🚪",
+   "accept": []
+  },
+  {
+   "id": "m08-w54",
+   "day": 27,
+   "slot": 2,
+   "hr": "ime",
+   "sk": "meno",
+   "emoji": "🪪",
+   "accept": []
+  },
+  {
+   "id": "m08-w55",
+   "day": 28,
+   "slot": 1,
+   "hr": "prezime",
+   "sk": "priezvisko",
+   "emoji": "🪪",
+   "accept": []
+  },
+  {
+   "id": "m08-w56",
+   "day": 28,
+   "slot": 2,
+   "hr": "broj",
+   "sk": "číslo",
+   "emoji": "🔢",
+   "accept": []
+  },
+  {
+   "id": "m08-w57",
+   "day": 29,
+   "slot": 1,
+   "hr": "savjet",
+   "sk": "rada",
+   "emoji": "💡",
+   "accept": []
+  },
+  {
+   "id": "m08-w58",
+   "day": 29,
+   "slot": 2,
+   "hr": "pomoć",
+   "sk": "pomoc",
+   "emoji": "🤝",
+   "accept": []
+  },
+  {
+   "id": "m08-w59",
+   "day": 30,
+   "slot": 1,
+   "hr": "bilježnica",
+   "sk": "zošit",
+   "emoji": "📓",
+   "accept": []
+  },
+  {
+   "id": "m08-w60",
+   "day": 30,
+   "slot": 2,
+   "hr": "kalendar",
+   "sk": "kalendár",
+   "emoji": "📅",
+   "accept": []
+  }
+ ]
+}

@@ -1,0 +1,1121 @@
+{
+ "month": 3,
+ "theme": {
+  "sk": "More a pláž",
+  "hr": "More i plaža",
+  "en": "Sea and beach"
+ },
+ "situations": {
+  "beach": {
+   "sk": "Pláž",
+   "hr": "Plaža",
+   "color": "#FBE8C8"
+  },
+  "sea": {
+   "sk": "More",
+   "hr": "More",
+   "color": "#DCEAF5"
+  },
+  "promenade": {
+   "sk": "Promenáda",
+   "hr": "Riva",
+   "color": "#E1EFD9"
+  },
+  "beach_cafe": {
+   "sk": "Pri mori",
+   "hr": "Uz more",
+   "color": "#EFE0D3"
+  }
+ },
+ "phrases": [
+  {
+   "id": "m03-001",
+   "day": 1,
+   "situation": "sea",
+   "sk": "More je teplé.",
+   "hr": "More je toplo.",
+   "emoji": "🌊"
+  },
+  {
+   "id": "m03-002",
+   "day": 1,
+   "situation": "sea",
+   "sk": "Voda je čistá.",
+   "hr": "Voda je čista.",
+   "emoji": "💧",
+   "accept": [
+    "More je čisto."
+   ]
+  },
+  {
+   "id": "m03-003",
+   "day": 2,
+   "situation": "beach",
+   "sk": "Hľadáme tieň.",
+   "hr": "Tražimo hlad.",
+   "emoji": "🌳"
+  },
+  {
+   "id": "m03-004",
+   "day": 2,
+   "situation": "beach",
+   "sk": "Dve ležadlá, prosím.",
+   "hr": "Dvije ležaljke, molim.",
+   "emoji": "🏖️"
+  },
+  {
+   "id": "m03-005",
+   "day": 3,
+   "situation": "beach",
+   "sk": "Jeden slnečník, prosím.",
+   "hr": "Jedan suncobran, molim.",
+   "emoji": "⛱️"
+  },
+  {
+   "id": "m03-006",
+   "day": 3,
+   "situation": "beach",
+   "sk": "Koľko stojí ležadlo?",
+   "hr": "Koliko košta ležaljka?",
+   "emoji": "💶"
+  },
+  {
+   "id": "m03-007",
+   "day": 4,
+   "situation": "beach_cafe",
+   "sk": "Jednu zmrzlinu, prosím.",
+   "hr": "Jedan sladoled, molim.",
+   "emoji": "🍦"
+  },
+  {
+   "id": "m03-008",
+   "day": 4,
+   "situation": "beach_cafe",
+   "sk": "Studenú vodu, prosím.",
+   "hr": "Hladnu vodu, molim.",
+   "emoji": "🧊"
+  },
+  {
+   "id": "m03-009",
+   "day": 5,
+   "situation": "sea",
+   "sk": "Idem si zaplávať.",
+   "hr": "Idem plivati.",
+   "emoji": "🏊",
+   "accept": [
+    "Idem se okupati."
+   ]
+  },
+  {
+   "id": "m03-010",
+   "day": 5,
+   "situation": "sea",
+   "sk": "Dnes je bezvetrie.",
+   "hr": "Danas je mirno.",
+   "emoji": "😌",
+   "accept": [
+    "More je mirno."
+   ]
+  },
+  {
+   "id": "m03-011",
+   "day": 6,
+   "situation": "beach",
+   "sk": "Kde sú sprchy?",
+   "hr": "Gdje su tuševi?",
+   "emoji": "🚿",
+   "accept": [
+    "Gdje je tuš?"
+   ]
+  },
+  {
+   "id": "m03-012",
+   "day": 6,
+   "situation": "beach",
+   "sk": "Kde sú prezliekarne?",
+   "hr": "Gdje su kabine?",
+   "emoji": "👕",
+   "accept": [
+    "Gdje je kabina?"
+   ]
+  },
+  {
+   "id": "m03-013",
+   "day": 7,
+   "situation": "beach",
+   "sk": "Je tu piesočnatá pláž?",
+   "hr": "Ima li pješčana plaža?",
+   "emoji": "🏝️"
+  },
+  {
+   "id": "m03-014",
+   "day": 7,
+   "situation": "beach",
+   "sk": "Sú tu kamienky.",
+   "hr": "Ovdje je šljunak.",
+   "emoji": "🪨"
+  },
+  {
+   "id": "m03-015",
+   "day": 8,
+   "situation": "sea",
+   "sk": "Pozor na ježkov!",
+   "hr": "Pazite na ježeve!",
+   "emoji": "🦔",
+   "accept": [
+    "Pazi na ježeve!"
+   ]
+  },
+  {
+   "id": "m03-016",
+   "day": 8,
+   "situation": "sea",
+   "sk": "Tu je plytko.",
+   "hr": "Ovdje je plitko.",
+   "emoji": "🦶"
+  },
+  {
+   "id": "m03-017",
+   "day": 9,
+   "situation": "beach",
+   "sk": "Potrebujem opaľovací krém.",
+   "hr": "Trebam kremu za sunčanje.",
+   "emoji": "🧴"
+  },
+  {
+   "id": "m03-018",
+   "day": 9,
+   "situation": "beach",
+   "sk": "Slnko veľmi páli.",
+   "hr": "Sunce jako peče.",
+   "emoji": "☀️",
+   "accept": [
+    "Jako je sunce."
+   ]
+  },
+  {
+   "id": "m03-019",
+   "day": 10,
+   "situation": "promenade",
+   "sk": "Prejdime sa po nábreží.",
+   "hr": "Prošećimo po rivi.",
+   "emoji": "🚶",
+   "accept": [
+    "Idemo na rivu."
+   ]
+  },
+  {
+   "id": "m03-020",
+   "day": 10,
+   "situation": "promenade",
+   "sk": "Aký krásny výhľad!",
+   "hr": "Kakav lijep pogled!",
+   "emoji": "🌅",
+   "accept": [
+    "Prekrasan pogled!"
+   ]
+  },
+  {
+   "id": "m03-021",
+   "day": 11,
+   "situation": "beach_cafe",
+   "sk": "Dva kopčeky, prosím.",
+   "hr": "Dvije kuglice, molim.",
+   "emoji": "🍨"
+  },
+  {
+   "id": "m03-022",
+   "day": 11,
+   "situation": "beach_cafe",
+   "sk": "Čokoládu a vanilku.",
+   "hr": "Čokoladu i vaniliju.",
+   "emoji": "🍫"
+  },
+  {
+   "id": "m03-023",
+   "day": 12,
+   "situation": "sea",
+   "sk": "Dnes sú vlny.",
+   "hr": "Danas ima valova.",
+   "emoji": "🌊",
+   "accept": [
+    "Danas su valovi."
+   ]
+  },
+  {
+   "id": "m03-024",
+   "day": 12,
+   "situation": "sea",
+   "sk": "Voda je osviežujúca.",
+   "hr": "Voda je osvježavajuća.",
+   "emoji": "💦"
+  },
+  {
+   "id": "m03-025",
+   "day": 13,
+   "situation": "beach",
+   "sk": "Sadnime si do tieňa.",
+   "hr": "Sjedimo u hlad.",
+   "emoji": "🌴",
+   "accept": [
+    "Idemo u hlad."
+   ]
+  },
+  {
+   "id": "m03-026",
+   "day": 13,
+   "situation": "beach",
+   "sk": "Dobre sa tu odpočíva.",
+   "hr": "Ovdje se lijepo odmara.",
+   "emoji": "😌"
+  },
+  {
+   "id": "m03-027",
+   "day": 14,
+   "situation": "promenade",
+   "sk": "Kde je prístav?",
+   "hr": "Gdje je luka?",
+   "emoji": "⚓"
+  },
+  {
+   "id": "m03-028",
+   "day": 14,
+   "situation": "promenade",
+   "sk": "Odkiaľ odchádza loď?",
+   "hr": "Odakle polazi brod?",
+   "emoji": "🚢"
+  },
+  {
+   "id": "m03-029",
+   "day": 15,
+   "situation": "beach_cafe",
+   "sk": "Jeden ľadový čaj, prosím.",
+   "hr": "Jedan ledeni čaj, molim.",
+   "emoji": "🧋"
+  },
+  {
+   "id": "m03-030",
+   "day": 15,
+   "situation": "beach_cafe",
+   "sk": "S citrónom, prosím.",
+   "hr": "S limunom, molim.",
+   "emoji": "🍋"
+  },
+  {
+   "id": "m03-031",
+   "day": 16,
+   "situation": "sea",
+   "sk": "Viem dobre plávať.",
+   "hr": "Znam dobro plivati.",
+   "emoji": "🏊"
+  },
+  {
+   "id": "m03-032",
+   "day": 16,
+   "situation": "sea",
+   "sk": "Neplávaj príliš ďaleko.",
+   "hr": "Ne plivaj predaleko.",
+   "emoji": "⚠️",
+   "accept": [
+    "Nemoj plivati predaleko."
+   ]
+  },
+  {
+   "id": "m03-033",
+   "day": 17,
+   "situation": "beach",
+   "sk": "Kde je pokojná zátoka?",
+   "hr": "Gdje je mirna uvala?",
+   "emoji": "🏝️"
+  },
+  {
+   "id": "m03-034",
+   "day": 17,
+   "situation": "beach",
+   "sk": "Nie je tu veľa ľudí.",
+   "hr": "Nema puno ljudi.",
+   "emoji": "🏖️"
+  },
+  {
+   "id": "m03-035",
+   "day": 18,
+   "situation": "promenade",
+   "sk": "Večer je tu príjemne.",
+   "hr": "Navečer je ovdje ugodno.",
+   "emoji": "🌆"
+  },
+  {
+   "id": "m03-036",
+   "day": 18,
+   "situation": "promenade",
+   "sk": "Pozrite ten západ slnka!",
+   "hr": "Pogledajte zalazak sunca!",
+   "emoji": "🌇",
+   "accept": [
+    "Vidi zalazak sunca!"
+   ]
+  },
+  {
+   "id": "m03-037",
+   "day": 19,
+   "situation": "beach_cafe",
+   "sk": "Dáte nám ľad?",
+   "hr": "Može malo leda?",
+   "emoji": "🧊",
+   "accept": [
+    "Možete li dodati leda?"
+   ]
+  },
+  {
+   "id": "m03-038",
+   "day": 19,
+   "situation": "beach_cafe",
+   "sk": "Jednu limonádu, prosím.",
+   "hr": "Jednu limunadu, molim.",
+   "emoji": "🍋"
+  },
+  {
+   "id": "m03-039",
+   "day": 20,
+   "situation": "beach",
+   "sk": "Vezmite si klobúk.",
+   "hr": "Uzmite šešir.",
+   "emoji": "👒",
+   "accept": [
+    "Ponesite šešir."
+   ]
+  },
+  {
+   "id": "m03-040",
+   "day": 20,
+   "situation": "beach",
+   "sk": "Kde sú topánky do vody?",
+   "hr": "Gdje su cipele za vodu?",
+   "emoji": "🩴"
+  },
+  {
+   "id": "m03-041",
+   "day": 21,
+   "situation": "promenade",
+   "sk": "Dá sa ísť loďou?",
+   "hr": "Može li se ići brodom?",
+   "emoji": "⛵"
+  },
+  {
+   "id": "m03-042",
+   "day": 21,
+   "situation": "promenade",
+   "sk": "Kedy sa loď vracia?",
+   "hr": "Kada se brod vraća?",
+   "emoji": "🕐"
+  },
+  {
+   "id": "m03-043",
+   "day": 22,
+   "situation": "sea",
+   "sk": "Fúka príjemný vánok.",
+   "hr": "Puše ugodan povjetarac.",
+   "emoji": "🌬️",
+   "accept": [
+    "Puše lagani vjetar."
+   ]
+  },
+  {
+   "id": "m03-044",
+   "day": 22,
+   "situation": "sea",
+   "sk": "More krásne vonia.",
+   "hr": "More lijepo miriše.",
+   "emoji": "🌊"
+  },
+  {
+   "id": "m03-045",
+   "day": 23,
+   "situation": "beach",
+   "sk": "Zostaneme do večera.",
+   "hr": "Ostat ćemo do večeri.",
+   "emoji": "🌅",
+   "accept": [
+    "Ostajemo do navečer."
+   ]
+  },
+  {
+   "id": "m03-046",
+   "day": 23,
+   "situation": "beach",
+   "sk": "Máme dostatok vody.",
+   "hr": "Imamo dovoljno vode.",
+   "emoji": "💧"
+  },
+  {
+   "id": "m03-047",
+   "day": 24,
+   "situation": "promenade",
+   "sk": "Ktorý ostrov je tam?",
+   "hr": "Koji je ono otok?",
+   "emoji": "🏝️"
+  },
+  {
+   "id": "m03-048",
+   "day": 24,
+   "situation": "promenade",
+   "sk": "Sadnime si na lavičku.",
+   "hr": "Sjedimo na klupu.",
+   "emoji": "🪑"
+  },
+  {
+   "id": "m03-049",
+   "day": 25,
+   "situation": "beach_cafe",
+   "sk": "Máte čerstvý melón?",
+   "hr": "Imate li svježu lubenicu?",
+   "emoji": "🍉"
+  },
+  {
+   "id": "m03-050",
+   "day": 25,
+   "situation": "beach_cafe",
+   "sk": "Jedno malé pivo, prosím.",
+   "hr": "Jedno malo pivo, molim.",
+   "emoji": "🍺"
+  },
+  {
+   "id": "m03-051",
+   "day": 26,
+   "situation": "sea",
+   "sk": "Je povolené kúpanie?",
+   "hr": "Je li kupanje dozvoljeno?",
+   "emoji": "🏊"
+  },
+  {
+   "id": "m03-052",
+   "day": 26,
+   "situation": "sea",
+   "sk": "Teplota mora je dvadsaťpäť.",
+   "hr": "More ima dvadeset pet stupnjeva.",
+   "emoji": "🌡️"
+  },
+  {
+   "id": "m03-053",
+   "day": 27,
+   "situation": "promenade",
+   "sk": "Môžete nás odfotiť?",
+   "hr": "Možete li nas slikati?",
+   "emoji": "📸",
+   "accept": [
+    "Možete li nas fotografirati?"
+   ]
+  },
+  {
+   "id": "m03-054",
+   "day": 27,
+   "situation": "promenade",
+   "sk": "Ďakujem, krásna fotka.",
+   "hr": "Hvala, lijepa slika.",
+   "emoji": "🖼️"
+  },
+  {
+   "id": "m03-055",
+   "day": 28,
+   "situation": "beach",
+   "sk": "Kde je vstup do vody?",
+   "hr": "Gdje je ulaz u more?",
+   "emoji": "🌊"
+  },
+  {
+   "id": "m03-056",
+   "day": 28,
+   "situation": "beach",
+   "sk": "Je to na celý deň?",
+   "hr": "Je li to za cijeli dan?",
+   "emoji": "☀️"
+  },
+  {
+   "id": "m03-057",
+   "day": 29,
+   "situation": "promenade",
+   "sk": "Milujem Jadranské more.",
+   "hr": "Volim Jadransko more.",
+   "emoji": "💙"
+  },
+  {
+   "id": "m03-058",
+   "day": 29,
+   "situation": "promenade",
+   "sk": "Tu je ako v raji.",
+   "hr": "Ovdje je kao u raju.",
+   "emoji": "✨"
+  },
+  {
+   "id": "m03-059",
+   "day": 30,
+   "situation": "beach",
+   "sk": "Užite si more!",
+   "hr": "Uživajte na moru!",
+   "emoji": "🌊"
+  },
+  {
+   "id": "m03-060",
+   "day": 30,
+   "situation": "beach",
+   "sk": "Zajtra prídeme znova.",
+   "hr": "Sutra dolazimo opet.",
+   "emoji": "☀️",
+   "accept": [
+    "Sutra ćemo opet doći."
+   ]
+  }
+ ],
+ "words": [
+  {
+   "id": "m03-w01",
+   "day": 1,
+   "slot": 1,
+   "hr": "val",
+   "sk": "vlna",
+   "emoji": "🌊",
+   "accept": []
+  },
+  {
+   "id": "m03-w02",
+   "day": 1,
+   "slot": 2,
+   "hr": "pijesak",
+   "sk": "piesok",
+   "emoji": "🏖️",
+   "accept": []
+  },
+  {
+   "id": "m03-w03",
+   "day": 2,
+   "slot": 1,
+   "hr": "kamen",
+   "sk": "kameň",
+   "emoji": "🪨",
+   "accept": []
+  },
+  {
+   "id": "m03-w04",
+   "day": 2,
+   "slot": 2,
+   "hr": "šljunak",
+   "sk": "štrk",
+   "emoji": "🪨",
+   "accept": []
+  },
+  {
+   "id": "m03-w05",
+   "day": 3,
+   "slot": 1,
+   "hr": "otok",
+   "sk": "ostrov",
+   "emoji": "🏝️",
+   "accept": []
+  },
+  {
+   "id": "m03-w06",
+   "day": 3,
+   "slot": 2,
+   "hr": "uvala",
+   "sk": "zátoka",
+   "emoji": "🏞️",
+   "accept": []
+  },
+  {
+   "id": "m03-w07",
+   "day": 4,
+   "slot": 1,
+   "hr": "obala",
+   "sk": "pobrežie",
+   "emoji": "🌅",
+   "accept": []
+  },
+  {
+   "id": "m03-w08",
+   "day": 4,
+   "slot": 2,
+   "hr": "riva",
+   "sk": "nábrežie",
+   "emoji": "🌴",
+   "accept": [
+    "šetnica"
+   ]
+  },
+  {
+   "id": "m03-w09",
+   "day": 5,
+   "slot": 1,
+   "hr": "luka",
+   "sk": "prístav",
+   "emoji": "⚓",
+   "accept": []
+  },
+  {
+   "id": "m03-w10",
+   "day": 5,
+   "slot": 2,
+   "hr": "hlad",
+   "sk": "tieň",
+   "emoji": "🌳",
+   "accept": []
+  },
+  {
+   "id": "m03-w11",
+   "day": 6,
+   "slot": 1,
+   "hr": "ležaljka",
+   "sk": "ležadlo",
+   "emoji": "🏖️",
+   "accept": []
+  },
+  {
+   "id": "m03-w12",
+   "day": 6,
+   "slot": 2,
+   "hr": "suncobran",
+   "sk": "slnečník",
+   "emoji": "⛱️",
+   "accept": []
+  },
+  {
+   "id": "m03-w13",
+   "day": 7,
+   "slot": 1,
+   "hr": "kupaći",
+   "sk": "plavky",
+   "emoji": "🩳",
+   "accept": [
+    "kupaći kostim"
+   ]
+  },
+  {
+   "id": "m03-w14",
+   "day": 7,
+   "slot": 2,
+   "hr": "krema",
+   "sk": "krém",
+   "emoji": "🧴",
+   "accept": []
+  },
+  {
+   "id": "m03-w15",
+   "day": 8,
+   "slot": 1,
+   "hr": "japanke",
+   "sk": "žabky",
+   "emoji": "🩴",
+   "accept": []
+  },
+  {
+   "id": "m03-w16",
+   "day": 8,
+   "slot": 2,
+   "hr": "sandale",
+   "sk": "sandále",
+   "emoji": "👡",
+   "accept": []
+  },
+  {
+   "id": "m03-w17",
+   "day": 9,
+   "slot": 1,
+   "hr": "ruksak",
+   "sk": "batoh",
+   "emoji": "🎒",
+   "accept": []
+  },
+  {
+   "id": "m03-w18",
+   "day": 9,
+   "slot": 2,
+   "hr": "boca",
+   "sk": "fľaša",
+   "emoji": "🧴",
+   "accept": []
+  },
+  {
+   "id": "m03-w19",
+   "day": 10,
+   "slot": 1,
+   "hr": "plivanje",
+   "sk": "plávanie",
+   "emoji": "🏊",
+   "accept": []
+  },
+  {
+   "id": "m03-w20",
+   "day": 10,
+   "slot": 2,
+   "hr": "ronjenje",
+   "sk": "potápanie",
+   "emoji": "🤿",
+   "accept": []
+  },
+  {
+   "id": "m03-w21",
+   "day": 11,
+   "slot": 1,
+   "hr": "jedrilica",
+   "sk": "plachetnica",
+   "emoji": "⛵",
+   "accept": []
+  },
+  {
+   "id": "m03-w22",
+   "day": 11,
+   "slot": 2,
+   "hr": "čamac",
+   "sk": "čln",
+   "emoji": "🚣",
+   "accept": [
+    "barka"
+   ]
+  },
+  {
+   "id": "m03-w23",
+   "day": 12,
+   "slot": 1,
+   "hr": "trajekt",
+   "sk": "trajekt",
+   "emoji": "⛴️",
+   "accept": []
+  },
+  {
+   "id": "m03-w24",
+   "day": 12,
+   "slot": 2,
+   "hr": "galeb",
+   "sk": "čajka",
+   "emoji": "🕊️",
+   "accept": []
+  },
+  {
+   "id": "m03-w25",
+   "day": 13,
+   "slot": 1,
+   "hr": "školjka",
+   "sk": "mušľa",
+   "emoji": "🐚",
+   "accept": []
+  },
+  {
+   "id": "m03-w26",
+   "day": 13,
+   "slot": 2,
+   "hr": "rak",
+   "sk": "krab",
+   "emoji": "🦀",
+   "accept": []
+  },
+  {
+   "id": "m03-w27",
+   "day": 14,
+   "slot": 1,
+   "hr": "hobotnica",
+   "sk": "chobotnica",
+   "emoji": "🐙",
+   "accept": []
+  },
+  {
+   "id": "m03-w28",
+   "day": 14,
+   "slot": 2,
+   "hr": "dupini",
+   "sk": "delfíny",
+   "emoji": "🐬",
+   "accept": [
+    "dupin"
+   ]
+  },
+  {
+   "id": "m03-w29",
+   "day": 15,
+   "slot": 1,
+   "hr": "bor",
+   "sk": "borovica",
+   "emoji": "🌲",
+   "accept": []
+  },
+  {
+   "id": "m03-w30",
+   "day": 15,
+   "slot": 2,
+   "hr": "palma",
+   "sk": "palma",
+   "emoji": "🌴",
+   "accept": []
+  },
+  {
+   "id": "m03-w31",
+   "day": 16,
+   "slot": 1,
+   "hr": "stijena",
+   "sk": "skala",
+   "emoji": "🪨",
+   "accept": []
+  },
+  {
+   "id": "m03-w32",
+   "day": 16,
+   "slot": 2,
+   "hr": "svjetionik",
+   "sk": "maják",
+   "emoji": "🚨",
+   "accept": []
+  },
+  {
+   "id": "m03-w33",
+   "day": 17,
+   "slot": 1,
+   "hr": "zalazak",
+   "sk": "západ slnka",
+   "emoji": "🌇",
+   "accept": []
+  },
+  {
+   "id": "m03-w34",
+   "day": 17,
+   "slot": 2,
+   "hr": "povjetarac",
+   "sk": "vánok",
+   "emoji": "🌬️",
+   "accept": []
+  },
+  {
+   "id": "m03-w35",
+   "day": 18,
+   "slot": 1,
+   "hr": "vjetar",
+   "sk": "vietor",
+   "emoji": "💨",
+   "accept": []
+  },
+  {
+   "id": "m03-w36",
+   "day": 18,
+   "slot": 2,
+   "hr": "sol",
+   "sk": "soľ",
+   "emoji": "🧂",
+   "accept": []
+  },
+  {
+   "id": "m03-w37",
+   "day": 19,
+   "slot": 1,
+   "hr": "tuš",
+   "sk": "sprcha",
+   "emoji": "🚿",
+   "accept": []
+  },
+  {
+   "id": "m03-w38",
+   "day": 19,
+   "slot": 2,
+   "hr": "kabina",
+   "sk": "kabínka",
+   "emoji": "🚪",
+   "accept": []
+  },
+  {
+   "id": "m03-w39",
+   "day": 20,
+   "slot": 1,
+   "hr": "klupa",
+   "sk": "lavička",
+   "emoji": "🪑",
+   "accept": []
+  },
+  {
+   "id": "m03-w40",
+   "day": 20,
+   "slot": 2,
+   "hr": "šetnja",
+   "sk": "prechádzka",
+   "emoji": "🚶",
+   "accept": []
+  },
+  {
+   "id": "m03-w41",
+   "day": 21,
+   "slot": 1,
+   "hr": "kapa",
+   "sk": "čiapka",
+   "emoji": "🧢",
+   "accept": []
+  },
+  {
+   "id": "m03-w42",
+   "day": 21,
+   "slot": 2,
+   "hr": "maska",
+   "sk": "potápačská maska",
+   "emoji": "🤿",
+   "accept": []
+  },
+  {
+   "id": "m03-w43",
+   "day": 22,
+   "slot": 1,
+   "hr": "peraje",
+   "sk": "plutvy",
+   "emoji": "🏊",
+   "accept": []
+  },
+  {
+   "id": "m03-w44",
+   "day": 22,
+   "slot": 2,
+   "hr": "prostirka",
+   "sk": "podložka",
+   "emoji": "🧺",
+   "accept": []
+  },
+  {
+   "id": "m03-w45",
+   "day": 23,
+   "slot": 1,
+   "hr": "kuglica",
+   "sk": "kopček",
+   "emoji": "🍨",
+   "accept": []
+  },
+  {
+   "id": "m03-w46",
+   "day": 23,
+   "slot": 2,
+   "hr": "kornet",
+   "sk": "kornútok",
+   "emoji": "🍦",
+   "accept": []
+  },
+  {
+   "id": "m03-w47",
+   "day": 24,
+   "slot": 1,
+   "hr": "dinja",
+   "sk": "cukrový melón",
+   "emoji": "🍈",
+   "accept": []
+  },
+  {
+   "id": "m03-w48",
+   "day": 24,
+   "slot": 2,
+   "hr": "smokva",
+   "sk": "figa",
+   "emoji": "🍇",
+   "accept": []
+  },
+  {
+   "id": "m03-w49",
+   "day": 25,
+   "slot": 1,
+   "hr": "lavanda",
+   "sk": "levanduľa",
+   "emoji": "🪻",
+   "accept": []
+  },
+  {
+   "id": "m03-w50",
+   "day": 25,
+   "slot": 2,
+   "hr": "ružmarin",
+   "sk": "rozmarín",
+   "emoji": "🌿",
+   "accept": []
+  },
+  {
+   "id": "m03-w51",
+   "day": 26,
+   "slot": 1,
+   "hr": "odmor",
+   "sk": "dovolenka",
+   "emoji": "🌴",
+   "accept": [
+    "godišnji"
+   ]
+  },
+  {
+   "id": "m03-w52",
+   "day": 26,
+   "slot": 2,
+   "hr": "ljeto",
+   "sk": "leto",
+   "emoji": "☀️",
+   "accept": []
+  },
+  {
+   "id": "m03-w53",
+   "day": 27,
+   "slot": 1,
+   "hr": "bistro",
+   "sk": "priezračné",
+   "emoji": "💎",
+   "accept": []
+  },
+  {
+   "id": "m03-w54",
+   "day": 27,
+   "slot": 2,
+   "hr": "plitko",
+   "sk": "plytké",
+   "emoji": "🦶",
+   "accept": []
+  },
+  {
+   "id": "m03-w55",
+   "day": 28,
+   "slot": 1,
+   "hr": "duboko",
+   "sk": "hlboké",
+   "emoji": "🌊",
+   "accept": []
+  },
+  {
+   "id": "m03-w56",
+   "day": 28,
+   "slot": 2,
+   "hr": "toplo",
+   "sk": "teplé",
+   "emoji": "🌡️",
+   "accept": []
+  },
+  {
+   "id": "m03-w57",
+   "day": 29,
+   "slot": 1,
+   "hr": "hladno",
+   "sk": "studené",
+   "emoji": "🧊",
+   "accept": []
+  },
+  {
+   "id": "m03-w58",
+   "day": 29,
+   "slot": 2,
+   "hr": "mirno",
+   "sk": "pokojné",
+   "emoji": "😌",
+   "accept": []
+  },
+  {
+   "id": "m03-w59",
+   "day": 30,
+   "slot": 1,
+   "hr": "pogled",
+   "sk": "výhľad",
+   "emoji": "🌅",
+   "accept": []
+  },
+  {
+   "id": "m03-w60",
+   "day": 30,
+   "slot": 2,
+   "hr": "kupanje",
+   "sk": "kúpanie",
+   "emoji": "🏊",
+   "accept": []
+  }
+ ]
+}

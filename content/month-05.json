@@ -1,0 +1,1113 @@
+{
+ "month": 5,
+ "theme": {
+  "sk": "Reštaurácia",
+  "hr": "Restoran",
+  "en": "Restaurant and dining"
+ },
+ "situations": {
+  "arrival": {
+   "sk": "Príchod a stôl",
+   "hr": "Dolazak i stol",
+   "color": "#FBE8C8"
+  },
+  "ordering": {
+   "sk": "Objednávanie",
+   "hr": "Naručivanje",
+   "color": "#EFE0D3"
+  },
+  "food_drink": {
+   "sk": "Jedlo a pitie",
+   "hr": "Hrana i piće",
+   "color": "#E1EFD9"
+  },
+  "bill": {
+   "sk": "Účet a pochvala",
+   "hr": "Račun i pohvala",
+   "color": "#DCEAF5"
+  }
+ },
+ "phrases": [
+  {
+   "id": "m05-001",
+   "day": 1,
+   "situation": "arrival",
+   "sk": "Stôl pre dvoch, prosím.",
+   "hr": "Stol za dvoje, molim.",
+   "emoji": "🍽️"
+  },
+  {
+   "id": "m05-002",
+   "day": 1,
+   "situation": "arrival",
+   "sk": "Máme rezerváciu.",
+   "hr": "Imamo rezervaciju.",
+   "emoji": "📅"
+  },
+  {
+   "id": "m05-003",
+   "day": 2,
+   "situation": "arrival",
+   "sk": "Môžeme sedieť vonku?",
+   "hr": "Možemo li sjesti vani?",
+   "emoji": "⛱️"
+  },
+  {
+   "id": "m05-004",
+   "day": 2,
+   "situation": "arrival",
+   "sk": "Jedálny lístok, prosím.",
+   "hr": "Jelovnik, molim.",
+   "emoji": "📖",
+   "accept": [
+    "Meni, molim."
+   ]
+  },
+  {
+   "id": "m05-005",
+   "day": 3,
+   "situation": "ordering",
+   "sk": "Čo odporúčate dnes?",
+   "hr": "Što preporučujete danas?",
+   "emoji": "👨‍🍳"
+  },
+  {
+   "id": "m05-006",
+   "day": 3,
+   "situation": "ordering",
+   "sk": "Aké máte denné menu?",
+   "hr": "Što imate za marendu?",
+   "emoji": "🍲",
+   "accept": [
+    "Što imate od dnevnih jela?",
+    "Što imate za gablec?"
+   ]
+  },
+  {
+   "id": "m05-007",
+   "day": 4,
+   "situation": "food_drink",
+   "sk": "Neperlivú vodu, prosím.",
+   "hr": "Negaziranu vodu, molim.",
+   "emoji": "💧",
+   "accept": [
+    "Običnu vodu, molim."
+   ]
+  },
+  {
+   "id": "m05-008",
+   "day": 4,
+   "situation": "food_drink",
+   "sk": "Perlivú vodu, prosím.",
+   "hr": "Gaziranu vodu, molim.",
+   "emoji": "🫧",
+   "accept": [
+    "Mineralnu vodu, molim."
+   ]
+  },
+  {
+   "id": "m05-009",
+   "day": 5,
+   "situation": "food_drink",
+   "sk": "Pohár bieleho vína.",
+   "hr": "Čašu bijelog vina.",
+   "emoji": "🥂"
+  },
+  {
+   "id": "m05-010",
+   "day": 5,
+   "situation": "food_drink",
+   "sk": "Pohár červeného vína.",
+   "hr": "Čašu crnog vina.",
+   "emoji": "🍷"
+  },
+  {
+   "id": "m05-011",
+   "day": 6,
+   "situation": "ordering",
+   "sk": "Rybaciu polievku, prosím.",
+   "hr": "Riblju juhu, molim.",
+   "emoji": "🥣"
+  },
+  {
+   "id": "m05-012",
+   "day": 6,
+   "situation": "ordering",
+   "sk": "Grilovanú rybu, prosím.",
+   "hr": "Ribu na žaru, molim.",
+   "emoji": "🐟"
+  },
+  {
+   "id": "m05-013",
+   "day": 7,
+   "situation": "ordering",
+   "sk": "Grilované kalamáre, prosím.",
+   "hr": "Lignje na žaru, molim.",
+   "emoji": "🦑"
+  },
+  {
+   "id": "m05-014",
+   "day": 7,
+   "situation": "ordering",
+   "sk": "Miešaný šalát, prosím.",
+   "hr": "Miješanu salatu, molim.",
+   "emoji": "🥗"
+  },
+  {
+   "id": "m05-015",
+   "day": 8,
+   "situation": "food_drink",
+   "sk": "S mangoldom a zemiakmi.",
+   "hr": "S blitvom i krumpirom.",
+   "emoji": "🥬"
+  },
+  {
+   "id": "m05-016",
+   "day": 8,
+   "situation": "food_drink",
+   "sk": "Bez cesnaku, prosím.",
+   "hr": "Bez češnjaka, molim.",
+   "emoji": "🧄"
+  },
+  {
+   "id": "m05-017",
+   "day": 9,
+   "situation": "ordering",
+   "sk": "Ešte chvíľku, prosím.",
+   "hr": "Još trenutak, molim.",
+   "emoji": "⏳",
+   "accept": [
+    "Samo trenutak, molim."
+   ]
+  },
+  {
+   "id": "m05-018",
+   "day": 9,
+   "situation": "ordering",
+   "sk": "Môžeme si objednať?",
+   "hr": "Možemo li naručiti?",
+   "emoji": "🙋"
+  },
+  {
+   "id": "m05-019",
+   "day": 10,
+   "situation": "arrival",
+   "sk": "Stôl pre štyroch, prosím.",
+   "hr": "Stol za četvero, molim.",
+   "emoji": "👨‍👩‍👧‍👦"
+  },
+  {
+   "id": "m05-020",
+   "day": 10,
+   "situation": "arrival",
+   "sk": "Máte stôl v tieni?",
+   "hr": "Imate li stol u hladu?",
+   "emoji": "🌳"
+  },
+  {
+   "id": "m05-021",
+   "day": 11,
+   "situation": "food_drink",
+   "sk": "Je toto jedlo pikantné?",
+   "hr": "Je li ovo ljuto?",
+   "emoji": "🌶️"
+  },
+  {
+   "id": "m05-022",
+   "day": 11,
+   "situation": "food_drink",
+   "sk": "Nie príliš slané, prosím.",
+   "hr": "Ne preslano, molim.",
+   "emoji": "🧂"
+  },
+  {
+   "id": "m05-023",
+   "day": 12,
+   "situation": "ordering",
+   "sk": "Čierne rizoto, prosím.",
+   "hr": "Crni rižoto, molim.",
+   "emoji": "🍚"
+  },
+  {
+   "id": "m05-024",
+   "day": 12,
+   "situation": "ordering",
+   "sk": "Teľacie pod pekou.",
+   "hr": "Teletinu ispod peke.",
+   "emoji": "🍖"
+  },
+  {
+   "id": "m05-025",
+   "day": 13,
+   "situation": "food_drink",
+   "sk": "Trochu chleba, prosím.",
+   "hr": "Malo kruha, molim.",
+   "emoji": "🍞"
+  },
+  {
+   "id": "m05-026",
+   "day": 13,
+   "situation": "food_drink",
+   "sk": "Olivový olej, prosím.",
+   "hr": "Maslinovo ulje, molim.",
+   "emoji": "🫒"
+  },
+  {
+   "id": "m05-027",
+   "day": 14,
+   "situation": "food_drink",
+   "sk": "Ešte jeden tanier, prosím.",
+   "hr": "Još jedan tanjur, molim.",
+   "emoji": "🍽️"
+  },
+  {
+   "id": "m05-028",
+   "day": 14,
+   "situation": "food_drink",
+   "sk": "Servítky, prosím.",
+   "hr": "Salvete, molim.",
+   "emoji": "🧻",
+   "accept": [
+    "Ubrusi, molim."
+   ]
+  },
+  {
+   "id": "m05-029",
+   "day": 15,
+   "situation": "ordering",
+   "sk": "To isté, prosím.",
+   "hr": "Isto to, molim.",
+   "emoji": "☝️",
+   "accept": [
+    "I za mene isto."
+   ]
+  },
+  {
+   "id": "m05-030",
+   "day": 15,
+   "situation": "ordering",
+   "sk": "Polovičnú porciu, prosím.",
+   "hr": "Pola porcije, molim.",
+   "emoji": "🍽️"
+  },
+  {
+   "id": "m05-031",
+   "day": 16,
+   "situation": "food_drink",
+   "sk": "Aké máte dezerty?",
+   "hr": "Koje deserte imate?",
+   "emoji": "🍰",
+   "accept": [
+    "Što imate od slastica?"
+   ]
+  },
+  {
+   "id": "m05-032",
+   "day": 16,
+   "situation": "food_drink",
+   "sk": "Palacinky s džemom.",
+   "hr": "Palačinke s džemom.",
+   "emoji": "🥞",
+   "accept": [
+    "Palačinke s pekmezom."
+   ]
+  },
+  {
+   "id": "m05-033",
+   "day": 17,
+   "situation": "food_drink",
+   "sk": "Jedno espresso, prosím.",
+   "hr": "Jedan espresso, molim.",
+   "emoji": "☕"
+  },
+  {
+   "id": "m05-034",
+   "day": 17,
+   "situation": "food_drink",
+   "sk": "Kávu bez kofeínu.",
+   "hr": "Kavu bez kofeina.",
+   "emoji": "☕"
+  },
+  {
+   "id": "m05-035",
+   "day": 18,
+   "situation": "bill",
+   "sk": "Bolo to výborné!",
+   "hr": "Bilo je izvrsno!",
+   "emoji": "😋",
+   "accept": [
+    "Bilo je odlično!"
+   ]
+  },
+  {
+   "id": "m05-036",
+   "day": 18,
+   "situation": "bill",
+   "sk": "Veľmi nám chutilo.",
+   "hr": "Jako nam se svidjelo.",
+   "emoji": "🌟",
+   "accept": [
+    "Bilo je jako ukusno."
+   ]
+  },
+  {
+   "id": "m05-037",
+   "day": 19,
+   "situation": "bill",
+   "sk": "Môžeme zaplatiť?",
+   "hr": "Možemo li platiti?",
+   "emoji": "🧾"
+  },
+  {
+   "id": "m05-038",
+   "day": 19,
+   "situation": "bill",
+   "sk": "Platíme spolu.",
+   "hr": "Plaćamo zajedno.",
+   "emoji": "💶"
+  },
+  {
+   "id": "m05-039",
+   "day": 20,
+   "situation": "bill",
+   "sk": "Platíme zvlášť.",
+   "hr": "Plaćamo odvojeno.",
+   "emoji": "💳"
+  },
+  {
+   "id": "m05-040",
+   "day": 20,
+   "situation": "bill",
+   "sk": "Drobné si nechajte.",
+   "hr": "U redu je, zadržite ostatak.",
+   "emoji": "🤝",
+   "accept": [
+    "U redu je."
+   ]
+  },
+  {
+   "id": "m05-041",
+   "day": 21,
+   "situation": "food_drink",
+   "sk": "Džbán vody, prosím.",
+   "hr": "Vrč vode, molim.",
+   "emoji": "💧",
+   "accept": [
+    "Bokal vode, molim."
+   ]
+  },
+  {
+   "id": "m05-042",
+   "day": 21,
+   "situation": "food_drink",
+   "sk": "Pol litra domáceho vína.",
+   "hr": "Pola litre domaćeg vina.",
+   "emoji": "🍷"
+  },
+  {
+   "id": "m05-043",
+   "day": 22,
+   "situation": "ordering",
+   "sk": "Čo je špecialita podniku?",
+   "hr": "Koji je specijalitet kuće?",
+   "emoji": "⭐"
+  },
+  {
+   "id": "m05-044",
+   "day": 22,
+   "situation": "ordering",
+   "sk": "Máte bezmäsité jedlo?",
+   "hr": "Imate li jelo bez mesa?",
+   "emoji": "🥦"
+  },
+  {
+   "id": "m05-045",
+   "day": 23,
+   "situation": "arrival",
+   "sk": "Dokedy varí kuchyňa?",
+   "hr": "Do kada radi kuhinja?",
+   "emoji": "🕐"
+  },
+  {
+   "id": "m05-046",
+   "day": 23,
+   "situation": "arrival",
+   "sk": "Počkáme na stôl.",
+   "hr": "Pričekat ćemo stol.",
+   "emoji": "⏳"
+  },
+  {
+   "id": "m05-047",
+   "day": 24,
+   "situation": "food_drink",
+   "sk": "Jednu paradajkovú polievku.",
+   "hr": "Jednu juhu od rajčice.",
+   "emoji": "🍅"
+  },
+  {
+   "id": "m05-048",
+   "day": 24,
+   "situation": "food_drink",
+   "sk": "Cestoviny s morskými plodmi.",
+   "hr": "Tjesteninu s plodovima mora.",
+   "emoji": "🍝"
+  },
+  {
+   "id": "m05-049",
+   "day": 25,
+   "situation": "food_drink",
+   "sk": "Môžete nám to zabaliť?",
+   "hr": "Možete li nam zapakirati?",
+   "emoji": "🥡"
+  },
+  {
+   "id": "m05-050",
+   "day": 25,
+   "situation": "food_drink",
+   "sk": "Jedlo je teplé a čerstvé.",
+   "hr": "Hrana je topla i svježa.",
+   "emoji": "🔥"
+  },
+  {
+   "id": "m05-051",
+   "day": 26,
+   "situation": "ordering",
+   "sk": "Ďalšiu rundu, prosím.",
+   "hr": "Još jednu rundu, molim.",
+   "emoji": "🍻",
+   "accept": [
+    "Još jednom isto, molim."
+   ]
+  },
+  {
+   "id": "m05-052",
+   "day": 26,
+   "situation": "ordering",
+   "sk": "Jeden radler, prosím.",
+   "hr": "Jedan radler, molim.",
+   "emoji": "🍋"
+  },
+  {
+   "id": "m05-053",
+   "day": 27,
+   "situation": "bill",
+   "sk": "Pochváľte kuchára!",
+   "hr": "Pohvalite kuhara!",
+   "emoji": "👨‍🍳"
+  },
+  {
+   "id": "m05-054",
+   "day": 27,
+   "situation": "bill",
+   "sk": "Obsluha bola výborná.",
+   "hr": "Usluga je bila odlična.",
+   "emoji": "👏"
+  },
+  {
+   "id": "m05-055",
+   "day": 28,
+   "situation": "arrival",
+   "sk": "Radi by sme rezervovali stôl.",
+   "hr": "Htjeli bismo rezervirati stol.",
+   "emoji": "📞"
+  },
+  {
+   "id": "m05-056",
+   "day": 28,
+   "situation": "arrival",
+   "sk": "Na zajtra o siedmej.",
+   "hr": "Za sutra u sedam.",
+   "emoji": "🕖"
+  },
+  {
+   "id": "m05-057",
+   "day": 29,
+   "situation": "food_drink",
+   "sk": "Na zdravie a na priateľstvo!",
+   "hr": "Živjeli i za prijateljstvo!",
+   "emoji": "🥂"
+  },
+  {
+   "id": "m05-058",
+   "day": 29,
+   "situation": "food_drink",
+   "sk": "Krásny večer pri večeri.",
+   "hr": "Lijepa večer uz večeru.",
+   "emoji": "🕯️"
+  },
+  {
+   "id": "m05-059",
+   "day": 30,
+   "situation": "bill",
+   "sk": "Ďakujeme za všetko!",
+   "hr": "Hvala na svemu!",
+   "emoji": "🙏"
+  },
+  {
+   "id": "m05-060",
+   "day": 30,
+   "situation": "bill",
+   "sk": "Určite sa vrátime.",
+   "hr": "Sigurno ćemo se vratiti.",
+   "emoji": "😊"
+  }
+ ],
+ "words": [
+  {
+   "id": "m05-w01",
+   "day": 1,
+   "slot": 1,
+   "hr": "restoran",
+   "sk": "reštaurácia",
+   "emoji": "🍽️",
+   "accept": []
+  },
+  {
+   "id": "m05-w02",
+   "day": 1,
+   "slot": 2,
+   "hr": "konoba",
+   "sk": "tradičná krčma",
+   "emoji": "🍷",
+   "accept": []
+  },
+  {
+   "id": "m05-w03",
+   "day": 2,
+   "slot": 1,
+   "hr": "konobar",
+   "sk": "čašník",
+   "emoji": "🧑‍🍳",
+   "accept": []
+  },
+  {
+   "id": "m05-w04",
+   "day": 2,
+   "slot": 2,
+   "hr": "kuhar",
+   "sk": "kuchár",
+   "emoji": "👨‍🍳",
+   "accept": []
+  },
+  {
+   "id": "m05-w05",
+   "day": 3,
+   "slot": 1,
+   "hr": "jelovnik",
+   "sk": "jedálny lístok",
+   "emoji": "📖",
+   "accept": [
+    "meni"
+   ]
+  },
+  {
+   "id": "m05-w06",
+   "day": 3,
+   "slot": 2,
+   "hr": "rezervacija",
+   "sk": "rezervácia",
+   "emoji": "📅",
+   "accept": []
+  },
+  {
+   "id": "m05-w07",
+   "day": 4,
+   "slot": 1,
+   "hr": "doručak",
+   "sk": "raňajky",
+   "emoji": "🥐",
+   "accept": []
+  },
+  {
+   "id": "m05-w08",
+   "day": 4,
+   "slot": 2,
+   "hr": "ručak",
+   "sk": "obed",
+   "emoji": "🍲",
+   "accept": []
+  },
+  {
+   "id": "m05-w09",
+   "day": 5,
+   "slot": 1,
+   "hr": "večera",
+   "sk": "večera",
+   "emoji": "🍽️",
+   "accept": []
+  },
+  {
+   "id": "m05-w10",
+   "day": 5,
+   "slot": 2,
+   "hr": "marenda",
+   "sk": "denné menu",
+   "emoji": "🥘",
+   "accept": [
+    "gablec"
+   ]
+  },
+  {
+   "id": "m05-w11",
+   "day": 6,
+   "slot": 1,
+   "hr": "predjelo",
+   "sk": "predjedlo",
+   "emoji": "🥗",
+   "accept": []
+  },
+  {
+   "id": "m05-w12",
+   "day": 6,
+   "slot": 2,
+   "hr": "desert",
+   "sk": "dezert",
+   "emoji": "🍰",
+   "accept": [
+    "slastica"
+   ]
+  },
+  {
+   "id": "m05-w13",
+   "day": 7,
+   "slot": 1,
+   "hr": "prilog",
+   "sk": "príloha",
+   "emoji": "🥔",
+   "accept": []
+  },
+  {
+   "id": "m05-w14",
+   "day": 7,
+   "slot": 2,
+   "hr": "umak",
+   "sk": "omáčka",
+   "emoji": "🥣",
+   "accept": []
+  },
+  {
+   "id": "m05-w15",
+   "day": 8,
+   "slot": 1,
+   "hr": "blitva",
+   "sk": "mangold",
+   "emoji": "🥬",
+   "accept": []
+  },
+  {
+   "id": "m05-w16",
+   "day": 8,
+   "slot": 2,
+   "hr": "rižoto",
+   "sk": "rizoto",
+   "emoji": "🍚",
+   "accept": []
+  },
+  {
+   "id": "m05-w17",
+   "day": 9,
+   "slot": 1,
+   "hr": "roštilj",
+   "sk": "gril",
+   "emoji": "🔥",
+   "accept": [
+    "žar"
+   ]
+  },
+  {
+   "id": "m05-w18",
+   "day": 9,
+   "slot": 2,
+   "hr": "peka",
+   "sk": "pečenie pod poklopom",
+   "emoji": "🥘",
+   "accept": []
+  },
+  {
+   "id": "m05-w19",
+   "day": 10,
+   "slot": 1,
+   "hr": "palačinka",
+   "sk": "palacinka",
+   "emoji": "🥞",
+   "accept": []
+  },
+  {
+   "id": "m05-w20",
+   "day": 10,
+   "slot": 2,
+   "hr": "torta",
+   "sk": "torta",
+   "emoji": "🎂",
+   "accept": []
+  },
+  {
+   "id": "m05-w21",
+   "day": 11,
+   "slot": 1,
+   "hr": "piće",
+   "sk": "nápoj",
+   "emoji": "🥤",
+   "accept": []
+  },
+  {
+   "id": "m05-w22",
+   "day": 11,
+   "slot": 2,
+   "hr": "rakija",
+   "sk": "pálenka",
+   "emoji": "🥃",
+   "accept": []
+  },
+  {
+   "id": "m05-w23",
+   "day": 12,
+   "slot": 1,
+   "hr": "gemišt",
+   "sk": "vínny strik",
+   "emoji": "🥂",
+   "accept": [
+    "bevanda"
+   ]
+  },
+  {
+   "id": "m05-w24",
+   "day": 12,
+   "slot": 2,
+   "hr": "limunada",
+   "sk": "limonáda",
+   "emoji": "🍋",
+   "accept": []
+  },
+  {
+   "id": "m05-w25",
+   "day": 13,
+   "slot": 1,
+   "hr": "vrč",
+   "sk": "džbán",
+   "emoji": "🫗",
+   "accept": [
+    "bokal"
+   ]
+  },
+  {
+   "id": "m05-w26",
+   "day": 13,
+   "slot": 2,
+   "hr": "salveta",
+   "sk": "servítka",
+   "emoji": "🧻",
+   "accept": [
+    "ubrus"
+   ]
+  },
+  {
+   "id": "m05-w27",
+   "day": 14,
+   "slot": 1,
+   "hr": "stolnjak",
+   "sk": "obrus",
+   "emoji": "🍽️",
+   "accept": []
+  },
+  {
+   "id": "m05-w28",
+   "day": 14,
+   "slot": 2,
+   "hr": "svijeća",
+   "sk": "sviečka",
+   "emoji": "🕯️",
+   "accept": []
+  },
+  {
+   "id": "m05-w29",
+   "day": 15,
+   "slot": 1,
+   "hr": "porcija",
+   "sk": "porcia",
+   "emoji": "🍽️",
+   "accept": []
+  },
+  {
+   "id": "m05-w30",
+   "day": 15,
+   "slot": 2,
+   "hr": "račun",
+   "sk": "účet",
+   "emoji": "🧾",
+   "accept": []
+  },
+  {
+   "id": "m05-w31",
+   "day": 16,
+   "slot": 1,
+   "hr": "napojnica",
+   "sk": "prepitné",
+   "emoji": "🪙",
+   "accept": []
+  },
+  {
+   "id": "m05-w32",
+   "day": 16,
+   "slot": 2,
+   "hr": "okus",
+   "sk": "chuť",
+   "emoji": "😋",
+   "accept": []
+  },
+  {
+   "id": "m05-w33",
+   "day": 17,
+   "slot": 1,
+   "hr": "miris",
+   "sk": "vôňa",
+   "emoji": "👃",
+   "accept": []
+  },
+  {
+   "id": "m05-w34",
+   "day": 17,
+   "slot": 2,
+   "hr": "slatko",
+   "sk": "sladké",
+   "emoji": "🍯",
+   "accept": []
+  },
+  {
+   "id": "m05-w35",
+   "day": 18,
+   "slot": 1,
+   "hr": "slano",
+   "sk": "slané",
+   "emoji": "🧂",
+   "accept": []
+  },
+  {
+   "id": "m05-w36",
+   "day": 18,
+   "slot": 2,
+   "hr": "kiselo",
+   "sk": "kyslé",
+   "emoji": "🍋",
+   "accept": []
+  },
+  {
+   "id": "m05-w37",
+   "day": 19,
+   "slot": 1,
+   "hr": "ljuto",
+   "sk": "pikantné",
+   "emoji": "🌶️",
+   "accept": []
+  },
+  {
+   "id": "m05-w38",
+   "day": 19,
+   "slot": 2,
+   "hr": "svježe",
+   "sk": "čerstvé",
+   "emoji": "🌿",
+   "accept": []
+  },
+  {
+   "id": "m05-w39",
+   "day": 20,
+   "slot": 1,
+   "hr": "ukusno",
+   "sk": "chutné",
+   "emoji": "😋",
+   "accept": []
+  },
+  {
+   "id": "m05-w40",
+   "day": 20,
+   "slot": 2,
+   "hr": "pečeno",
+   "sk": "pečené",
+   "emoji": "🍗",
+   "accept": []
+  },
+  {
+   "id": "m05-w41",
+   "day": 21,
+   "slot": 1,
+   "hr": "kuhano",
+   "sk": "varené",
+   "emoji": "🍲",
+   "accept": []
+  },
+  {
+   "id": "m05-w42",
+   "day": 21,
+   "slot": 2,
+   "hr": "prženo",
+   "sk": "vyprážané",
+   "emoji": "🍤",
+   "accept": []
+  },
+  {
+   "id": "m05-w43",
+   "day": 22,
+   "slot": 1,
+   "hr": "dagnje",
+   "sk": "mušle (slávky)",
+   "emoji": "🐚",
+   "accept": []
+  },
+  {
+   "id": "m05-w44",
+   "day": 22,
+   "slot": 2,
+   "hr": "orada",
+   "sk": "pražma (ryba)",
+   "emoji": "🐟",
+   "accept": []
+  },
+  {
+   "id": "m05-w45",
+   "day": 23,
+   "slot": 1,
+   "hr": "brancin",
+   "sk": "morský vlk",
+   "emoji": "🐟",
+   "accept": []
+  },
+  {
+   "id": "m05-w46",
+   "day": 23,
+   "slot": 2,
+   "hr": "ćevapi",
+   "sk": "čevabčiči",
+   "emoji": "🍖",
+   "accept": []
+  },
+  {
+   "id": "m05-w47",
+   "day": 24,
+   "slot": 1,
+   "hr": "ajvar",
+   "sk": "ajvar",
+   "emoji": "🫑",
+   "accept": []
+  },
+  {
+   "id": "m05-w48",
+   "day": 24,
+   "slot": 2,
+   "hr": "špek",
+   "sk": "slanina",
+   "emoji": "🥓",
+   "accept": [
+    "panceta"
+   ]
+  },
+  {
+   "id": "m05-w49",
+   "day": 25,
+   "slot": 1,
+   "hr": "kafić",
+   "sk": "kaviareň",
+   "emoji": "☕",
+   "accept": []
+  },
+  {
+   "id": "m05-w50",
+   "day": 25,
+   "slot": 2,
+   "hr": "slastičarnica",
+   "sk": "cukráreň",
+   "emoji": "🧁",
+   "accept": []
+  },
+  {
+   "id": "m05-w51",
+   "day": 26,
+   "slot": 1,
+   "hr": "šank",
+   "sk": "barový pult",
+   "emoji": "🍸",
+   "accept": []
+  },
+  {
+   "id": "m05-w52",
+   "day": 26,
+   "slot": 2,
+   "hr": "pladanj",
+   "sk": "tácka",
+   "emoji": "🍽️",
+   "accept": []
+  },
+  {
+   "id": "m05-w53",
+   "day": 27,
+   "slot": 1,
+   "hr": "čep",
+   "sk": "zátka",
+   "emoji": "🍾",
+   "accept": []
+  },
+  {
+   "id": "m05-w54",
+   "day": 27,
+   "slot": 2,
+   "hr": "otvarač",
+   "sk": "otvárač",
+   "emoji": "🍾",
+   "accept": []
+  },
+  {
+   "id": "m05-w55",
+   "day": 28,
+   "slot": 1,
+   "hr": "začin",
+   "sk": "korenie",
+   "emoji": "🌿",
+   "accept": []
+  },
+  {
+   "id": "m05-w56",
+   "day": 28,
+   "slot": 2,
+   "hr": "cimet",
+   "sk": "škorica",
+   "emoji": "🪵",
+   "accept": []
+  },
+  {
+   "id": "m05-w57",
+   "day": 29,
+   "slot": 1,
+   "hr": "vanilija",
+   "sk": "vanilka",
+   "emoji": "🍦",
+   "accept": []
+  },
+  {
+   "id": "m05-w58",
+   "day": 29,
+   "slot": 2,
+   "hr": "glad",
+   "sk": "hlad",
+   "emoji": "🍽️",
+   "accept": []
+  },
+  {
+   "id": "m05-w59",
+   "day": 30,
+   "slot": 1,
+   "hr": "žeđ",
+   "sk": "smäd",
+   "emoji": "💧",
+   "accept": []
+  },
+  {
+   "id": "m05-w60",
+   "day": 30,
+   "slot": 2,
+   "hr": "usluga",
+   "sk": "obsluha",
+   "emoji": "🤝",
+   "accept": []
+  }
+ ]
+}

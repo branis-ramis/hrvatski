@@ -1,0 +1,1087 @@
+{
+ "month": 10,
+ "theme": {
+  "sk": "Rodina a návštevy",
+  "hr": "Obitelj i posjeti",
+  "en": "Family and visits"
+ },
+ "situations": {
+  "family": {
+   "sk": "Rodina",
+   "hr": "Obitelj",
+   "color": "#FBE8C8"
+  },
+  "visits": {
+   "sk": "Návštevy",
+   "hr": "Posjeti",
+   "color": "#E1EFD9"
+  },
+  "hospitality": {
+   "sk": "Pohostinnosť",
+   "hr": "Gostoprimstvo",
+   "color": "#EFE0D3"
+  }
+ },
+ "phrases": [
+  {
+   "id": "m10-001",
+   "day": 1,
+   "situation": "family",
+   "sk": "Toto je môj manžel.",
+   "hr": "Ovo je moj suprug.",
+   "emoji": "👨",
+   "accept": [
+    "Ovo je moj muž."
+   ]
+  },
+  {
+   "id": "m10-002",
+   "day": 1,
+   "situation": "family",
+   "sk": "Toto je moja manželka.",
+   "hr": "Ovo je moja supruga.",
+   "emoji": "👩",
+   "accept": [
+    "Ovo je moja žena."
+   ]
+  },
+  {
+   "id": "m10-003",
+   "day": 2,
+   "situation": "family",
+   "sk": "Toto je náš syn.",
+   "hr": "Ovo je naš sin.",
+   "emoji": "🧑"
+  },
+  {
+   "id": "m10-004",
+   "day": 2,
+   "situation": "family",
+   "sk": "Toto je naša dcéra.",
+   "hr": "Ovo je naša kći.",
+   "emoji": "👩",
+   "accept": [
+    "Ovo je naša kćer."
+   ]
+  },
+  {
+   "id": "m10-005",
+   "day": 3,
+   "situation": "family",
+   "sk": "Máme dve vnúčatá.",
+   "hr": "Imamo dvoje unučadi.",
+   "emoji": "👧",
+   "accept": [
+    "Imamo dvoje unuka."
+   ]
+  },
+  {
+   "id": "m10-006",
+   "day": 3,
+   "situation": "family",
+   "sk": "Pozrite si naše fotky.",
+   "hr": "Pogledajte naše slike.",
+   "emoji": "📸"
+  },
+  {
+   "id": "m10-007",
+   "day": 4,
+   "situation": "visits",
+   "sk": "Príďte k nám na návštevu.",
+   "hr": "Dođite nam u posjet.",
+   "emoji": "🏡",
+   "accept": [
+    "Dođite k nama."
+   ]
+  },
+  {
+   "id": "m10-008",
+   "day": 4,
+   "situation": "visits",
+   "sk": "Vitajte u nás!",
+   "hr": "Dobro došli k nama!",
+   "emoji": "🤗",
+   "accept": [
+    "Dobro došli!"
+   ]
+  },
+  {
+   "id": "m10-009",
+   "day": 5,
+   "situation": "hospitality",
+   "sk": "Čím vás môžem ponúknuť?",
+   "hr": "Čime vas mogu ponuditi?",
+   "emoji": "☕"
+  },
+  {
+   "id": "m10-010",
+   "day": 5,
+   "situation": "hospitality",
+   "sk": "Dáte si kávu alebo čaj?",
+   "hr": "Želite li kavu ili čaj?",
+   "emoji": "🍵"
+  },
+  {
+   "id": "m10-011",
+   "day": 6,
+   "situation": "visits",
+   "sk": "Priniesli sme maličkosť.",
+   "hr": "Donijeli smo sitnicu.",
+   "emoji": "🎁"
+  },
+  {
+   "id": "m10-012",
+   "day": 6,
+   "situation": "visits",
+   "sk": "Ďakujem, to nebolo treba!",
+   "hr": "Hvala, niste trebali!",
+   "emoji": "😊"
+  },
+  {
+   "id": "m10-013",
+   "day": 7,
+   "situation": "family",
+   "sk": "Ako sa majú vaše deti?",
+   "hr": "Kako su vaša djeca?",
+   "emoji": "👨‍👩‍👧"
+  },
+  {
+   "id": "m10-014",
+   "day": 7,
+   "situation": "family",
+   "sk": "Deti prídu v lete.",
+   "hr": "Djeca dolaze na ljeto.",
+   "emoji": "☀️"
+  },
+  {
+   "id": "m10-015",
+   "day": 8,
+   "situation": "hospitality",
+   "sk": "Zostaňte ešte chvíľku.",
+   "hr": "Ostanite još malo.",
+   "emoji": "⏳"
+  },
+  {
+   "id": "m10-016",
+   "day": 8,
+   "situation": "hospitality",
+   "sk": "Zostaňte na večeru.",
+   "hr": "Ostanite na večeri.",
+   "emoji": "🍽️"
+  },
+  {
+   "id": "m10-017",
+   "day": 9,
+   "situation": "visits",
+   "sk": "Radi vás opäť vidíme.",
+   "hr": "Lijepo vas je opet vidjeti.",
+   "emoji": "🥰",
+   "accept": [
+    "Drago nam je što vas vidimo."
+   ]
+  },
+  {
+   "id": "m10-018",
+   "day": 9,
+   "situation": "visits",
+   "sk": "Ďakujeme za pozvanie.",
+   "hr": "Hvala na pozivu.",
+   "emoji": "🙏"
+  },
+  {
+   "id": "m10-019",
+   "day": 10,
+   "situation": "family",
+   "sk": "Náš syn býva v zahraničí.",
+   "hr": "Naš sin živi u inozemstvu.",
+   "emoji": "🌍"
+  },
+  {
+   "id": "m10-020",
+   "day": 10,
+   "situation": "family",
+   "sk": "Často si telefonujeme.",
+   "hr": "Često se čujemo telefonom.",
+   "emoji": "📞"
+  },
+  {
+   "id": "m10-021",
+   "day": 11,
+   "situation": "hospitality",
+   "sk": "Nech sa páči, vezmite si.",
+   "hr": "Izvolite, poslužite se.",
+   "emoji": "🍰"
+  },
+  {
+   "id": "m10-022",
+   "day": 11,
+   "situation": "hospitality",
+   "sk": "Koláč je domáci.",
+   "hr": "Kolač je domaći.",
+   "emoji": "🥧"
+  },
+  {
+   "id": "m10-023",
+   "day": 12,
+   "situation": "visits",
+   "sk": "Kedy prídete znova?",
+   "hr": "Kada opet dolazite?",
+   "emoji": "📅"
+  },
+  {
+   "id": "m10-024",
+   "day": 12,
+   "situation": "visits",
+   "sk": "Vždy ste u nás vítaní.",
+   "hr": "Uvijek ste dobrodošli.",
+   "emoji": "💛"
+  },
+  {
+   "id": "m10-025",
+   "day": 13,
+   "situation": "family",
+   "sk": "Koľko rokov má váš vnuk?",
+   "hr": "Koliko godina ima vaš unuk?",
+   "emoji": "👦"
+  },
+  {
+   "id": "m10-026",
+   "day": 13,
+   "situation": "family",
+   "sk": "Vnučka už chodí do školy.",
+   "hr": "Unuka već ide u školu.",
+   "emoji": "🎒"
+  },
+  {
+   "id": "m10-027",
+   "day": 14,
+   "situation": "hospitality",
+   "sk": "Dáte si pohár vína?",
+   "hr": "Želite li čašu vina?",
+   "emoji": "🍷"
+  },
+  {
+   "id": "m10-028",
+   "day": 14,
+   "situation": "hospitality",
+   "sk": "Nalievam čerstvú kávu.",
+   "hr": "Točim svježu kavu.",
+   "emoji": "☕"
+  },
+  {
+   "id": "m10-029",
+   "day": 15,
+   "situation": "visits",
+   "sk": "Zavoláme vám pred príchodom.",
+   "hr": "Nazvat ćemo prije dolaska.",
+   "emoji": "📱"
+  },
+  {
+   "id": "m10-030",
+   "day": 15,
+   "situation": "visits",
+   "sk": "Napíšte nám správu.",
+   "hr": "Pošaljite nam poruku.",
+   "emoji": "💬"
+  },
+  {
+   "id": "m10-031",
+   "day": 16,
+   "situation": "family",
+   "sk": "Mám brata a sestru.",
+   "hr": "Imam brata i sestru.",
+   "emoji": "👫"
+  },
+  {
+   "id": "m10-032",
+   "day": 16,
+   "situation": "family",
+   "sk": "Celá rodina sa stretne.",
+   "hr": "Cijela obitelj se okuplja.",
+   "emoji": "👪"
+  },
+  {
+   "id": "m10-033",
+   "day": 17,
+   "situation": "hospitality",
+   "sk": "Ďakujeme za pohostenie.",
+   "hr": "Hvala na gostoprimstvu.",
+   "emoji": "🙏"
+  },
+  {
+   "id": "m10-034",
+   "day": 17,
+   "situation": "hospitality",
+   "sk": "Cítili sme sa úžasne.",
+   "hr": "Osjećali smo se divno.",
+   "emoji": "✨"
+  },
+  {
+   "id": "m10-035",
+   "day": 18,
+   "situation": "visits",
+   "sk": "Máte veľmi útulný byt.",
+   "hr": "Imate jako ugodan stan.",
+   "emoji": "🏠"
+  },
+  {
+   "id": "m10-036",
+   "day": 18,
+   "situation": "visits",
+   "sk": "Kde si môžem odložiť bundu?",
+   "hr": "Gdje mogu ostaviti jaknu?",
+   "emoji": "🧥"
+  },
+  {
+   "id": "m10-037",
+   "day": 19,
+   "situation": "family",
+   "sk": "Sme spolu už štyridsať rokov.",
+   "hr": "Zajedno smo četrdeset godina.",
+   "emoji": "💍"
+  },
+  {
+   "id": "m10-038",
+   "day": 19,
+   "situation": "family",
+   "sk": "Rodina je najdôležitejšia.",
+   "hr": "Obitelj je najvažnija.",
+   "emoji": "❤️"
+  },
+  {
+   "id": "m10-039",
+   "day": 20,
+   "situation": "hospitality",
+   "sk": "Ešte kúsok koláča?",
+   "hr": "Još komad kolača?",
+   "emoji": "🍰"
+  },
+  {
+   "id": "m10-040",
+   "day": 20,
+   "situation": "hospitality",
+   "sk": "Ďakujem, už som najedený.",
+   "hr": "Hvala, već sam sit.",
+   "emoji": "😋",
+   "accept": [
+    "Hvala, već sam sita."
+   ]
+  },
+  {
+   "id": "m10-041",
+   "day": 21,
+   "situation": "visits",
+   "sk": "Príďte v nedeľu na obed.",
+   "hr": "Dođite u nedjelju na ručak.",
+   "emoji": "🍲"
+  },
+  {
+   "id": "m10-042",
+   "day": 21,
+   "situation": "visits",
+   "sk": "Radi prídeme!",
+   "hr": "Rado ćemo doći!",
+   "emoji": "😊"
+  },
+  {
+   "id": "m10-043",
+   "day": 22,
+   "situation": "family",
+   "sk": "Máte aj domácich miláčikov?",
+   "hr": "Imate li kućne ljubimce?",
+   "emoji": "🐕"
+  },
+  {
+   "id": "m10-044",
+   "day": 22,
+   "situation": "family",
+   "sk": "Váš pes je veľmi milý.",
+   "hr": "Vaš pas je jako drag.",
+   "emoji": "🐶"
+  },
+  {
+   "id": "m10-045",
+   "day": 23,
+   "situation": "hospitality",
+   "sk": "Uvarila som tradičné jedlo.",
+   "hr": "Skuhala sam tradicionalno jelo.",
+   "emoji": "🥘"
+  },
+  {
+   "id": "m10-046",
+   "day": 23,
+   "situation": "hospitality",
+   "sk": "Dáte mi prosím recept?",
+   "hr": "Možete li mi dati recept?",
+   "emoji": "📖"
+  },
+  {
+   "id": "m10-047",
+   "day": 24,
+   "situation": "visits",
+   "sk": "Už musíme ísť domov.",
+   "hr": "Moramo ići kući.",
+   "emoji": "🚶"
+  },
+  {
+   "id": "m10-048",
+   "day": 24,
+   "situation": "visits",
+   "sk": "Šťastnú cestu domov!",
+   "hr": "Sretan put kući!",
+   "emoji": "🚗"
+  },
+  {
+   "id": "m10-049",
+   "day": 25,
+   "situation": "family",
+   "sk": "Moji rodičia pochádzali zo Slovenska.",
+   "hr": "Moji roditelji su iz Slovačke.",
+   "emoji": "🇸🇰"
+  },
+  {
+   "id": "m10-050",
+   "day": 25,
+   "situation": "family",
+   "sk": "Sme na nich hrdí.",
+   "hr": "Ponosni smo na njih.",
+   "emoji": "🌟"
+  },
+  {
+   "id": "m10-051",
+   "day": 26,
+   "situation": "visits",
+   "sk": "Zavolajte, keď dôjdete domov.",
+   "hr": "Javite se kad stignete.",
+   "emoji": "📱"
+  },
+  {
+   "id": "m10-052",
+   "day": 26,
+   "situation": "visits",
+   "sk": "Zostaňme v kontakte.",
+   "hr": "Ostanimo u kontaktu.",
+   "emoji": "🤝"
+  },
+  {
+   "id": "m10-053",
+   "day": 27,
+   "situation": "hospitality",
+   "sk": "Urobím vám kávu so sebou.",
+   "hr": "Napravit ću kavu za van.",
+   "emoji": "☕"
+  },
+  {
+   "id": "m10-054",
+   "day": 27,
+   "situation": "hospitality",
+   "sk": "Vezmite si domov koláče.",
+   "hr": "Ponesite kolače kući.",
+   "emoji": "📦"
+  },
+  {
+   "id": "m10-055",
+   "day": 28,
+   "situation": "family",
+   "sk": "Toto sú naši dobrí priatelia.",
+   "hr": "Ovo su naši dobri prijatelji.",
+   "emoji": "🧑‍🤝‍🧑"
+  },
+  {
+   "id": "m10-056",
+   "day": 28,
+   "situation": "family",
+   "sk": "Poznáme sa veľa rokov.",
+   "hr": "Poznajemo se mnogo godina.",
+   "emoji": "🤝"
+  },
+  {
+   "id": "m10-057",
+   "day": 29,
+   "situation": "visits",
+   "sk": "Ďakujem, že ste prišli.",
+   "hr": "Hvala što ste došli.",
+   "emoji": "🤗"
+  },
+  {
+   "id": "m10-058",
+   "day": 29,
+   "situation": "visits",
+   "sk": "Bolo to veľmi príjemné popoludnie.",
+   "hr": "Bilo je lijepo poslijepodne.",
+   "emoji": "☀️"
+  },
+  {
+   "id": "m10-059",
+   "day": 30,
+   "situation": "family",
+   "sk": "Objímam vás všetkých.",
+   "hr": "Grlim vas sve.",
+   "emoji": "🫂"
+  },
+  {
+   "id": "m10-060",
+   "day": 30,
+   "situation": "family",
+   "sk": "Čoskoro sa opäť stretneme.",
+   "hr": "Uskoro se opet vidimo.",
+   "emoji": "👋"
+  }
+ ],
+ "words": [
+  {
+   "id": "m10-w01",
+   "day": 1,
+   "slot": 1,
+   "hr": "suprug",
+   "sk": "manžel",
+   "emoji": "👨",
+   "accept": [
+    "muž"
+   ]
+  },
+  {
+   "id": "m10-w02",
+   "day": 1,
+   "slot": 2,
+   "hr": "supruga",
+   "sk": "manželka",
+   "emoji": "👩",
+   "accept": [
+    "žena"
+   ]
+  },
+  {
+   "id": "m10-w03",
+   "day": 2,
+   "slot": 1,
+   "hr": "majka",
+   "sk": "matka",
+   "emoji": "👩",
+   "accept": [
+    "mama"
+   ]
+  },
+  {
+   "id": "m10-w04",
+   "day": 2,
+   "slot": 2,
+   "hr": "otac",
+   "sk": "otec",
+   "emoji": "👨",
+   "accept": [
+    "tata"
+   ]
+  },
+  {
+   "id": "m10-w05",
+   "day": 3,
+   "slot": 1,
+   "hr": "sin",
+   "sk": "syn",
+   "emoji": "🧑",
+   "accept": []
+  },
+  {
+   "id": "m10-w06",
+   "day": 3,
+   "slot": 2,
+   "hr": "kći",
+   "sk": "dcéra",
+   "emoji": "👩",
+   "accept": [
+    "kćer"
+   ]
+  },
+  {
+   "id": "m10-w07",
+   "day": 4,
+   "slot": 1,
+   "hr": "dijete",
+   "sk": "dieťa",
+   "emoji": "🧒",
+   "accept": []
+  },
+  {
+   "id": "m10-w08",
+   "day": 4,
+   "slot": 2,
+   "hr": "djeca",
+   "sk": "deti",
+   "emoji": "👨‍👩‍👧‍👦",
+   "accept": []
+  },
+  {
+   "id": "m10-w09",
+   "day": 5,
+   "slot": 1,
+   "hr": "brat",
+   "sk": "brat",
+   "emoji": "👦",
+   "accept": []
+  },
+  {
+   "id": "m10-w10",
+   "day": 5,
+   "slot": 2,
+   "hr": "sestra",
+   "sk": "sestra",
+   "emoji": "👧",
+   "accept": []
+  },
+  {
+   "id": "m10-w11",
+   "day": 6,
+   "slot": 1,
+   "hr": "baka",
+   "sk": "stará mama",
+   "emoji": "👵",
+   "accept": []
+  },
+  {
+   "id": "m10-w12",
+   "day": 6,
+   "slot": 2,
+   "hr": "djed",
+   "sk": "starý otec",
+   "emoji": "👴",
+   "accept": []
+  },
+  {
+   "id": "m10-w13",
+   "day": 7,
+   "slot": 1,
+   "hr": "unuk",
+   "sk": "vnuk",
+   "emoji": "👦",
+   "accept": []
+  },
+  {
+   "id": "m10-w14",
+   "day": 7,
+   "slot": 2,
+   "hr": "unuka",
+   "sk": "vnučka",
+   "emoji": "👧",
+   "accept": []
+  },
+  {
+   "id": "m10-w15",
+   "day": 8,
+   "slot": 1,
+   "hr": "roditelji",
+   "sk": "rodičia",
+   "emoji": "👫",
+   "accept": []
+  },
+  {
+   "id": "m10-w16",
+   "day": 8,
+   "slot": 2,
+   "hr": "rodbina",
+   "sk": "príbuzní",
+   "emoji": "👪",
+   "accept": []
+  },
+  {
+   "id": "m10-w17",
+   "day": 9,
+   "slot": 1,
+   "hr": "tetka",
+   "sk": "teta",
+   "emoji": "👩",
+   "accept": [
+    "teta"
+   ]
+  },
+  {
+   "id": "m10-w18",
+   "day": 9,
+   "slot": 2,
+   "hr": "stric",
+   "sk": "strýko",
+   "emoji": "👨",
+   "accept": [
+    "ujak"
+   ]
+  },
+  {
+   "id": "m10-w19",
+   "day": 10,
+   "slot": 1,
+   "hr": "nećak",
+   "sk": "synovec",
+   "emoji": "👦",
+   "accept": []
+  },
+  {
+   "id": "m10-w20",
+   "day": 10,
+   "slot": 2,
+   "hr": "nećakinja",
+   "sk": "neter",
+   "emoji": "👧",
+   "accept": []
+  },
+  {
+   "id": "m10-w21",
+   "day": 11,
+   "slot": 1,
+   "hr": "zet",
+   "sk": "zať",
+   "emoji": "👨",
+   "accept": []
+  },
+  {
+   "id": "m10-w22",
+   "day": 11,
+   "slot": 2,
+   "hr": "snaha",
+   "sk": "nevesta (synova žena)",
+   "emoji": "👩",
+   "accept": []
+  },
+  {
+   "id": "m10-w23",
+   "day": 12,
+   "slot": 1,
+   "hr": "prijateljica",
+   "sk": "priateľka",
+   "emoji": "👩",
+   "accept": []
+  },
+  {
+   "id": "m10-w24",
+   "day": 12,
+   "slot": 2,
+   "hr": "kum",
+   "sk": "krstný otec / svedok",
+   "emoji": "👨",
+   "accept": []
+  },
+  {
+   "id": "m10-w25",
+   "day": 13,
+   "slot": 1,
+   "hr": "kuma",
+   "sk": "krstná mama / svedkyňa",
+   "emoji": "👩",
+   "accept": []
+  },
+  {
+   "id": "m10-w26",
+   "day": 13,
+   "slot": 2,
+   "hr": "beba",
+   "sk": "bábätko",
+   "emoji": "👶",
+   "accept": []
+  },
+  {
+   "id": "m10-w27",
+   "day": 14,
+   "slot": 1,
+   "hr": "posjet",
+   "sk": "návšteva",
+   "emoji": "🏡",
+   "accept": []
+  },
+  {
+   "id": "m10-w28",
+   "day": 14,
+   "slot": 2,
+   "hr": "poziv",
+   "sk": "pozvanie / hovor",
+   "emoji": "📞",
+   "accept": []
+  },
+  {
+   "id": "m10-w29",
+   "day": 15,
+   "slot": 1,
+   "hr": "poruka",
+   "sk": "správa",
+   "emoji": "💬",
+   "accept": []
+  },
+  {
+   "id": "m10-w30",
+   "day": 15,
+   "slot": 2,
+   "hr": "fotografija",
+   "sk": "fotografia",
+   "emoji": "📸",
+   "accept": []
+  },
+  {
+   "id": "m10-w31",
+   "day": 16,
+   "slot": 1,
+   "hr": "album",
+   "sk": "album",
+   "emoji": "📖",
+   "accept": []
+  },
+  {
+   "id": "m10-w32",
+   "day": 16,
+   "slot": 2,
+   "hr": "okvir",
+   "sk": "rámik",
+   "emoji": "🖼️",
+   "accept": []
+  },
+  {
+   "id": "m10-w33",
+   "day": 17,
+   "slot": 1,
+   "hr": "zagrljaj",
+   "sk": "objatie",
+   "emoji": "🫂",
+   "accept": []
+  },
+  {
+   "id": "m10-w34",
+   "day": 17,
+   "slot": 2,
+   "hr": "poljubac",
+   "sk": "bozk",
+   "emoji": "😘",
+   "accept": []
+  },
+  {
+   "id": "m10-w35",
+   "day": 18,
+   "slot": 1,
+   "hr": "domaćin",
+   "sk": "hostiteľ",
+   "emoji": "🤝",
+   "accept": []
+  },
+  {
+   "id": "m10-w36",
+   "day": 18,
+   "slot": 2,
+   "hr": "domaćica",
+   "sk": "hostiteľka",
+   "emoji": "🤝",
+   "accept": []
+  },
+  {
+   "id": "m10-w37",
+   "day": 19,
+   "slot": 1,
+   "hr": "papuče",
+   "sk": "papuče",
+   "emoji": "🩴",
+   "accept": []
+  },
+  {
+   "id": "m10-w38",
+   "day": 19,
+   "slot": 2,
+   "hr": "druženje",
+   "sk": "stretnutie / posedenie",
+   "emoji": "🥂",
+   "accept": []
+  },
+  {
+   "id": "m10-w39",
+   "day": 20,
+   "slot": 1,
+   "hr": "škola",
+   "sk": "škola",
+   "emoji": "🏫",
+   "accept": []
+  },
+  {
+   "id": "m10-w40",
+   "day": 20,
+   "slot": 2,
+   "hr": "posao",
+   "sk": "práca",
+   "emoji": "💼",
+   "accept": []
+  },
+  {
+   "id": "m10-w41",
+   "day": 21,
+   "slot": 1,
+   "hr": "čovjek",
+   "sk": "človek",
+   "emoji": "🧑",
+   "accept": []
+  },
+  {
+   "id": "m10-w42",
+   "day": 21,
+   "slot": 2,
+   "hr": "ljudi",
+   "sk": "ľudia",
+   "emoji": "👥",
+   "accept": []
+  },
+  {
+   "id": "m10-w43",
+   "day": 22,
+   "slot": 1,
+   "hr": "muškarac",
+   "sk": "muž",
+   "emoji": "👨",
+   "accept": []
+  },
+  {
+   "id": "m10-w44",
+   "day": 22,
+   "slot": 2,
+   "hr": "djevojka",
+   "sk": "dievča",
+   "emoji": "👩",
+   "accept": []
+  },
+  {
+   "id": "m10-w45",
+   "day": 23,
+   "slot": 1,
+   "hr": "mladić",
+   "sk": "mladík",
+   "emoji": "🧑",
+   "accept": []
+  },
+  {
+   "id": "m10-w46",
+   "day": 23,
+   "slot": 2,
+   "hr": "nadimak",
+   "sk": "prezývka",
+   "emoji": "🏷️",
+   "accept": []
+  },
+  {
+   "id": "m10-w47",
+   "day": 24,
+   "slot": 1,
+   "hr": "ljubimac",
+   "sk": "domáci miláčik",
+   "emoji": "🐶",
+   "accept": []
+  },
+  {
+   "id": "m10-w48",
+   "day": 24,
+   "slot": 2,
+   "hr": "igra",
+   "sk": "hra",
+   "emoji": "🎲",
+   "accept": []
+  },
+  {
+   "id": "m10-w49",
+   "day": 25,
+   "slot": 1,
+   "hr": "šala",
+   "sk": "žart",
+   "emoji": "😄",
+   "accept": []
+  },
+  {
+   "id": "m10-w50",
+   "day": 25,
+   "slot": 2,
+   "hr": "smijeh",
+   "sk": "smiech",
+   "emoji": "😂",
+   "accept": []
+  },
+  {
+   "id": "m10-w51",
+   "day": 26,
+   "slot": 1,
+   "hr": "srdačno",
+   "sk": "srdečne",
+   "emoji": "💛",
+   "accept": []
+  },
+  {
+   "id": "m10-w52",
+   "day": 26,
+   "slot": 2,
+   "hr": "drago",
+   "sk": "milé / vzácne",
+   "emoji": "🥰",
+   "accept": []
+  },
+  {
+   "id": "m10-w53",
+   "day": 27,
+   "slot": 1,
+   "hr": "često",
+   "sk": "často",
+   "emoji": "🔁",
+   "accept": []
+  },
+  {
+   "id": "m10-w54",
+   "day": 27,
+   "slot": 2,
+   "hr": "rijetko",
+   "sk": "zriedka",
+   "emoji": "⏳",
+   "accept": []
+  },
+  {
+   "id": "m10-w55",
+   "day": 28,
+   "slot": 1,
+   "hr": "uskoro",
+   "sk": "čoskoro",
+   "emoji": "⏰",
+   "accept": []
+  },
+  {
+   "id": "m10-w56",
+   "day": 28,
+   "slot": 2,
+   "hr": "igračka",
+   "sk": "hračka",
+   "emoji": "🧸",
+   "accept": []
+  },
+  {
+   "id": "m10-w57",
+   "day": 29,
+   "slot": 1,
+   "hr": "ljuljačka",
+   "sk": "hojdačka",
+   "emoji": "🛝",
+   "accept": []
+  },
+  {
+   "id": "m10-w58",
+   "day": 29,
+   "slot": 2,
+   "hr": "kolijevka",
+   "sk": "kolíska",
+   "emoji": "🍼",
+   "accept": []
+  },
+  {
+   "id": "m10-w59",
+   "day": 30,
+   "slot": 1,
+   "hr": "pita",
+   "sk": "závin",
+   "emoji": "🥧",
+   "accept": []
+  },
+  {
+   "id": "m10-w60",
+   "day": 30,
+   "slot": 2,
+   "hr": "tanjurić",
+   "sk": "tanierik",
+   "emoji": "🍽️",
+   "accept": []
+  }
+ ]
+}

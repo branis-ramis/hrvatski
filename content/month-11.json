@@ -1,0 +1,1068 @@
+{
+ "month": 11,
+ "theme": {
+  "sk": "Sviatky a oslavy",
+  "hr": "Blagdani i proslave",
+  "en": "Holidays, traditions and celebrations"
+ },
+ "situations": {
+  "holidays": {
+   "sk": "Vianoce a Veľká noc",
+   "hr": "Božić i Uskrs",
+   "color": "#FBE8C8"
+  },
+  "celebrations": {
+   "sk": "Oslavy a priania",
+   "hr": "Proslave i čestitke",
+   "color": "#FBE3DC"
+  },
+  "traditions": {
+   "sk": "Tradície a nedeľa",
+   "hr": "Tradicija i nedjelja",
+   "color": "#E6E1F3"
+  }
+ },
+ "phrases": [
+  {
+   "id": "m11-001",
+   "day": 1,
+   "situation": "holidays",
+   "sk": "Veselé Vianoce!",
+   "hr": "Sretan Božić!",
+   "emoji": "🎄"
+  },
+  {
+   "id": "m11-002",
+   "day": 1,
+   "situation": "holidays",
+   "sk": "Šťastný nový rok!",
+   "hr": "Sretna nova godina!",
+   "emoji": "🎆"
+  },
+  {
+   "id": "m11-003",
+   "day": 2,
+   "situation": "holidays",
+   "sk": "Veselú Veľkú noc!",
+   "hr": "Sretan Uskrs!",
+   "emoji": "🐣"
+  },
+  {
+   "id": "m11-004",
+   "day": 2,
+   "situation": "celebrations",
+   "sk": "Všetko len to najlepšie!",
+   "hr": "Sve najbolje!",
+   "emoji": "🎉"
+  },
+  {
+   "id": "m11-005",
+   "day": 3,
+   "situation": "celebrations",
+   "sk": "Všetko najlepšie k meninám!",
+   "hr": "Sretan imendan!",
+   "emoji": "💐"
+  },
+  {
+   "id": "m11-006",
+   "day": 3,
+   "situation": "celebrations",
+   "sk": "Srdečne gratulujem!",
+   "hr": "Od srca čestitam!",
+   "emoji": "👏",
+   "accept": [
+    "Čestitam!"
+   ]
+  },
+  {
+   "id": "m11-007",
+   "day": 4,
+   "situation": "celebrations",
+   "sk": "Veľa zdravia a šťastia!",
+   "hr": "Puno zdravlja i sreće!",
+   "emoji": "🍀"
+  },
+  {
+   "id": "m11-008",
+   "day": 4,
+   "situation": "celebrations",
+   "sk": "Na zdravie oslávencovi!",
+   "hr": "Živjeli slavljeniku!",
+   "emoji": "🥂"
+  },
+  {
+   "id": "m11-009",
+   "day": 5,
+   "situation": "traditions",
+   "sk": "Ideme v nedeľu na omšu.",
+   "hr": "Idemo na misu u nedjelju.",
+   "emoji": "⛪"
+  },
+  {
+   "id": "m11-010",
+   "day": 5,
+   "situation": "traditions",
+   "sk": "Kedy začína svätá omša?",
+   "hr": "Kada počinje sveta misa?",
+   "emoji": "🔔"
+  },
+  {
+   "id": "m11-011",
+   "day": 6,
+   "situation": "holidays",
+   "sk": "Šťastné a pokojné sviatky!",
+   "hr": "Sretni i mirni blagdani!",
+   "emoji": "🕯️"
+  },
+  {
+   "id": "m11-012",
+   "day": 6,
+   "situation": "holidays",
+   "sk": "Na Štedrý večer jeme rybu.",
+   "hr": "Na Badnjak jedemo ribu.",
+   "emoji": "🐟"
+  },
+  {
+   "id": "m11-013",
+   "day": 7,
+   "situation": "holidays",
+   "sk": "Ozdobujeme vianočný stromček.",
+   "hr": "Kitimo božićno drvce.",
+   "emoji": "🎄",
+   "accept": [
+    "Kitimo bor."
+   ]
+  },
+  {
+   "id": "m11-014",
+   "day": 7,
+   "situation": "holidays",
+   "sk": "Pečieme vianočné koláčiky.",
+   "hr": "Pečemo božićne kolače.",
+   "emoji": "🍪"
+  },
+  {
+   "id": "m11-015",
+   "day": 8,
+   "situation": "celebrations",
+   "sk": "Všetko najlepšie k výročiu!",
+   "hr": "Sretna godišnjica!",
+   "emoji": "💍"
+  },
+  {
+   "id": "m11-016",
+   "day": 8,
+   "situation": "celebrations",
+   "sk": "Nech sa vám splnia sny.",
+   "hr": "Neka vam se ostvare želje.",
+   "emoji": "🌟"
+  },
+  {
+   "id": "m11-017",
+   "day": 9,
+   "situation": "traditions",
+   "sk": "Krásny kostol v centre.",
+   "hr": "Prekrasna crkva u centru.",
+   "emoji": "⛪"
+  },
+  {
+   "id": "m11-018",
+   "day": 9,
+   "situation": "traditions",
+   "sk": "Zapálime sviečku.",
+   "hr": "Zapalit ćemo svijeću.",
+   "emoji": "🕯️"
+  },
+  {
+   "id": "m11-019",
+   "day": 10,
+   "situation": "holidays",
+   "sk": "Maľujeme veľkonočné vajíčka.",
+   "hr": "Bojimo uskrsna jaja.",
+   "emoji": "🥚",
+   "accept": [
+    "Farbamo pisanice."
+   ]
+  },
+  {
+   "id": "m11-020",
+   "day": 10,
+   "situation": "holidays",
+   "sk": "Na Veľkú noc jeme šunku.",
+   "hr": "Za Uskrs jedemo šunku.",
+   "emoji": "🍖"
+  },
+  {
+   "id": "m11-021",
+   "day": 11,
+   "situation": "celebrations",
+   "sk": "Pozývame vás na oslavu.",
+   "hr": "Pozivamo vas na proslavu.",
+   "emoji": "🎊"
+  },
+  {
+   "id": "m11-022",
+   "day": 11,
+   "situation": "celebrations",
+   "sk": "Prinesiem tortu.",
+   "hr": "Donijet ću tortu.",
+   "emoji": "🎂"
+  },
+  {
+   "id": "m11-023",
+   "day": 12,
+   "situation": "traditions",
+   "sk": "Dnes je mestská slávnosť.",
+   "hr": "Danas je gradska fešta.",
+   "emoji": "🎶"
+  },
+  {
+   "id": "m11-024",
+   "day": 12,
+   "situation": "traditions",
+   "sk": "Na námestí hrá hudba.",
+   "hr": "Na trgu svira glazba.",
+   "emoji": "🎸"
+  },
+  {
+   "id": "m11-025",
+   "day": 13,
+   "situation": "holidays",
+   "sk": "Ideme na polnočnú omšu.",
+   "hr": "Idemo na polnoćku.",
+   "emoji": "🌟"
+  },
+  {
+   "id": "m11-026",
+   "day": 13,
+   "situation": "holidays",
+   "sk": "Mesto krásne svieti.",
+   "hr": "Grad lijepo svijetli.",
+   "emoji": "✨"
+  },
+  {
+   "id": "m11-027",
+   "day": 14,
+   "situation": "celebrations",
+   "sk": "Toto je darček pre vás.",
+   "hr": "Ovo je poklon za vas.",
+   "emoji": "🎁"
+  },
+  {
+   "id": "m11-028",
+   "day": 14,
+   "situation": "celebrations",
+   "sk": "Ďakujem, to ma potešilo!",
+   "hr": "Hvala, baš me razveselilo!",
+   "emoji": "🥰"
+  },
+  {
+   "id": "m11-029",
+   "day": 15,
+   "situation": "traditions",
+   "sk": "Kedy je štátny sviatok?",
+   "hr": "Kada je državni praznik?",
+   "emoji": "🇭🇷"
+  },
+  {
+   "id": "m11-030",
+   "day": 15,
+   "situation": "traditions",
+   "sk": "Sú dnes obchody zatvorené?",
+   "hr": "Jesu li trgovine zatvorene?",
+   "emoji": "🏪"
+  },
+  {
+   "id": "m11-031",
+   "day": 16,
+   "situation": "celebrations",
+   "sk": "Blahoželáme novomanželom!",
+   "hr": "Čestitamo mladencima!",
+   "emoji": "💒"
+  },
+  {
+   "id": "m11-032",
+   "day": 16,
+   "situation": "celebrations",
+   "sk": "Krásna svadba!",
+   "hr": "Prekrasno vjenčanje!",
+   "emoji": "💐"
+  },
+  {
+   "id": "m11-033",
+   "day": 17,
+   "situation": "holidays",
+   "sk": "Požehnanú Veľkú noc!",
+   "hr": "Blagoslovljen Uskrs!",
+   "emoji": "🕊️"
+  },
+  {
+   "id": "m11-034",
+   "day": 17,
+   "situation": "holidays",
+   "sk": "Požehnané Vianoce!",
+   "hr": "Čestit i blagoslovljen Božić!",
+   "emoji": "⭐"
+  },
+  {
+   "id": "m11-035",
+   "day": 18,
+   "situation": "traditions",
+   "sk": "Spievajú dalmatínske klapy.",
+   "hr": "Pjevaju dalmatinske klape.",
+   "emoji": "🎤"
+  },
+  {
+   "id": "m11-036",
+   "day": 18,
+   "situation": "traditions",
+   "sk": "To je krásna tradícia.",
+   "hr": "To je lijepa tradicija.",
+   "emoji": "❤️"
+  },
+  {
+   "id": "m11-037",
+   "day": 19,
+   "situation": "holidays",
+   "sk": "Na Silvestra je ohňostroj.",
+   "hr": "Za Staru godinu je vatromet.",
+   "emoji": "🎆"
+  },
+  {
+   "id": "m11-038",
+   "day": 19,
+   "situation": "holidays",
+   "sk": "Pripime si na nový rok!",
+   "hr": "Nazdravimo novoj godini!",
+   "emoji": "🥂"
+  },
+  {
+   "id": "m11-039",
+   "day": 20,
+   "situation": "celebrations",
+   "sk": "Veľa lásky a radosti!",
+   "hr": "Puno ljubavi i radosti!",
+   "emoji": "💛"
+  },
+  {
+   "id": "m11-040",
+   "day": 20,
+   "situation": "celebrations",
+   "sk": "Nech sa vám darí!",
+   "hr": "Neka vam ide sve od ruke!",
+   "emoji": "🌟",
+   "accept": [
+    "Sretno u svemu!"
+   ]
+  },
+  {
+   "id": "m11-041",
+   "day": 21,
+   "situation": "traditions",
+   "sk": "Ideme na vianočné trhy.",
+   "hr": "Idemo na adventski sajam.",
+   "emoji": "🎄",
+   "accept": [
+    "Idemo na Advent."
+   ]
+  },
+  {
+   "id": "m11-042",
+   "day": 21,
+   "situation": "traditions",
+   "sk": "Dáme si varené víno.",
+   "hr": "Popit ćemo kuhano vino.",
+   "emoji": "🍷"
+  },
+  {
+   "id": "m11-043",
+   "day": 22,
+   "situation": "celebrations",
+   "sk": "Zaspievajme spolu!",
+   "hr": "Zapjevajmo zajedno!",
+   "emoji": "🎶"
+  },
+  {
+   "id": "m11-044",
+   "day": 22,
+   "situation": "celebrations",
+   "sk": "Zatancujme si!",
+   "hr": "Zaplešimo!",
+   "emoji": "💃"
+  },
+  {
+   "id": "m11-045",
+   "day": 23,
+   "situation": "holidays",
+   "sk": "Pečieme veľkonočnú pincu.",
+   "hr": "Pečemo uskrsnu pincu.",
+   "emoji": "🍞"
+  },
+  {
+   "id": "m11-046",
+   "day": 23,
+   "situation": "holidays",
+   "sk": "Ideme posvätiť jedlo.",
+   "hr": "Idemo na blagoslov hrane.",
+   "emoji": "🧺"
+  },
+  {
+   "id": "m11-047",
+   "day": 24,
+   "situation": "traditions",
+   "sk": "Všetko dobré k Dňu matiek!",
+   "hr": "Sretan Majčin dan!",
+   "emoji": "🌷"
+  },
+  {
+   "id": "m11-048",
+   "day": 24,
+   "situation": "traditions",
+   "sk": "Krásny koncert v kostole.",
+   "hr": "Lijep koncert u crkvi.",
+   "emoji": "🎻"
+  },
+  {
+   "id": "m11-049",
+   "day": 25,
+   "situation": "celebrations",
+   "sk": "Ďakujem za blahoželanie!",
+   "hr": "Hvala na čestitkama!",
+   "emoji": "🙏"
+  },
+  {
+   "id": "m11-050",
+   "day": 25,
+   "situation": "celebrations",
+   "sk": "Aj vám všetko dobré!",
+   "hr": "I vama sve najbolje!",
+   "emoji": "😊"
+  },
+  {
+   "id": "m11-051",
+   "day": 26,
+   "situation": "traditions",
+   "sk": "Dnes je nedeľa, oddychujeme.",
+   "hr": "Danas je nedjelja, odmaramo se.",
+   "emoji": "☀️"
+  },
+  {
+   "id": "m11-052",
+   "day": 26,
+   "situation": "traditions",
+   "sk": "Po omši ideme na kávu.",
+   "hr": "Poslije mise idemo na kavu.",
+   "emoji": "☕"
+  },
+  {
+   "id": "m11-053",
+   "day": 27,
+   "situation": "celebrations",
+   "sk": "Krásny sviatočný stôl.",
+   "hr": "Lijep blagdanski stol.",
+   "emoji": "🕯️"
+  },
+  {
+   "id": "m11-054",
+   "day": 27,
+   "situation": "celebrations",
+   "sk": "Bola to nezabudnuteľná oslava.",
+   "hr": "Bila je nezaboravna proslava.",
+   "emoji": "🎉"
+  },
+  {
+   "id": "m11-055",
+   "day": 28,
+   "situation": "holidays",
+   "sk": "Teplé fritule na advente.",
+   "hr": "Tople fritule na Adventu.",
+   "emoji": "🍩"
+  },
+  {
+   "id": "m11-056",
+   "day": 28,
+   "situation": "holidays",
+   "sk": "Vianočná atmosféra je nádherná.",
+   "hr": "Božićni ugođaj je predivan.",
+   "emoji": "🎄"
+  },
+  {
+   "id": "m11-057",
+   "day": 29,
+   "situation": "celebrations",
+   "sk": "Prajeme vám pokoj v duši.",
+   "hr": "Želimo vam mir u duši.",
+   "emoji": "🕊️"
+  },
+  {
+   "id": "m11-058",
+   "day": 29,
+   "situation": "celebrations",
+   "sk": "Nech je budúci rok ešte krajší.",
+   "hr": "Neka iduća godina bude još ljepša.",
+   "emoji": "✨"
+  },
+  {
+   "id": "m11-059",
+   "day": 30,
+   "situation": "traditions",
+   "sk": "Nech vás Boh žehná.",
+   "hr": "Bog vas blagoslovio.",
+   "emoji": "🙏"
+  },
+  {
+   "id": "m11-060",
+   "day": 30,
+   "situation": "traditions",
+   "sk": "Sviatky s rodinou sú poklad.",
+   "hr": "Blagdani s obitelji su blago.",
+   "emoji": "❤️"
+  }
+ ],
+ "words": [
+  {
+   "id": "m11-w01",
+   "day": 1,
+   "slot": 1,
+   "hr": "Božić",
+   "sk": "Vianoce",
+   "emoji": "🎄",
+   "accept": []
+  },
+  {
+   "id": "m11-w02",
+   "day": 1,
+   "slot": 2,
+   "hr": "Uskrs",
+   "sk": "Veľká noc",
+   "emoji": "🐣",
+   "accept": []
+  },
+  {
+   "id": "m11-w03",
+   "day": 2,
+   "slot": 1,
+   "hr": "blagdan",
+   "sk": "sviatok (cirkevný)",
+   "emoji": "🕯️",
+   "accept": []
+  },
+  {
+   "id": "m11-w04",
+   "day": 2,
+   "slot": 2,
+   "hr": "praznik",
+   "sk": "sviatok (štátny)",
+   "emoji": "🇭🇷",
+   "accept": []
+  },
+  {
+   "id": "m11-w05",
+   "day": 3,
+   "slot": 1,
+   "hr": "rođendan",
+   "sk": "narodeniny",
+   "emoji": "🎂",
+   "accept": []
+  },
+  {
+   "id": "m11-w06",
+   "day": 3,
+   "slot": 2,
+   "hr": "imendan",
+   "sk": "meniny",
+   "emoji": "💐",
+   "accept": []
+  },
+  {
+   "id": "m11-w07",
+   "day": 4,
+   "slot": 1,
+   "hr": "godišnjica",
+   "sk": "výročie",
+   "emoji": "💍",
+   "accept": []
+  },
+  {
+   "id": "m11-w08",
+   "day": 4,
+   "slot": 2,
+   "hr": "vjenčanje",
+   "sk": "svadba",
+   "emoji": "💒",
+   "accept": [
+    "svadba"
+   ]
+  },
+  {
+   "id": "m11-w09",
+   "day": 5,
+   "slot": 1,
+   "hr": "proslava",
+   "sk": "oslava",
+   "emoji": "🎉",
+   "accept": []
+  },
+  {
+   "id": "m11-w10",
+   "day": 5,
+   "slot": 2,
+   "hr": "čestitka",
+   "sk": "blahoželanie / pohľadnica",
+   "emoji": "💌",
+   "accept": []
+  },
+  {
+   "id": "m11-w11",
+   "day": 6,
+   "slot": 1,
+   "hr": "želja",
+   "sk": "prianie",
+   "emoji": "🌟",
+   "accept": []
+  },
+  {
+   "id": "m11-w12",
+   "day": 6,
+   "slot": 2,
+   "hr": "zdravica",
+   "sk": "prípitok",
+   "emoji": "🥂",
+   "accept": []
+  },
+  {
+   "id": "m11-w13",
+   "day": 7,
+   "slot": 1,
+   "hr": "crkva",
+   "sk": "kostol",
+   "emoji": "⛪",
+   "accept": []
+  },
+  {
+   "id": "m11-w14",
+   "day": 7,
+   "slot": 2,
+   "hr": "misa",
+   "sk": "omša",
+   "emoji": "🙏",
+   "accept": []
+  },
+  {
+   "id": "m11-w15",
+   "day": 8,
+   "slot": 1,
+   "hr": "molitva",
+   "sk": "modlitba",
+   "emoji": "🙏",
+   "accept": []
+  },
+  {
+   "id": "m11-w16",
+   "day": 8,
+   "slot": 2,
+   "hr": "blagoslov",
+   "sk": "požehnanie",
+   "emoji": "🕊️",
+   "accept": []
+  },
+  {
+   "id": "m11-w17",
+   "day": 9,
+   "slot": 1,
+   "hr": "zvonik",
+   "sk": "zvonica",
+   "emoji": "🔔",
+   "accept": []
+  },
+  {
+   "id": "m11-w18",
+   "day": 9,
+   "slot": 2,
+   "hr": "zbor",
+   "sk": "spevácky zbor",
+   "emoji": "🎶",
+   "accept": []
+  },
+  {
+   "id": "m11-w19",
+   "day": 10,
+   "slot": 1,
+   "hr": "Badnjak",
+   "sk": "Štedrý deň",
+   "emoji": "🌟",
+   "accept": []
+  },
+  {
+   "id": "m11-w20",
+   "day": 10,
+   "slot": 2,
+   "hr": "drvce",
+   "sk": "stromček",
+   "emoji": "🎄",
+   "accept": []
+  },
+  {
+   "id": "m11-w21",
+   "day": 11,
+   "slot": 1,
+   "hr": "ukras",
+   "sk": "ozdoba",
+   "emoji": "✨",
+   "accept": []
+  },
+  {
+   "id": "m11-w22",
+   "day": 11,
+   "slot": 2,
+   "hr": "vijenac",
+   "sk": "veniec",
+   "emoji": "🌿",
+   "accept": []
+  },
+  {
+   "id": "m11-w23",
+   "day": 12,
+   "slot": 1,
+   "hr": "pisanica",
+   "sk": "kraslica",
+   "emoji": "🥚",
+   "accept": []
+  },
+  {
+   "id": "m11-w24",
+   "day": 12,
+   "slot": 2,
+   "hr": "pinca",
+   "sk": "veľkonočný koláč",
+   "emoji": "🍞",
+   "accept": []
+  },
+  {
+   "id": "m11-w25",
+   "day": 13,
+   "slot": 1,
+   "hr": "vatromet",
+   "sk": "ohňostroj",
+   "emoji": "🎆",
+   "accept": []
+  },
+  {
+   "id": "m11-w26",
+   "day": 13,
+   "slot": 2,
+   "hr": "šampanjac",
+   "sk": "šampanské",
+   "emoji": "🍾",
+   "accept": [
+    "pjenušac"
+   ]
+  },
+  {
+   "id": "m11-w27",
+   "day": 14,
+   "slot": 1,
+   "hr": "balon",
+   "sk": "balón",
+   "emoji": "🎈",
+   "accept": []
+  },
+  {
+   "id": "m11-w28",
+   "day": 14,
+   "slot": 2,
+   "hr": "tradicija",
+   "sk": "tradícia",
+   "emoji": "🏛️",
+   "accept": []
+  },
+  {
+   "id": "m11-w29",
+   "day": 15,
+   "slot": 1,
+   "hr": "fešta",
+   "sk": "ľudová slávnosť",
+   "emoji": "🎶",
+   "accept": []
+  },
+  {
+   "id": "m11-w30",
+   "day": 15,
+   "slot": 2,
+   "hr": "sajam",
+   "sk": "jarmok / trhy",
+   "emoji": "🎪",
+   "accept": []
+  },
+  {
+   "id": "m11-w31",
+   "day": 16,
+   "slot": 1,
+   "hr": "koncert",
+   "sk": "koncert",
+   "emoji": "🎻",
+   "accept": []
+  },
+  {
+   "id": "m11-w32",
+   "day": 16,
+   "slot": 2,
+   "hr": "ples",
+   "sk": "tanec",
+   "emoji": "💃",
+   "accept": []
+  },
+  {
+   "id": "m11-w33",
+   "day": 17,
+   "slot": 1,
+   "hr": "gitara",
+   "sk": "gitara",
+   "emoji": "🎸",
+   "accept": []
+  },
+  {
+   "id": "m11-w34",
+   "day": 17,
+   "slot": 2,
+   "hr": "klavir",
+   "sk": "klavír",
+   "emoji": "🎹",
+   "accept": []
+  },
+  {
+   "id": "m11-w35",
+   "day": 18,
+   "slot": 1,
+   "hr": "harmonika",
+   "sk": "harmonika",
+   "emoji": "🪗",
+   "accept": []
+  },
+  {
+   "id": "m11-w36",
+   "day": 18,
+   "slot": 2,
+   "hr": "violina",
+   "sk": "husle",
+   "emoji": "🎻",
+   "accept": []
+  },
+  {
+   "id": "m11-w37",
+   "day": 19,
+   "slot": 1,
+   "hr": "klapa",
+   "sk": "dalmatínsky zbor",
+   "emoji": "🎤",
+   "accept": []
+  },
+  {
+   "id": "m11-w38",
+   "day": 19,
+   "slot": 2,
+   "hr": "fritule",
+   "sk": "šištičky (fritule)",
+   "emoji": "🍩",
+   "accept": []
+  },
+  {
+   "id": "m11-w39",
+   "day": 20,
+   "slot": 1,
+   "hr": "siječanj",
+   "sk": "január",
+   "emoji": "❄️",
+   "accept": []
+  },
+  {
+   "id": "m11-w40",
+   "day": 20,
+   "slot": 2,
+   "hr": "veljača",
+   "sk": "február",
+   "emoji": "❄️",
+   "accept": []
+  },
+  {
+   "id": "m11-w41",
+   "day": 21,
+   "slot": 1,
+   "hr": "ožujak",
+   "sk": "marec",
+   "emoji": "🌱",
+   "accept": []
+  },
+  {
+   "id": "m11-w42",
+   "day": 21,
+   "slot": 2,
+   "hr": "travanj",
+   "sk": "apríl",
+   "emoji": "🌷",
+   "accept": []
+  },
+  {
+   "id": "m11-w43",
+   "day": 22,
+   "slot": 1,
+   "hr": "svibanj",
+   "sk": "máj",
+   "emoji": "🌸",
+   "accept": []
+  },
+  {
+   "id": "m11-w44",
+   "day": 22,
+   "slot": 2,
+   "hr": "lipanj",
+   "sk": "jún",
+   "emoji": "☀️",
+   "accept": []
+  },
+  {
+   "id": "m11-w45",
+   "day": 23,
+   "slot": 1,
+   "hr": "srpanj",
+   "sk": "júl",
+   "emoji": "🏖️",
+   "accept": []
+  },
+  {
+   "id": "m11-w46",
+   "day": 23,
+   "slot": 2,
+   "hr": "kolovoz",
+   "sk": "august",
+   "emoji": "🌻",
+   "accept": []
+  },
+  {
+   "id": "m11-w47",
+   "day": 24,
+   "slot": 1,
+   "hr": "rujan",
+   "sk": "september",
+   "emoji": "🍇",
+   "accept": []
+  },
+  {
+   "id": "m11-w48",
+   "day": 24,
+   "slot": 2,
+   "hr": "listopad",
+   "sk": "október",
+   "emoji": "🍂",
+   "accept": []
+  },
+  {
+   "id": "m11-w49",
+   "day": 25,
+   "slot": 1,
+   "hr": "studeni",
+   "sk": "november",
+   "emoji": "🍁",
+   "accept": []
+  },
+  {
+   "id": "m11-w50",
+   "day": 25,
+   "slot": 2,
+   "hr": "prosinac",
+   "sk": "december",
+   "emoji": "🎄",
+   "accept": []
+  },
+  {
+   "id": "m11-w51",
+   "day": 26,
+   "slot": 1,
+   "hr": "anđeo",
+   "sk": "anjel",
+   "emoji": "👼",
+   "accept": []
+  },
+  {
+   "id": "m11-w52",
+   "day": 26,
+   "slot": 2,
+   "hr": "zvončić",
+   "sk": "zvonček",
+   "emoji": "🔔",
+   "accept": []
+  },
+  {
+   "id": "m11-w53",
+   "day": 27,
+   "slot": 1,
+   "hr": "truba",
+   "sk": "trúbka",
+   "emoji": "🎺",
+   "accept": []
+  },
+  {
+   "id": "m11-w54",
+   "day": 27,
+   "slot": 2,
+   "hr": "blago",
+   "sk": "poklad",
+   "emoji": "💎",
+   "accept": []
+  },
+  {
+   "id": "m11-w55",
+   "day": 28,
+   "slot": 1,
+   "hr": "bubanj",
+   "sk": "bubon",
+   "emoji": "🥁",
+   "accept": []
+  },
+  {
+   "id": "m11-w56",
+   "day": 28,
+   "slot": 2,
+   "hr": "mladenci",
+   "sk": "novomanželia",
+   "emoji": "💒",
+   "accept": []
+  },
+  {
+   "id": "m11-w57",
+   "day": 29,
+   "slot": 1,
+   "hr": "slavljenik",
+   "sk": "oslávenec",
+   "emoji": "🎂",
+   "accept": []
+  },
+  {
+   "id": "m11-w58",
+   "day": 29,
+   "slot": 2,
+   "hr": "pjevač",
+   "sk": "spevák",
+   "emoji": "🎤",
+   "accept": []
+  },
+  {
+   "id": "m11-w59",
+   "day": 30,
+   "slot": 1,
+   "hr": "sretan",
+   "sk": "šťastný",
+   "emoji": "😊",
+   "accept": []
+  },
+  {
+   "id": "m11-w60",
+   "day": 30,
+   "slot": 2,
+   "hr": "veseo",
+   "sk": "veselý",
+   "emoji": "🎉",
+   "accept": []
+  }
+ ]
+}

@@ -1,0 +1,1106 @@
+{
+ "month": 4,
+ "theme": {
+  "sk": "Tržnica a jedlo",
+  "hr": "Tržnica i hrana",
+  "en": "Market and fresh food"
+ },
+ "situations": {
+  "market": {
+   "sk": "Tržnica",
+   "hr": "Tržnica",
+   "color": "#E1EFD9"
+  },
+  "bakery": {
+   "sk": "Pekáreň",
+   "hr": "Pekara",
+   "color": "#FBE8C8"
+  },
+  "deli": {
+   "sk": "Mäso a ryby",
+   "hr": "Meso i riba",
+   "color": "#FBE3DC"
+  },
+  "groceries": {
+   "sk": "Potraviny",
+   "hr": "Namirnice",
+   "color": "#EFE0D3"
+  }
+ },
+ "phrases": [
+  {
+   "id": "m04-001",
+   "day": 1,
+   "situation": "market",
+   "sk": "Kilo jabĺk, prosím.",
+   "hr": "Kilogram jabuka, molim.",
+   "emoji": "🍎",
+   "accept": [
+    "Kilu jabuka, molim."
+   ]
+  },
+  {
+   "id": "m04-002",
+   "day": 1,
+   "situation": "market",
+   "sk": "Pol kila paradajok.",
+   "hr": "Pola kilograma rajčica.",
+   "emoji": "🍅",
+   "accept": [
+    "Pola kile rajčica."
+   ]
+  },
+  {
+   "id": "m04-003",
+   "day": 2,
+   "situation": "market",
+   "sk": "Sú to domáce vajcia?",
+   "hr": "Jesu li domaća jaja?",
+   "emoji": "🥚"
+  },
+  {
+   "id": "m04-004",
+   "day": 2,
+   "situation": "market",
+   "sk": "Je to dnes čerstvé?",
+   "hr": "Je li ovo svježe?",
+   "emoji": "🌿"
+  },
+  {
+   "id": "m04-005",
+   "day": 3,
+   "situation": "market",
+   "sk": "Môžem ochutnať?",
+   "hr": "Mogu li probati?",
+   "emoji": "😋"
+  },
+  {
+   "id": "m04-006",
+   "day": 3,
+   "situation": "market",
+   "sk": "Sú sladké?",
+   "hr": "Jesu li slatke?",
+   "emoji": "🍓",
+   "accept": [
+    "Je li slatko?"
+   ]
+  },
+  {
+   "id": "m04-007",
+   "day": 4,
+   "situation": "bakery",
+   "sk": "Jeden biely chlieb, prosím.",
+   "hr": "Jedan bijeli kruh, molim.",
+   "emoji": "🍞"
+  },
+  {
+   "id": "m04-008",
+   "day": 4,
+   "situation": "bakery",
+   "sk": "Máte teplý chlieb?",
+   "hr": "Imate li topao kruh?",
+   "emoji": "🥖"
+  },
+  {
+   "id": "m04-009",
+   "day": 5,
+   "situation": "bakery",
+   "sk": "Jeden burek so syrom.",
+   "hr": "Jedan burek sa sirom.",
+   "emoji": "🥧"
+  },
+  {
+   "id": "m04-010",
+   "day": 5,
+   "situation": "bakery",
+   "sk": "Dva rožky, prosím.",
+   "hr": "Dvije kiflice, molim.",
+   "emoji": "🥐",
+   "accept": [
+    "Dva peciva, molim."
+   ]
+  },
+  {
+   "id": "m04-011",
+   "day": 6,
+   "situation": "market",
+   "sk": "Koľko stojí kilo?",
+   "hr": "Koliko košta kilogram?",
+   "emoji": "⚖️",
+   "accept": [
+    "Koliko je kila?"
+   ]
+  },
+  {
+   "id": "m04-012",
+   "day": 6,
+   "situation": "market",
+   "sk": "Dajte mi štyri kusy.",
+   "hr": "Dajte mi četiri komada.",
+   "emoji": "🔢"
+  },
+  {
+   "id": "m04-013",
+   "day": 7,
+   "situation": "deli",
+   "sk": "Máte čerstvé ryby?",
+   "hr": "Imate li svježu ribu?",
+   "emoji": "🐟"
+  },
+  {
+   "id": "m04-014",
+   "day": 7,
+   "situation": "deli",
+   "sk": "Očistíte mi rybu?",
+   "hr": "Možete li očistiti ribu?",
+   "emoji": "🔪"
+  },
+  {
+   "id": "m04-015",
+   "day": 8,
+   "situation": "market",
+   "sk": "Máte domáci olivový olej?",
+   "hr": "Imate li domaće maslinovo ulje?",
+   "emoji": "🫒"
+  },
+  {
+   "id": "m04-016",
+   "day": 8,
+   "situation": "market",
+   "sk": "Jednu fľašu oleja, prosím.",
+   "hr": "Jednu bocu ulja, molim.",
+   "emoji": "🍾"
+  },
+  {
+   "id": "m04-017",
+   "day": 9,
+   "situation": "deli",
+   "sk": "Dvesto gramov pršutu.",
+   "hr": "Dvjesto grama pršuta.",
+   "emoji": "🥓",
+   "accept": [
+    "Dvadeset deka pršuta."
+   ]
+  },
+  {
+   "id": "m04-018",
+   "day": 9,
+   "situation": "deli",
+   "sk": "Nakrájajte to natenko.",
+   "hr": "Narežite tanko, molim.",
+   "emoji": "🔪"
+  },
+  {
+   "id": "m04-019",
+   "day": 10,
+   "situation": "market",
+   "sk": "Vyberte mi zrelé.",
+   "hr": "Odaberite mi zrele.",
+   "emoji": "🍑",
+   "accept": [
+    "Izaberite mi zrele."
+   ]
+  },
+  {
+   "id": "m04-020",
+   "day": 10,
+   "situation": "market",
+   "sk": "Trochu menej, prosím.",
+   "hr": "Malo manje, molim.",
+   "emoji": "⚖️"
+  },
+  {
+   "id": "m04-021",
+   "day": 11,
+   "situation": "market",
+   "sk": "Kilo zemiakov, prosím.",
+   "hr": "Kilogram krumpira, molim.",
+   "emoji": "🥔",
+   "accept": [
+    "Kilu krumpira, molim."
+   ]
+  },
+  {
+   "id": "m04-022",
+   "day": 11,
+   "situation": "market",
+   "sk": "Jeden zväzok petržlenu.",
+   "hr": "Jedan svežanj peršina.",
+   "emoji": "🌿",
+   "accept": [
+    "Vezicu peršina, molim."
+   ]
+  },
+  {
+   "id": "m04-023",
+   "day": 12,
+   "situation": "groceries",
+   "sk": "Máte domáci syr?",
+   "hr": "Imate li domaći sir?",
+   "emoji": "🧀"
+  },
+  {
+   "id": "m04-024",
+   "day": 12,
+   "situation": "groceries",
+   "sk": "Kúsok tvrdého syra.",
+   "hr": "Komad tvrdog sira.",
+   "emoji": "🧀"
+  },
+  {
+   "id": "m04-025",
+   "day": 13,
+   "situation": "bakery",
+   "sk": "Polovica chleba, prosím.",
+   "hr": "Pola kruha, molim.",
+   "emoji": "🍞"
+  },
+  {
+   "id": "m04-026",
+   "day": 13,
+   "situation": "bakery",
+   "sk": "Narežete mi chlieb?",
+   "hr": "Možete li narezati kruh?",
+   "emoji": "🔪"
+  },
+  {
+   "id": "m04-027",
+   "day": 14,
+   "situation": "market",
+   "sk": "Krásne vonia toto ovocie!",
+   "hr": "Ovo voće lijepo miriše!",
+   "emoji": "🍓"
+  },
+  {
+   "id": "m04-028",
+   "day": 14,
+   "situation": "market",
+   "sk": "Odkiaľ sú broskyne?",
+   "hr": "Odakle su breskve?",
+   "emoji": "🍑"
+  },
+  {
+   "id": "m04-029",
+   "day": 15,
+   "situation": "deli",
+   "sk": "Pol kila kuracieho mäsa.",
+   "hr": "Pola kilograma piletine.",
+   "emoji": "🍗",
+   "accept": [
+    "Pola kile piletine."
+   ]
+  },
+  {
+   "id": "m04-030",
+   "day": 15,
+   "situation": "deli",
+   "sk": "Aké ryby máte dnes?",
+   "hr": "Koju ribu imate danas?",
+   "emoji": "🐟"
+  },
+  {
+   "id": "m04-031",
+   "day": 16,
+   "situation": "market",
+   "sk": "Máte čerstvé figy?",
+   "hr": "Imate li svježe smokve?",
+   "emoji": "🍇"
+  },
+  {
+   "id": "m04-032",
+   "day": 16,
+   "situation": "market",
+   "sk": "Jednu hlávku šalátu.",
+   "hr": "Jednu glavicu salate.",
+   "emoji": "🥬"
+  },
+  {
+   "id": "m04-033",
+   "day": 17,
+   "situation": "groceries",
+   "sk": "Jeden liter mlieka, prosím.",
+   "hr": "Jednu litru mlijeka, molim.",
+   "emoji": "🥛"
+  },
+  {
+   "id": "m04-034",
+   "day": 17,
+   "situation": "groceries",
+   "sk": "Dva biele jogurty.",
+   "hr": "Dva obična jogurta.",
+   "emoji": "🥣"
+  },
+  {
+   "id": "m04-035",
+   "day": 18,
+   "situation": "market",
+   "sk": "Mám vlastnú tašku.",
+   "hr": "Imam svoju vrećicu.",
+   "emoji": "🛍️",
+   "accept": [
+    "Imam svoju torbu."
+   ]
+  },
+  {
+   "id": "m04-036",
+   "day": 18,
+   "situation": "market",
+   "sk": "To stačí, ďakujem.",
+   "hr": "To je dovoljno, hvala.",
+   "emoji": "👌",
+   "accept": [
+    "Dosta je, hvala."
+   ]
+  },
+  {
+   "id": "m04-037",
+   "day": 19,
+   "situation": "bakery",
+   "sk": "Dva croissanty, prosím.",
+   "hr": "Dva kroasana, molim.",
+   "emoji": "🥐"
+  },
+  {
+   "id": "m04-038",
+   "day": 19,
+   "situation": "bakery",
+   "sk": "Máte celozrnný chlieb?",
+   "hr": "Imate li integralni kruh?",
+   "emoji": "🍞"
+  },
+  {
+   "id": "m04-039",
+   "day": 20,
+   "situation": "market",
+   "sk": "Šesť vajec, prosím.",
+   "hr": "Šest jaja, molim.",
+   "emoji": "🥚"
+  },
+  {
+   "id": "m04-040",
+   "day": 20,
+   "situation": "market",
+   "sk": "Desať vajec, prosím.",
+   "hr": "Deset jaja, molim.",
+   "emoji": "🥚"
+  },
+  {
+   "id": "m04-041",
+   "day": 21,
+   "situation": "deli",
+   "sk": "Dve porcie kalamárov.",
+   "hr": "Dvije porcije lignji.",
+   "emoji": "🦑"
+  },
+  {
+   "id": "m04-042",
+   "day": 21,
+   "situation": "deli",
+   "sk": "Je to ulovené dnes?",
+   "hr": "Je li ulovljeno danas?",
+   "emoji": "🎣"
+  },
+  {
+   "id": "m04-043",
+   "day": 22,
+   "situation": "groceries",
+   "sk": "Kde je minerálna voda?",
+   "hr": "Gdje je mineralna voda?",
+   "emoji": "💧"
+  },
+  {
+   "id": "m04-044",
+   "day": 22,
+   "situation": "groceries",
+   "sk": "Kde je káva?",
+   "hr": "Gdje je kava?",
+   "emoji": "☕"
+  },
+  {
+   "id": "m04-045",
+   "day": 23,
+   "situation": "market",
+   "sk": "Máte domáci med?",
+   "hr": "Imate li domaći med?",
+   "emoji": "🍯"
+  },
+  {
+   "id": "m04-046",
+   "day": 23,
+   "situation": "market",
+   "sk": "Ktorý med je najlepší?",
+   "hr": "Koji je med najbolji?",
+   "emoji": "🐝"
+  },
+  {
+   "id": "m04-047",
+   "day": 24,
+   "situation": "groceries",
+   "sk": "Kedy je dátum spotreby?",
+   "hr": "Koji je rok trajanja?",
+   "emoji": "📅"
+  },
+  {
+   "id": "m04-048",
+   "day": 24,
+   "situation": "groceries",
+   "sk": "Je to v akcii?",
+   "hr": "Je li ovo na akciji?",
+   "emoji": "🏷️"
+  },
+  {
+   "id": "m04-049",
+   "day": 25,
+   "situation": "market",
+   "sk": "Trochu cesnaku, prosím.",
+   "hr": "Malo češnjaka, molim.",
+   "emoji": "🧄"
+  },
+  {
+   "id": "m04-050",
+   "day": 25,
+   "situation": "market",
+   "sk": "Jednu cuketu, prosím.",
+   "hr": "Jednu tikvicu, molim.",
+   "emoji": "🥒"
+  },
+  {
+   "id": "m04-051",
+   "day": 26,
+   "situation": "bakery",
+   "sk": "Máte jablkový závin?",
+   "hr": "Imate li štrudlu od jabuka?",
+   "emoji": "🥧",
+   "accept": [
+    "Imate li savijaču od jabuka?"
+   ]
+  },
+  {
+   "id": "m04-052",
+   "day": 26,
+   "situation": "bakery",
+   "sk": "Zabaľte mi to, prosím.",
+   "hr": "Zamotajte mi to, molim.",
+   "emoji": "📦",
+   "accept": [
+    "Zapakirajte mi to, molim."
+   ]
+  },
+  {
+   "id": "m04-053",
+   "day": 27,
+   "situation": "market",
+   "sk": "Koľko je to spolu?",
+   "hr": "Koliko je sve zajedno?",
+   "emoji": "💶",
+   "accept": [
+    "Koliko je ukupno?"
+   ]
+  },
+  {
+   "id": "m04-054",
+   "day": 27,
+   "situation": "market",
+   "sk": "Máte drobné?",
+   "hr": "Imate li sitno?",
+   "emoji": "🪙"
+  },
+  {
+   "id": "m04-055",
+   "day": 28,
+   "situation": "groceries",
+   "sk": "Máte bezlepkový chlieb?",
+   "hr": "Imate li kruh bez glutena?",
+   "emoji": "🌾"
+  },
+  {
+   "id": "m04-056",
+   "day": 28,
+   "situation": "groceries",
+   "sk": "Kde nájdem cestoviny?",
+   "hr": "Gdje je tjestenina?",
+   "emoji": "🍝"
+  },
+  {
+   "id": "m04-057",
+   "day": 29,
+   "situation": "market",
+   "sk": "Kedy je tržnica otvorená?",
+   "hr": "Kada radi tržnica?",
+   "emoji": "🕐",
+   "accept": [
+    "Kad radi plac?"
+   ]
+  },
+  {
+   "id": "m04-058",
+   "day": 29,
+   "situation": "market",
+   "sk": "Všetko vyzerá výborne.",
+   "hr": "Sve izgleda odlično.",
+   "emoji": "🌟"
+  },
+  {
+   "id": "m04-059",
+   "day": 30,
+   "situation": "market",
+   "sk": "Ďakujem, prídem zas.",
+   "hr": "Hvala, doći ću opet.",
+   "emoji": "😊"
+  },
+  {
+   "id": "m04-060",
+   "day": 30,
+   "situation": "market",
+   "sk": "Pekný predaj vám prajem!",
+   "hr": "Ugodan rad želim!",
+   "emoji": "👋"
+  }
+ ],
+ "words": [
+  {
+   "id": "m04-w01",
+   "day": 1,
+   "slot": 1,
+   "hr": "kruh",
+   "sk": "chlieb",
+   "emoji": "🍞",
+   "accept": []
+  },
+  {
+   "id": "m04-w02",
+   "day": 1,
+   "slot": 2,
+   "hr": "pecivo",
+   "sk": "pečivo",
+   "emoji": "🥐",
+   "accept": []
+  },
+  {
+   "id": "m04-w03",
+   "day": 2,
+   "slot": 1,
+   "hr": "burek",
+   "sk": "burek",
+   "emoji": "🥧",
+   "accept": []
+  },
+  {
+   "id": "m04-w04",
+   "day": 2,
+   "slot": 2,
+   "hr": "brašno",
+   "sk": "múka",
+   "emoji": "🌾",
+   "accept": []
+  },
+  {
+   "id": "m04-w05",
+   "day": 3,
+   "slot": 1,
+   "hr": "šećer",
+   "sk": "cukor",
+   "emoji": "🍬",
+   "accept": []
+  },
+  {
+   "id": "m04-w06",
+   "day": 3,
+   "slot": 2,
+   "hr": "papar",
+   "sk": "čierne korenie",
+   "emoji": "🌶️",
+   "accept": []
+  },
+  {
+   "id": "m04-w07",
+   "day": 4,
+   "slot": 1,
+   "hr": "ulje",
+   "sk": "olej",
+   "emoji": "🫒",
+   "accept": []
+  },
+  {
+   "id": "m04-w08",
+   "day": 4,
+   "slot": 2,
+   "hr": "ocat",
+   "sk": "ocot",
+   "emoji": "🍾",
+   "accept": []
+  },
+  {
+   "id": "m04-w09",
+   "day": 5,
+   "slot": 1,
+   "hr": "češnjak",
+   "sk": "cesnak",
+   "emoji": "🧄",
+   "accept": []
+  },
+  {
+   "id": "m04-w10",
+   "day": 5,
+   "slot": 2,
+   "hr": "mrkva",
+   "sk": "mrkva",
+   "emoji": "🥕",
+   "accept": []
+  },
+  {
+   "id": "m04-w11",
+   "day": 6,
+   "slot": 1,
+   "hr": "krastavac",
+   "sk": "uhorka",
+   "emoji": "🥒",
+   "accept": []
+  },
+  {
+   "id": "m04-w12",
+   "day": 6,
+   "slot": 2,
+   "hr": "paprika",
+   "sk": "paprika",
+   "emoji": "🫑",
+   "accept": []
+  },
+  {
+   "id": "m04-w13",
+   "day": 7,
+   "slot": 1,
+   "hr": "kupus",
+   "sk": "kapusta",
+   "emoji": "🥬",
+   "accept": []
+  },
+  {
+   "id": "m04-w14",
+   "day": 7,
+   "slot": 2,
+   "hr": "salata",
+   "sk": "šalát",
+   "emoji": "🥗",
+   "accept": []
+  },
+  {
+   "id": "m04-w15",
+   "day": 8,
+   "slot": 1,
+   "hr": "špinat",
+   "sk": "špenát",
+   "emoji": "🥬",
+   "accept": []
+  },
+  {
+   "id": "m04-w16",
+   "day": 8,
+   "slot": 2,
+   "hr": "grah",
+   "sk": "fazuľa",
+   "emoji": "🫘",
+   "accept": []
+  },
+  {
+   "id": "m04-w17",
+   "day": 9,
+   "slot": 1,
+   "hr": "grašak",
+   "sk": "hrášok",
+   "emoji": "🫛",
+   "accept": []
+  },
+  {
+   "id": "m04-w18",
+   "day": 9,
+   "slot": 2,
+   "hr": "kukuruz",
+   "sk": "kukurica",
+   "emoji": "🌽",
+   "accept": []
+  },
+  {
+   "id": "m04-w19",
+   "day": 10,
+   "slot": 1,
+   "hr": "tikvica",
+   "sk": "cuketa",
+   "emoji": "🥒",
+   "accept": []
+  },
+  {
+   "id": "m04-w20",
+   "day": 10,
+   "slot": 2,
+   "hr": "patlidžan",
+   "sk": "baklažán",
+   "emoji": "🍆",
+   "accept": []
+  },
+  {
+   "id": "m04-w21",
+   "day": 11,
+   "slot": 1,
+   "hr": "gljiva",
+   "sk": "huba",
+   "emoji": "🍄",
+   "accept": []
+  },
+  {
+   "id": "m04-w22",
+   "day": 11,
+   "slot": 2,
+   "hr": "peršin",
+   "sk": "petržlen",
+   "emoji": "🌿",
+   "accept": []
+  },
+  {
+   "id": "m04-w23",
+   "day": 12,
+   "slot": 1,
+   "hr": "jagoda",
+   "sk": "jahoda",
+   "emoji": "🍓",
+   "accept": []
+  },
+  {
+   "id": "m04-w24",
+   "day": 12,
+   "slot": 2,
+   "hr": "trešnja",
+   "sk": "čerešňa",
+   "emoji": "🍒",
+   "accept": []
+  },
+  {
+   "id": "m04-w25",
+   "day": 13,
+   "slot": 1,
+   "hr": "šljiva",
+   "sk": "slivka",
+   "emoji": "🫐",
+   "accept": []
+  },
+  {
+   "id": "m04-w26",
+   "day": 13,
+   "slot": 2,
+   "hr": "kruška",
+   "sk": "hruška",
+   "emoji": "🍐",
+   "accept": []
+  },
+  {
+   "id": "m04-w27",
+   "day": 14,
+   "slot": 1,
+   "hr": "grožđe",
+   "sk": "hrozno",
+   "emoji": "🍇",
+   "accept": []
+  },
+  {
+   "id": "m04-w28",
+   "day": 14,
+   "slot": 2,
+   "hr": "naranča",
+   "sk": "pomaranč",
+   "emoji": "🍊",
+   "accept": []
+  },
+  {
+   "id": "m04-w29",
+   "day": 15,
+   "slot": 1,
+   "hr": "mandarina",
+   "sk": "mandarínka",
+   "emoji": "🍊",
+   "accept": []
+  },
+  {
+   "id": "m04-w30",
+   "day": 15,
+   "slot": 2,
+   "hr": "banana",
+   "sk": "banán",
+   "emoji": "🍌",
+   "accept": []
+  },
+  {
+   "id": "m04-w31",
+   "day": 16,
+   "slot": 1,
+   "hr": "orah",
+   "sk": "orech",
+   "emoji": "🥜",
+   "accept": []
+  },
+  {
+   "id": "m04-w32",
+   "day": 16,
+   "slot": 2,
+   "hr": "badem",
+   "sk": "mandľa",
+   "emoji": "🌰",
+   "accept": []
+  },
+  {
+   "id": "m04-w33",
+   "day": 17,
+   "slot": 1,
+   "hr": "šunka",
+   "sk": "šunka",
+   "emoji": "🍖",
+   "accept": []
+  },
+  {
+   "id": "m04-w34",
+   "day": 17,
+   "slot": 2,
+   "hr": "pršut",
+   "sk": "pršut",
+   "emoji": "🥓",
+   "accept": []
+  },
+  {
+   "id": "m04-w35",
+   "day": 18,
+   "slot": 1,
+   "hr": "kobasica",
+   "sk": "klobása",
+   "emoji": "🌭",
+   "accept": []
+  },
+  {
+   "id": "m04-w36",
+   "day": 18,
+   "slot": 2,
+   "hr": "piletina",
+   "sk": "kuracie mäso",
+   "emoji": "🍗",
+   "accept": []
+  },
+  {
+   "id": "m04-w37",
+   "day": 19,
+   "slot": 1,
+   "hr": "teletina",
+   "sk": "teľacie mäso",
+   "emoji": "🥩",
+   "accept": []
+  },
+  {
+   "id": "m04-w38",
+   "day": 19,
+   "slot": 2,
+   "hr": "janjetina",
+   "sk": "jahňacie mäso",
+   "emoji": "🍖",
+   "accept": []
+  },
+  {
+   "id": "m04-w39",
+   "day": 20,
+   "slot": 1,
+   "hr": "tuna",
+   "sk": "tuniak",
+   "emoji": "🐟",
+   "accept": []
+  },
+  {
+   "id": "m04-w40",
+   "day": 20,
+   "slot": 2,
+   "hr": "srdela",
+   "sk": "sardinka",
+   "emoji": "🐟",
+   "accept": []
+  },
+  {
+   "id": "m04-w41",
+   "day": 21,
+   "slot": 1,
+   "hr": "lignje",
+   "sk": "kalamáre",
+   "emoji": "🦑",
+   "accept": []
+  },
+  {
+   "id": "m04-w42",
+   "day": 21,
+   "slot": 2,
+   "hr": "škampi",
+   "sk": "krevety",
+   "emoji": "🦐",
+   "accept": []
+  },
+  {
+   "id": "m04-w43",
+   "day": 22,
+   "slot": 1,
+   "hr": "mlijeko",
+   "sk": "mlieko",
+   "emoji": "🥛",
+   "accept": []
+  },
+  {
+   "id": "m04-w44",
+   "day": 22,
+   "slot": 2,
+   "hr": "jogurt",
+   "sk": "jogurt",
+   "emoji": "🥣",
+   "accept": []
+  },
+  {
+   "id": "m04-w45",
+   "day": 23,
+   "slot": 1,
+   "hr": "vrhnje",
+   "sk": "smotana",
+   "emoji": "🥛",
+   "accept": []
+  },
+  {
+   "id": "m04-w46",
+   "day": 23,
+   "slot": 2,
+   "hr": "čokolada",
+   "sk": "čokoláda",
+   "emoji": "🍫",
+   "accept": []
+  },
+  {
+   "id": "m04-w47",
+   "day": 24,
+   "slot": 1,
+   "hr": "keks",
+   "sk": "sušienka",
+   "emoji": "🍪",
+   "accept": []
+  },
+  {
+   "id": "m04-w48",
+   "day": 24,
+   "slot": 2,
+   "hr": "džem",
+   "sk": "džem",
+   "emoji": "🍓",
+   "accept": [
+    "pekmez"
+   ]
+  },
+  {
+   "id": "m04-w49",
+   "day": 25,
+   "slot": 1,
+   "hr": "tjestenina",
+   "sk": "cestoviny",
+   "emoji": "🍝",
+   "accept": []
+  },
+  {
+   "id": "m04-w50",
+   "day": 25,
+   "slot": 2,
+   "hr": "riža",
+   "sk": "ryža",
+   "emoji": "🍚",
+   "accept": []
+  },
+  {
+   "id": "m04-w51",
+   "day": 26,
+   "slot": 1,
+   "hr": "kava",
+   "sk": "káva",
+   "emoji": "☕",
+   "accept": []
+  },
+  {
+   "id": "m04-w52",
+   "day": 26,
+   "slot": 2,
+   "hr": "čaj",
+   "sk": "čaj",
+   "emoji": "🍵",
+   "accept": []
+  },
+  {
+   "id": "m04-w53",
+   "day": 27,
+   "slot": 1,
+   "hr": "cijena",
+   "sk": "cena",
+   "emoji": "🏷️",
+   "accept": []
+  },
+  {
+   "id": "m04-w54",
+   "day": 27,
+   "slot": 2,
+   "hr": "vaga",
+   "sk": "váha",
+   "emoji": "⚖️",
+   "accept": []
+  },
+  {
+   "id": "m04-w55",
+   "day": 28,
+   "slot": 1,
+   "hr": "vrećica",
+   "sk": "igelitka",
+   "emoji": "🛍️",
+   "accept": []
+  },
+  {
+   "id": "m04-w56",
+   "day": 28,
+   "slot": 2,
+   "hr": "košara",
+   "sk": "košík",
+   "emoji": "🧺",
+   "accept": []
+  },
+  {
+   "id": "m04-w57",
+   "day": 29,
+   "slot": 1,
+   "hr": "tržnica",
+   "sk": "tržnica",
+   "emoji": "🧺",
+   "accept": [
+    "plac"
+   ]
+  },
+  {
+   "id": "m04-w58",
+   "day": 29,
+   "slot": 2,
+   "hr": "pekara",
+   "sk": "pekáreň",
+   "emoji": "🥐",
+   "accept": []
+  },
+  {
+   "id": "m04-w59",
+   "day": 30,
+   "slot": 1,
+   "hr": "hrana",
+   "sk": "jedlo",
+   "emoji": "🍽️",
+   "accept": []
+  },
+  {
+   "id": "m04-w60",
+   "day": 30,
+   "slot": 2,
+   "hr": "povrće",
+   "sk": "zelenina",
+   "emoji": "🥦",
+   "accept": []
+  }
+ ]
+}

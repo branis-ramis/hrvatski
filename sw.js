@@ -1,4 +1,4 @@
-var CACHE = "hrvatski-v13";
+var CACHE = "hrvatski-v14";
 var SHELL = [
   "./",
   "./index.html",

@@ -1,12 +1,15 @@
 (function () {
   "use strict";
 
-  var MAX_DAY = 30;
+  var TOTAL_MONTHS = 12;
   var DAYS_PER_MONTH = 30;
+  var MAX_DAY = TOTAL_MONTHS * DAYS_PER_MONTH;
   var MAX_CARDS = 12;
   var REVIEW_DAYS = [2, 7, 30];
   var WORD_REVIEW_DAYS = [2, 7, 30];
-  var MILESTONES = [3, 7, 14, 30];
+  var MILESTONES = [3, 7, 14, 30, 60, 100, 180, 365];
+  var loadedMonths = {};
+  var loadingMonths = {};
   var STORE_KEY = "hrvatski-v1";
   var WHO_KEY = "hrvatski-who";
   var QUEUE_KEY = "hrvatski-events";
@@ -125,6 +128,22 @@
     n = parseInt(match[1], 10);
     if (!n || n < 1) return null;
     return n;
+  }
+
+  function debugMilestone() {
+    var match = /[?&]milestone=(\d+)(?:&|$)/.exec(location.search);
+    var n;
+    if (!match) return null;
+    n = parseInt(match[1], 10);
+    if (!n || MILESTONES.indexOf(n) === -1) return null;
+    return n;
+  }
+
+  function monthForDay(day) {
+    if (!day || day < 1) return 1;
+    var m = Math.ceil(day / DAYS_PER_MONTH);
+    if (m > TOTAL_MONTHS) return TOTAL_MONTHS;
+    return m;
   }
 
   function previewHear() {
@@ -324,11 +343,9 @@
     return max;
   }
 
-  // A missing later month repeats the earlier content, in order.
   function contentDayFor(programDay) {
-    var span = contentSpan();
-    if (!span || programDay < 1) return programDay;
-    return ((programDay - 1) % span) + 1;
+    if (!programDay || programDay < 1) return 1;
+    return programDay;
   }
 
   function sessionKeyFor(day) {
@@ -352,14 +369,22 @@
     return null;
   }
 
+  function situationEntry(phrase) {
+    if (!phrase || !phrase.situation) return null;
+    if (phrase.month && situations[phrase.month + ":" + phrase.situation]) {
+      return situations[phrase.month + ":" + phrase.situation];
+    }
+    return situations[phrase.situation] || null;
+  }
+
   function situationLabel(phrase) {
-    var item = phrase && situations[phrase.situation];
+    var item = situationEntry(phrase);
     if (item && item.sk) return item.sk;
     return (phrase && phrase.situation) || "";
   }
 
   function situationColor(phrase) {
-    var item = phrase && situations[phrase.situation];
+    var item = situationEntry(phrase);
     if (item && item.color) return item.color;
     return "#f6e0d0";
   }
@@ -1368,7 +1393,8 @@
   function lessonDaysFor(day) {
     var list = [];
     var d;
-    for (d = (state.lessonsDoneThrough || 0) + 1; d <= day; d++) list.push(d);
+    var cap = Math.min(day, MAX_DAY);
+    for (d = (state.lessonsDoneThrough || 0) + 1; d <= cap; d++) list.push(d);
     return list;
   }
 
@@ -1447,16 +1473,40 @@
     return (state.practised || []).length;
   }
 
+  function logCounts() {
+    var seenP = {};
+    var seenW = {};
+    var p = 0;
+    var w = 0;
+    var key;
+    var rec;
+    var realId;
+    if (!state || !state.lessonLog) return { phrases: 0, words: 0, total: 0 };
+    for (key in state.lessonLog) {
+      if (!Object.prototype.hasOwnProperty.call(state.lessonLog, key)) continue;
+      rec = state.lessonLog[key];
+      realId = rec.id || key;
+      if (rec.kind === "word") {
+        if (!seenW[realId]) {
+          seenW[realId] = true;
+          w += 1;
+        }
+      } else {
+        if (!seenP[realId]) {
+          seenP[realId] = true;
+          p += 1;
+        }
+      }
+    }
+    return { phrases: p, words: w, total: p + w };
+  }
+
   function phrasesLearned() {
-    return learnedItems().filter(function (entry) {
-      return entry.kind === "phrase";
-    }).length;
+    return logCounts().phrases;
   }
 
   function wordsLearned() {
-    return learnedItems().filter(function (entry) {
-      return entry.kind === "word";
-    }).length;
+    return logCounts().words;
   }
 
   function pendingMilestone() {
@@ -1472,16 +1522,20 @@
 
   function buildSessionCards(day) {
     var built = [];
-    var days = debugDay() ? [day] : lessonDaysFor(day);
-    var sunday = isSunday(todayStamp()) && !debugDay();
+    var forcedDay = debugDay();
+    var programFinished = forcedDay ? forcedDay > MAX_DAY : (state.lessonsDoneThrough || 0) >= MAX_DAY;
+    var days = forcedDay ? (forcedDay <= MAX_DAY ? [forcedDay] : []) : lessonDaysFor(day);
+    var sunday = isSunday(todayStamp()) && !forcedDay;
     if (!state.welcomeDone) built.push({ type: "welcome" });
     if (!state.installSeen && !isStandalone()) built.push({ type: "install" });
-    if (days.length) {
+    if (programFinished && !days.length) {
+      built.push({ type: "program-done" });
+    } else if (days.length) {
       built = built.concat(buildLessonCards(days));
       built.push({ type: "done" });
       state.lessonCards = built.filter(isPractice);
       state.lessonCardsKey = sessionKeyFor(day);
-      } else if (sunday) {
+    } else if (sunday) {
       built.push({ type: "rest" });
     } else {
       // Program finished for today already (for example reopened later).
@@ -1579,15 +1633,29 @@
   // Items for the test of Sunday S: everything introduced by program days
   // after the previous test Sunday (or after the last completed test, if an
   // earlier one was never done), plus up to 4 random older items.
-  function testItemsFor(sunday, upToDay) {
-    var prevThrough = programDayOn(addDays(sunday, -7));
-    var through = upToDay != null ? upToDay : programDayOn(sunday);
+  function testItemsFor(sunday, upToDay, forced) {
+    var through = Math.min(MAX_DAY, upToDay != null ? upToDay : programDayOn(sunday));
+    var prevThrough = forced ? Math.max(0, through - 6) : Math.min(MAX_DAY, programDayOn(addDays(sunday, -7)));
     var learned = learnedItems();
     var week = [];
     var older = [];
     var inWeek = {};
     var seenOld = {};
     var i;
+    if (forced && !learned.length) {
+      for (i = 0; i < phrases.length; i++) {
+        if (phrases[i].globalDay <= through) {
+          learned.push({ id: phrases[i].id, kind: "phrase", day: phrases[i].globalDay, item: phrases[i] });
+        }
+      }
+      if (wordsEnabled()) {
+        for (i = 0; i < words.length; i++) {
+          if (words[i].globalDay <= through) {
+            learned.push({ id: words[i].id, kind: "word", day: words[i].globalDay, item: words[i] });
+          }
+        }
+      }
+    }
     for (i = 0; i < learned.length; i++) {
       if (learned[i].day > prevThrough && learned[i].day <= through && !inWeek[learned[i].id]) {
         inWeek[learned[i].id] = true;
@@ -1630,7 +1698,8 @@
   }
 
   function makeTest(sunday, forced) {
-    var items = testItemsFor(sunday, forced ? Math.max(programDayOn(sunday), state.lessonsDoneThrough || 0, currentDay()) : null);
+    var forcedUpTo = debugDay() ? debugDay() : Math.max(programDayOn(sunday), state.lessonsDoneThrough || 0, currentDay());
+    var items = testItemsFor(sunday, forced ? forcedUpTo : null, !!forced);
     var queue = [];
     var i;
     for (i = 0; i < items.length; i++) {
@@ -1806,9 +1875,57 @@
     renderCard();
   }
 
+  function startYearPracticeTest() {
+    ensureMonthsUpTo(TOTAL_MONTHS).then(function () {
+      var pool = learnedItems();
+      var i;
+      if (!pool.length) {
+        for (i = 0; i < phrases.length; i++) pool.push({ id: phrases[i].id, kind: "phrase", day: phrases[i].globalDay, item: phrases[i] });
+        if (wordsEnabled()) {
+          for (i = 0; i < words.length; i++) pool.push({ id: words[i].id, kind: "word", day: words[i].globalDay, item: words[i] });
+        }
+      }
+      shuffle(pool);
+      pool = pool.slice(0, 20);
+      if (!pool.length) return;
+      state.practiceTest = {
+        sunday: todayStamp(),
+        queue: pool.map(function (entry) {
+          return { id: entry.id, kind: entry.kind, retry: false };
+        }),
+        pos: 0,
+        total: pool.length,
+        cardStage: "ask",
+        heardText: ""
+      };
+      cards = [practiceCard()];
+      index = 0;
+      saveState();
+      renderCard();
+    });
+  }
+
+  function restartProgram() {
+    state.lessonsDoneThrough = 0;
+    state.firstOpen = todayStamp();
+    state.sessionKey = "";
+    state.sessionCards = [];
+    state.sessionComplete = false;
+    state.scheduleApplied = false;
+    state.activeTest = null;
+    state.practiceTest = null;
+    saveState();
+    ensureMonth(1).then(function () {
+      startSession();
+      renderCard();
+      precacheUpcomingAudio();
+    });
+  }
+
   function endTestPractice() {
     state.practiceTest = null;
     saveState();
+    startSession();
     renderCard();
   }
 
@@ -1857,7 +1974,7 @@
       return;
     }
 
-    pending = pendingTests();
+    pending = debugDay() ? [] : pendingTests();
     if (pending.length && state.testOfferLater !== today) {
       state.sessionKey = key;
       state.sessionDay = day;
@@ -2210,14 +2327,40 @@
       );
     }
     if (n === 14) return "Dva týždne pokojného učenia. Ďakujem, že pokračuješ.";
-    return "Mesiac učenia. Je to krásny kus cesty.";
+    if (n === 30) return "Mesiac učenia. Je to krásny kus cesty.";
+    if (n === 60) {
+      return g(
+        "Dva mesiace s chorvátčinou. Už si prešla krásny kus cesty.",
+        "Dva mesiace s chorvátčinou. Už si prešiel krásny kus cesty.",
+        "Dva mesiace s chorvátčinou. Krásny kus cesty."
+      );
+    }
+    if (n === 100) {
+      return g(
+        "Sto dní s chorvátčinou! Môžeš byť na seba hrdá.",
+        "Sto dní s chorvátčinou! Môžeš byť na seba hrdý.",
+        "Sto dní s chorvátčinou! Krásny úspech."
+      );
+    }
+    if (n === 180) {
+      return "Pol roka učenia za tebou. Chorvátčina ti už ide prirodzene.";
+    }
+    return g(
+      "Celý rok s chorvátčinou! Klobúk dole, zvládla si to.",
+      "Celý rok s chorvátčinou! Klobúk dole, zvládol si to.",
+      "Celý rok s chorvátčinou! Klobúk dole."
+    );
   }
 
   function milestoneEmoji(n) {
     if (n === 3) return "🌱";
     if (n === 7) return "🌼";
     if (n === 14) return "☀️";
-    return "🌳";
+    if (n === 30) return "🌳";
+    if (n === 60) return "🌿";
+    if (n === 100) return "🌻";
+    if (n === 180) return "🌊";
+    return "🎉";
   }
 
   function renderCard() {
@@ -2360,6 +2503,33 @@
         escapeHtml(learnedLine(phrasesLearned(), wordsLearned())) +
         "</p>" +
         '<div class="card-action"><button type="button" class="btn btn-replay" id="replay">Zopakuj dnešok</button></div>';
+    } else if (card.type === "program-done") {
+      html +=
+        '<div class="done-burst">' +
+        '<span class="speck" style="left:18%;top:8%"></span>' +
+        '<span class="speck" style="left:72%;top:4%;background:#d7b39a"></span>' +
+        '<span class="speck" style="left:46%;top:0;background:#b7c9a8"></span>' +
+        '<span class="speck" style="left:30%;top:2%;background:#9fc3c0"></span>' +
+        '<span class="speck" style="left:60%;top:10%;background:#e2c27a"></span>' +
+        '<p class="emoji" aria-hidden="true">🎉</p>' +
+        "</div>" +
+        '<p class="done-title">Celý rok máš za sebou!</p>' +
+        '<p class="done-line">' +
+        escapeHtml(
+          g(
+            "Prešla si všetkých 360 dní chorvátčiny.",
+            "Prešiel si všetkých 360 dní chorvátčiny.",
+            "Všetkých 360 dní chorvátčiny je za tebou."
+          )
+        ) +
+        "</p>" +
+        '<p class="stat-line">' +
+        escapeHtml(practisedLine(practisedCount())) +
+        "</p>" +
+        '<p class="stat-line">' +
+        escapeHtml(learnedLine(phrasesLearned(), wordsLearned())) +
+        "</p>" +
+        '<div class="card-action"><button type="button" class="btn btn-replay" id="restart-program">Zopakovať od začiatku</button></div>';
     } else if (card.type === "practice-done") {
       html +=
         '<p class="emoji" aria-hidden="true">🌿</p>' +
@@ -2552,6 +2722,10 @@
     }
     if (card && card.type === "test-score") nextBtn.hidden = false;
     if (card && card.type === "rest") nextBtn.hidden = true;
+    if (card && card.type === "program-done") {
+      nextBtn.hidden = false;
+      nextBtn.textContent = "Pokračovať testom";
+    }
     if (card && card.type === "practice-done") nextBtn.hidden = false;
     if (state.practiceTest && card && card.type === "test") {
       nextBtn.hidden = !(testStage() === "ok" || testStage() === "miss" || testStage() === "heard-miss");
@@ -2649,6 +2823,12 @@
       });
     }
     markWideKnownRows();
+    var restartBtn = document.getElementById("restart-program");
+    if (restartBtn) {
+      restartBtn.addEventListener("click", function () {
+        restartProgram();
+      });
+    }
     var redoTest = document.getElementById("redo-test");
     if (redoTest) {
       redoTest.addEventListener("click", function () {
@@ -2680,17 +2860,7 @@
   }
 
   function learnedCount() {
-    var list = learnedItems();
-    var seen = {};
-    var n = 0;
-    var i;
-    for (i = 0; i < list.length; i++) {
-      if (!seen[list[i].id]) {
-        seen[list[i].id] = true;
-        n += 1;
-      }
-    }
-    return n;
+    return logCounts().total;
   }
 
   function knownListHtml() {
@@ -2767,9 +2937,11 @@
   }
 
   function openKnown() {
-    state.view = "known";
-    saveState();
-    renderCard();
+    ensureMonthsForLog().then(function () {
+      state.view = "known";
+      saveState();
+      renderCard();
+    });
   }
 
   function closeKnown() {
@@ -2795,7 +2967,8 @@
         card.type === "hear" ||
         card.type === "done" ||
         card.type === "milestone" ||
-        card.type === "rest");
+        card.type === "rest" ||
+        card.type === "program-done");
     link.hidden = !show;
     link.innerHTML =
       '<span class="known-link-icon" aria-hidden="true">📖</span>Čo už viem · ' + n;
@@ -2977,12 +3150,20 @@
       return;
     }
     if (!card || card.type === "who") return;
+    if (card.type === "program-done") {
+      startYearPracticeTest();
+      return;
+    }
     if (card.type === "test-intro" || card.type === "test-offer") {
-      if (card.type === "test-offer" || !state.activeTest) {
-        state.pendingSunday = card.sunday;
-        showTest(makeTest(card.sunday, false));
-      }
-      startTestRun();
+      var targetSunday = card.sunday;
+      var maxTestMonth = monthForDay(Math.max(currentDay(), state.lessonsDoneThrough || 1, programDayOn(targetSunday)));
+      ensureMonthsUpTo(maxTestMonth).then(function () {
+        if (card.type === "test-offer" || !state.activeTest) {
+          state.pendingSunday = targetSunday;
+          showTest(makeTest(targetSunday, false));
+        }
+        startTestRun();
+      });
       return;
     }
     if (card.type === "test") {
@@ -3091,79 +3272,137 @@
     return "./content/month-" + nn + ".json";
   }
 
-  function loadMonths() {
-    var loaded = [];
-    function next(n) {
-      if (n > 36) return Promise.resolve(loaded);
-      return fetch(monthFile(n), { cache: "no-cache" })
-        .then(function (response) {
-          if (!response.ok) return loaded;
-          return response.json().then(function (data) {
-            loaded.push(data);
-            return next(n + 1);
-          });
-        })
-        .catch(function () {
-          return loaded;
-        });
-    }
-    return next(1);
-  }
-
-  function absorbMonths(months) {
-    var m;
+  function absorbMonth(data) {
     var i;
     var monthNumber;
-    phrases = [];
-    words = [];
-    situations = {};
-    for (m = 0; m < months.length; m++) {
-      monthNumber = months[m].month || m + 1;
-      if (months[m].situations) {
-        Object.keys(months[m].situations).forEach(function (key) {
-          situations[key] = months[m].situations[key];
+    if (!data) return;
+    monthNumber = data.month || 1;
+    if (loadedMonths[monthNumber]) return;
+    loadedMonths[monthNumber] = true;
+    if (data.situations) {
+      Object.keys(data.situations).forEach(function (key) {
+        situations[monthNumber + ":" + key] = data.situations[key];
+        if (!situations[key]) situations[key] = data.situations[key];
+      });
+    }
+    if (data.method && data.method.review_days && data.method.review_days.length) {
+      REVIEW_DAYS = data.method.review_days;
+    }
+    if (data.method && data.method.word_review_days && data.method.word_review_days.length) {
+      WORD_REVIEW_DAYS = data.method.word_review_days;
+    }
+    if (data.method && data.method.max_cards_per_day) {
+      MAX_CARDS = data.method.max_cards_per_day;
+    }
+    var list = data.phrases || [];
+    for (i = 0; i < list.length; i++) {
+      if (phraseById(list[i].id)) continue;
+      phrases.push({
+        id: list[i].id,
+        month: monthNumber,
+        day: list[i].day,
+        globalDay: (monthNumber - 1) * DAYS_PER_MONTH + list[i].day,
+        situation: list[i].situation,
+        sk: list[i].sk,
+        hr: list[i].hr,
+        emoji: list[i].emoji,
+        hear: list[i].hear === true,
+        accept: list[i].accept || []
+      });
+    }
+    var wordList = data.words || [];
+    for (i = 0; i < wordList.length; i++) {
+      if (wordById(wordList[i].id)) continue;
+      words.push({
+        id: wordList[i].id,
+        month: monthNumber,
+        day: wordList[i].day,
+        globalDay: (monthNumber - 1) * DAYS_PER_MONTH + wordList[i].day,
+        sk: wordList[i].sk,
+        hr: wordList[i].hr,
+        emoji: wordList[i].emoji,
+        accept: wordList[i].accept || [],
+        slot: wordList[i].slot || 0,
+        kind: "word"
+      });
+    }
+  }
+
+  function ensureMonth(n) {
+    if (!n || n < 1 || n > TOTAL_MONTHS) return Promise.resolve(false);
+    if (loadedMonths[n]) return Promise.resolve(true);
+    if (loadingMonths[n]) return loadingMonths[n];
+    loadingMonths[n] = fetch(monthFile(n), { cache: "no-cache" })
+      .then(function (response) {
+        if (!response.ok) return false;
+        return response.json().then(function (data) {
+          absorbMonth(data);
+          return true;
         });
-      }
-      if (months[m].method && months[m].method.review_days && months[m].method.review_days.length) {
-        REVIEW_DAYS = months[m].method.review_days;
-      }
-      if (months[m].method && months[m].method.word_review_days && months[m].method.word_review_days.length) {
-        WORD_REVIEW_DAYS = months[m].method.word_review_days;
-      } else {
-        WORD_REVIEW_DAYS = REVIEW_DAYS.slice();
-      }
-      if (months[m].method && months[m].method.max_cards_per_day) {
-        MAX_CARDS = months[m].method.max_cards_per_day;
-      }
-      var list = months[m].phrases || [];
-      for (i = 0; i < list.length; i++) {
-        phrases.push({
-          id: list[i].id,
-          day: list[i].day,
-          globalDay: (monthNumber - 1) * DAYS_PER_MONTH + list[i].day,
-          situation: list[i].situation,
-          sk: list[i].sk,
-          hr: list[i].hr,
-          emoji: list[i].emoji,
-          hear: list[i].hear === true,
-          accept: list[i].accept || []
-        });
-      }
-      var wordList = months[m].words || [];
-      for (i = 0; i < wordList.length; i++) {
-        words.push({
-          id: wordList[i].id,
-          day: wordList[i].day,
-          globalDay: (monthNumber - 1) * DAYS_PER_MONTH + wordList[i].day,
-          sk: wordList[i].sk,
-          hr: wordList[i].hr,
-          emoji: wordList[i].emoji,
-          accept: wordList[i].accept || [],
-          slot: wordList[i].slot || 0,
-          kind: "word"
-        });
+      })
+      .catch(function () {
+        return false;
+      })
+      .then(function (ok) {
+        delete loadingMonths[n];
+        return ok;
+      });
+    return loadingMonths[n];
+  }
+
+  function ensureMonths(nums) {
+    var unique = [];
+    var seen = {};
+    var i;
+    for (i = 0; i < nums.length; i++) {
+      var m = nums[i];
+      if (m >= 1 && m <= TOTAL_MONTHS && !seen[m]) {
+        seen[m] = true;
+        unique.push(m);
       }
     }
+    return Promise.all(unique.map(ensureMonth)).then(function (results) {
+      return results.some(Boolean);
+    });
+  }
+
+  function ensureMonthsUpTo(maxMonth) {
+    var list = [];
+    var m;
+    var cap = Math.min(TOTAL_MONTHS, Math.max(1, maxMonth || 1));
+    for (m = 1; m <= cap; m++) list.push(m);
+    return ensureMonths(list);
+  }
+
+  function ensureMonthsForLog() {
+    var list = [];
+    var key;
+    if (state && state.lessonLog) {
+      for (key in state.lessonLog) {
+        if (!Object.prototype.hasOwnProperty.call(state.lessonLog, key)) continue;
+        list.push(monthForDay(state.lessonLog[key].day || 1));
+      }
+    }
+    if (!list.length) list.push(monthForDay(currentDay()));
+    return ensureMonths(list);
+  }
+
+  function initialMonthsNeeded() {
+    var day = currentDay();
+    var mNow = monthForDay(day);
+    var need = [mNow];
+    var mAhead = monthForDay(Math.min(MAX_DAY, day + 3));
+    if (mAhead !== mNow) need.push(mAhead);
+    var needsAllUpTo =
+      forceTest() ||
+      !!state.activeTest ||
+      state.view === "known" ||
+      (!debugDay() && pendingTests().length > 0);
+    if (needsAllUpTo) {
+      var cap = monthForDay(Math.max(day, state.lessonsDoneThrough || 1));
+      for (var m = 1; m <= cap; m++) need.push(m);
+    }
+    return need;
   }
 
   function showLoadError(message) {
@@ -3182,6 +3421,13 @@
   }
 
   function startAfterWho() {
+    var previewMile = debugMilestone();
+    if (previewMile) {
+      cards = [{ type: "milestone", days: previewMile }];
+      index = 0;
+      renderCard();
+      return;
+    }
     if (previewHear()) {
       var hearPhrase = null;
       var p;
@@ -3215,12 +3461,11 @@
     else who = loadWho();
     saveState();
     flushQueue();
-    loadMonths().then(function (months) {
-      if (!months.length) {
+    ensureMonths(initialMonthsNeeded()).then(function (ok) {
+      if (!ok && !phrases.length && !words.length) {
         showLoadError("Obsah sa nepodarilo načítať. Skús to znova, keď budeš online.");
         return;
       }
-      absorbMonths(months);
       if (!who) {
         showWho();
         return;

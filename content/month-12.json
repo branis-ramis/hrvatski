@@ -1,0 +1,1077 @@
+{
+ "month": 12,
+ "theme": {
+  "sk": "Výlety a cestovanie",
+  "hr": "Izleti i putovanja",
+  "en": "Trips, coast and travel"
+ },
+ "situations": {
+  "ferry_train": {
+   "sk": "Trajekt a vlak",
+   "hr": "Trajekt i vlak",
+   "color": "#DCEAF5"
+  },
+  "car_roads": {
+   "sk": "Auto a cesty",
+   "hr": "Auto i ceste",
+   "color": "#FBE8C8"
+  },
+  "sightseeing": {
+   "sk": "Výlety a pamiatky",
+   "hr": "Izleti i znamenitosti",
+   "color": "#E1EFD9"
+  }
+ },
+ "phrases": [
+  {
+   "id": "m12-001",
+   "day": 1,
+   "situation": "ferry_train",
+   "sk": "Kedy odchádza trajekt?",
+   "hr": "Kada polazi trajekt?",
+   "emoji": "⛴️"
+  },
+  {
+   "id": "m12-002",
+   "day": 1,
+   "situation": "ferry_train",
+   "sk": "Dva spiatočné lístky, prosím.",
+   "hr": "Dvije povratne karte, molim.",
+   "emoji": "🎫"
+  },
+  {
+   "id": "m12-003",
+   "day": 2,
+   "situation": "ferry_train",
+   "sk": "Kedy odchádza vlak?",
+   "hr": "Kada polazi vlak?",
+   "emoji": "🚆"
+  },
+  {
+   "id": "m12-004",
+   "day": 2,
+   "situation": "ferry_train",
+   "sk": "Z ktorého nástupišťa?",
+   "hr": "S kojeg perona?",
+   "emoji": "🚉"
+  },
+  {
+   "id": "m12-005",
+   "day": 3,
+   "situation": "ferry_train",
+   "sk": "Jeden lístok pre auto.",
+   "hr": "Jednu kartu za auto.",
+   "emoji": "🚗"
+  },
+  {
+   "id": "m12-006",
+   "day": 3,
+   "situation": "ferry_train",
+   "sk": "Ako dlho trvá plavba?",
+   "hr": "Koliko traje vožnja brodom?",
+   "emoji": "⏱️",
+   "accept": [
+    "Koliko traje plovidba?"
+   ]
+  },
+  {
+   "id": "m12-007",
+   "day": 4,
+   "situation": "car_roads",
+   "sk": "Kde je čerpacia stanica?",
+   "hr": "Gdje je benzinska postaja?",
+   "emoji": "⛽",
+   "accept": [
+    "Gdje je benzinska?"
+   ]
+  },
+  {
+   "id": "m12-008",
+   "day": 4,
+   "situation": "car_roads",
+   "sk": "Plnú nádrž, prosím.",
+   "hr": "Do vrha, molim.",
+   "emoji": "⛽",
+   "accept": [
+    "Puni spremnik, molim."
+   ]
+  },
+  {
+   "id": "m12-009",
+   "day": 5,
+   "situation": "car_roads",
+   "sk": "Kde môžeme zaparkovať auto?",
+   "hr": "Gdje možemo parkirati auto?",
+   "emoji": "🅿️"
+  },
+  {
+   "id": "m12-010",
+   "day": 5,
+   "situation": "car_roads",
+   "sk": "Koľko stojí parkovanie?",
+   "hr": "Koliko košta parkiranje?",
+   "emoji": "💶",
+   "accept": [
+    "Koliko košta parking?"
+   ]
+  },
+  {
+   "id": "m12-011",
+   "day": 6,
+   "situation": "sightseeing",
+   "sk": "Kde je staré mesto?",
+   "hr": "Gdje je stari grad?",
+   "emoji": "🏰"
+  },
+  {
+   "id": "m12-012",
+   "day": 6,
+   "situation": "sightseeing",
+   "sk": "Kde je turistické centrum?",
+   "hr": "Gdje je turistički ured?",
+   "emoji": "ℹ️"
+  },
+  {
+   "id": "m12-013",
+   "day": 7,
+   "situation": "sightseeing",
+   "sk": "Máte mapu mesta?",
+   "hr": "Imate li kartu grada?",
+   "emoji": "🗺️"
+  },
+  {
+   "id": "m12-014",
+   "day": 7,
+   "situation": "sightseeing",
+   "sk": "Čo sa oplatí vidieť?",
+   "hr": "Što vrijedi vidjeti?",
+   "emoji": "👀"
+  },
+  {
+   "id": "m12-015",
+   "day": 8,
+   "situation": "sightseeing",
+   "sk": "Dve vstupenky, prosím.",
+   "hr": "Dvije ulaznice, molim.",
+   "emoji": "🎟️"
+  },
+  {
+   "id": "m12-016",
+   "day": 8,
+   "situation": "sightseeing",
+   "sk": "Máte zľavu pre dôchodcov?",
+   "hr": "Imate li popust za umirovljenike?",
+   "emoji": "🪪"
+  },
+  {
+   "id": "m12-017",
+   "day": 9,
+   "situation": "car_roads",
+   "sk": "Ideme po diaľnici.",
+   "hr": "Idemo autocestom.",
+   "emoji": "🛣️"
+  },
+  {
+   "id": "m12-018",
+   "day": 9,
+   "situation": "car_roads",
+   "sk": "Kde sa platí mýto?",
+   "hr": "Gdje se plaća cestarina?",
+   "emoji": "💳"
+  },
+  {
+   "id": "m12-019",
+   "day": 10,
+   "situation": "ferry_train",
+   "sk": "Kedy odchádza katamarán?",
+   "hr": "Kada polazi katamaran?",
+   "emoji": "🛥️"
+  },
+  {
+   "id": "m12-020",
+   "day": 10,
+   "situation": "ferry_train",
+   "sk": "Kde je pokladňa na lístky?",
+   "hr": "Gdje je blagajna za karte?",
+   "emoji": "🎫"
+  },
+  {
+   "id": "m12-021",
+   "day": 11,
+   "situation": "sightseeing",
+   "sk": "Máme rezervovaný apartmán.",
+   "hr": "Imamo rezerviran apartman.",
+   "emoji": "🏠"
+  },
+  {
+   "id": "m12-022",
+   "day": 11,
+   "situation": "sightseeing",
+   "sk": "O koľkej je odhlásenie?",
+   "hr": "U koliko sati je odjava?",
+   "emoji": "🕐"
+  },
+  {
+   "id": "m12-023",
+   "day": 12,
+   "situation": "sightseeing",
+   "sk": "Sú raňajky v cene?",
+   "hr": "Je li doručak uključen?",
+   "emoji": "🥐"
+  },
+  {
+   "id": "m12-024",
+   "day": 12,
+   "situation": "sightseeing",
+   "sk": "Izba má výhľad na more.",
+   "hr": "Soba ima pogled na more.",
+   "emoji": "🌊"
+  },
+  {
+   "id": "m12-025",
+   "day": 13,
+   "situation": "car_roads",
+   "sk": "Kadiaľ sa ide do Splitu?",
+   "hr": "Kuda se ide za Split?",
+   "emoji": "🧭"
+  },
+  {
+   "id": "m12-026",
+   "day": 13,
+   "situation": "car_roads",
+   "sk": "Stále rovno, potom vpravo.",
+   "hr": "Samo ravno, pa desno.",
+   "emoji": "➡️"
+  },
+  {
+   "id": "m12-027",
+   "day": 14,
+   "situation": "sightseeing",
+   "sk": "Ideme do národného parku.",
+   "hr": "Idemo u nacionalni park.",
+   "emoji": "🏞️"
+  },
+  {
+   "id": "m12-028",
+   "day": 14,
+   "situation": "sightseeing",
+   "sk": "Kde začína turistický chodník?",
+   "hr": "Gdje počinje pješačka staza?",
+   "emoji": "🥾"
+  },
+  {
+   "id": "m12-029",
+   "day": 15,
+   "situation": "ferry_train",
+   "sk": "Kde je železničná stanica?",
+   "hr": "Gdje je željeznički kolodvor?",
+   "emoji": "🚉",
+   "accept": [
+    "Gdje je kolodvor?"
+   ]
+  },
+  {
+   "id": "m12-030",
+   "day": 15,
+   "situation": "ferry_train",
+   "sk": "Kde je letisko?",
+   "hr": "Gdje je zračna luka?",
+   "emoji": "✈️",
+   "accept": [
+    "Gdje je aerodrom?"
+   ]
+  },
+  {
+   "id": "m12-031",
+   "day": 16,
+   "situation": "car_roads",
+   "sk": "Zastavíme sa na odpočívadle.",
+   "hr": "Stat ćemo na odmorištu.",
+   "emoji": "☕"
+  },
+  {
+   "id": "m12-032",
+   "day": 16,
+   "situation": "car_roads",
+   "sk": "Skontrolujte prosím tlak v pneumatikách.",
+   "hr": "Provjerite tlak u gumama, molim.",
+   "emoji": "🚗"
+  },
+  {
+   "id": "m12-033",
+   "day": 17,
+   "situation": "sightseeing",
+   "sk": "Kedy otvára múzeum?",
+   "hr": "Kada se otvara muzej?",
+   "emoji": "🏛️"
+  },
+  {
+   "id": "m12-034",
+   "day": 17,
+   "situation": "sightseeing",
+   "sk": "Môže sa tu fotografovať?",
+   "hr": "Smije li se ovdje slikati?",
+   "emoji": "📸"
+  },
+  {
+   "id": "m12-035",
+   "day": 18,
+   "situation": "ferry_train",
+   "sk": "Je toto miesto voľné?",
+   "hr": "Je li ovo mjesto slobodno?",
+   "emoji": "💺"
+  },
+  {
+   "id": "m12-036",
+   "day": 18,
+   "situation": "ferry_train",
+   "sk": "Má vlak meškanie?",
+   "hr": "Kasni li vlak?",
+   "emoji": "⏰"
+  },
+  {
+   "id": "m12-037",
+   "day": 19,
+   "situation": "sightseeing",
+   "sk": "Zavolajte nám taxík, prosím.",
+   "hr": "Pozovite nam taksi, molim.",
+   "emoji": "🚕"
+  },
+  {
+   "id": "m12-038",
+   "day": 19,
+   "situation": "sightseeing",
+   "sk": "Na túto adresu, prosím.",
+   "hr": "Na ovu adresu, molim.",
+   "emoji": "📍"
+  },
+  {
+   "id": "m12-039",
+   "day": 20,
+   "situation": "car_roads",
+   "sk": "Je tu voľná cesta?",
+   "hr": "Je li cesta prohodna?",
+   "emoji": "🛣️"
+  },
+  {
+   "id": "m12-040",
+   "day": 20,
+   "situation": "car_roads",
+   "sk": "Koľko kilometrov ešte zostáva?",
+   "hr": "Koliko je još kilometara?",
+   "emoji": "📏"
+  },
+  {
+   "id": "m12-041",
+   "day": 21,
+   "situation": "sightseeing",
+   "sk": "Navštívili sme krásny ostrov.",
+   "hr": "Posjetili smo prekrasan otok.",
+   "emoji": "🏝️"
+  },
+  {
+   "id": "m12-042",
+   "day": 21,
+   "situation": "sightseeing",
+   "sk": "Kúpili sme pekné suveníry.",
+   "hr": "Kupili smo lijepe suvenire.",
+   "emoji": "🛍️"
+  },
+  {
+   "id": "m12-043",
+   "day": 22,
+   "situation": "ferry_train",
+   "sk": "Kde si môžem odložiť kufor?",
+   "hr": "Gdje mogu ostaviti kofer?",
+   "emoji": "🧳"
+  },
+  {
+   "id": "m12-044",
+   "day": 22,
+   "situation": "ferry_train",
+   "sk": "Kde je hraničný priechod?",
+   "hr": "Gdje je granični prijelaz?",
+   "emoji": "🛂"
+  },
+  {
+   "id": "m12-045",
+   "day": 23,
+   "situation": "sightseeing",
+   "sk": "Toto mesto má bohatú históriu.",
+   "hr": "Ovaj grad ima bogatu povijest.",
+   "emoji": "🏰"
+  },
+  {
+   "id": "m12-046",
+   "day": 23,
+   "situation": "sightseeing",
+   "sk": "Prejdeme sa po hradbách.",
+   "hr": "Prošetat ćemo po zidinama.",
+   "emoji": "🧱"
+  },
+  {
+   "id": "m12-047",
+   "day": 24,
+   "situation": "car_roads",
+   "sk": "Zabočte na ďalšej križovatke.",
+   "hr": "Skrenite na idućem raskrižju.",
+   "emoji": "🚦"
+  },
+  {
+   "id": "m12-048",
+   "day": 24,
+   "situation": "car_roads",
+   "sk": "Dávajte pozor na ceste.",
+   "hr": "Pazite na cesti.",
+   "emoji": "🚗"
+  },
+  {
+   "id": "m12-049",
+   "day": 25,
+   "situation": "sightseeing",
+   "sk": "Bol to úžasný výlet!",
+   "hr": "Bio je to divan izlet!",
+   "emoji": "🌟"
+  },
+  {
+   "id": "m12-050",
+   "day": 25,
+   "situation": "sightseeing",
+   "sk": "Máme veľa krásnych zážitkov.",
+   "hr": "Imamo puno lijepih uspomena.",
+   "emoji": "📸"
+  },
+  {
+   "id": "m12-051",
+   "day": 26,
+   "situation": "ferry_train",
+   "sk": "Jednosmerný lístok, prosím.",
+   "hr": "Kartu u jednom smjeru, molim.",
+   "emoji": "🎫"
+  },
+  {
+   "id": "m12-052",
+   "day": 26,
+   "situation": "ferry_train",
+   "sk": "Šťastnú cestu!",
+   "hr": "Sretan put!",
+   "emoji": "✈️"
+  },
+  {
+   "id": "m12-053",
+   "day": 27,
+   "situation": "sightseeing",
+   "sk": "Už rok sa učíme chorvátsky!",
+   "hr": "Već godinu dana učimo hrvatski!",
+   "emoji": "🎓"
+  },
+  {
+   "id": "m12-054",
+   "day": 27,
+   "situation": "sightseeing",
+   "sk": "Rozumieme oveľa viac.",
+   "hr": "Razumijemo puno više.",
+   "emoji": "💡"
+  },
+  {
+   "id": "m12-055",
+   "day": 28,
+   "situation": "sightseeing",
+   "sk": "Nebojíme sa hovoriť.",
+   "hr": "Ne bojimo se govoriti.",
+   "emoji": "🗣️"
+  },
+  {
+   "id": "m12-056",
+   "day": 28,
+   "situation": "sightseeing",
+   "sk": "Každý deň sa učíme niečo nové.",
+   "hr": "Svaki dan učimo nešto novo.",
+   "emoji": "📘"
+  },
+  {
+   "id": "m12-057",
+   "day": 29,
+   "situation": "sightseeing",
+   "sk": "V Chorvátsku sa cítime ako doma.",
+   "hr": "U Hrvatskoj se osjećamo kao doma.",
+   "emoji": "🇭🇷"
+  },
+  {
+   "id": "m12-058",
+   "day": 29,
+   "situation": "sightseeing",
+   "sk": "Ďakujeme všetkým za trpezlivosť.",
+   "hr": "Hvala svima na strpljenju.",
+   "emoji": "🙏"
+  },
+  {
+   "id": "m12-059",
+   "day": 30,
+   "situation": "sightseeing",
+   "sk": "Zvládli sme celý rok!",
+   "hr": "Uspjeli smo cijelu godinu!",
+   "emoji": "🏆"
+  },
+  {
+   "id": "m12-060",
+   "day": 30,
+   "situation": "sightseeing",
+   "sk": "Do skorého videnia, Chorvátsko!",
+   "hr": "Do skorog viđenja, Hrvatska!",
+   "emoji": "💙"
+  }
+ ],
+ "words": [
+  {
+   "id": "m12-w01",
+   "day": 1,
+   "slot": 1,
+   "hr": "putovanje",
+   "sk": "cestovanie",
+   "emoji": "🧳",
+   "accept": []
+  },
+  {
+   "id": "m12-w02",
+   "day": 1,
+   "slot": 2,
+   "hr": "izlet",
+   "sk": "výlet",
+   "emoji": "🗺️",
+   "accept": []
+  },
+  {
+   "id": "m12-w03",
+   "day": 2,
+   "slot": 1,
+   "hr": "vlak",
+   "sk": "vlak",
+   "emoji": "🚆",
+   "accept": []
+  },
+  {
+   "id": "m12-w04",
+   "day": 2,
+   "slot": 2,
+   "hr": "kolodvor",
+   "sk": "stanica (vlaková)",
+   "emoji": "🚉",
+   "accept": []
+  },
+  {
+   "id": "m12-w05",
+   "day": 3,
+   "slot": 1,
+   "hr": "peron",
+   "sk": "nástupište",
+   "emoji": "🚉",
+   "accept": []
+  },
+  {
+   "id": "m12-w06",
+   "day": 3,
+   "slot": 2,
+   "hr": "katamaran",
+   "sk": "katamarán",
+   "emoji": "🛥️",
+   "accept": []
+  },
+  {
+   "id": "m12-w07",
+   "day": 4,
+   "slot": 1,
+   "hr": "zrakoplov",
+   "sk": "lietadlo",
+   "emoji": "✈️",
+   "accept": [
+    "avion"
+   ]
+  },
+  {
+   "id": "m12-w08",
+   "day": 4,
+   "slot": 2,
+   "hr": "taksi",
+   "sk": "taxík",
+   "emoji": "🚕",
+   "accept": []
+  },
+  {
+   "id": "m12-w09",
+   "day": 5,
+   "slot": 1,
+   "hr": "karta",
+   "sk": "lístok / mapa",
+   "emoji": "🎫",
+   "accept": []
+  },
+  {
+   "id": "m12-w10",
+   "day": 5,
+   "slot": 2,
+   "hr": "ulaznica",
+   "sk": "vstupenka",
+   "emoji": "🎟️",
+   "accept": []
+  },
+  {
+   "id": "m12-w11",
+   "day": 6,
+   "slot": 1,
+   "hr": "kofer",
+   "sk": "kufor",
+   "emoji": "🧳",
+   "accept": [
+    "kovčeg"
+   ]
+  },
+  {
+   "id": "m12-w12",
+   "day": 6,
+   "slot": 2,
+   "hr": "prtljaga",
+   "sk": "batožina",
+   "emoji": "🎒",
+   "accept": []
+  },
+  {
+   "id": "m12-w13",
+   "day": 7,
+   "slot": 1,
+   "hr": "hotel",
+   "sk": "hotel",
+   "emoji": "🏨",
+   "accept": []
+  },
+  {
+   "id": "m12-w14",
+   "day": 7,
+   "slot": 2,
+   "hr": "apartman",
+   "sk": "apartmán",
+   "emoji": "🏠",
+   "accept": []
+  },
+  {
+   "id": "m12-w15",
+   "day": 8,
+   "slot": 1,
+   "hr": "recepcija",
+   "sk": "recepcia",
+   "emoji": "🛎️",
+   "accept": []
+  },
+  {
+   "id": "m12-w16",
+   "day": 8,
+   "slot": 2,
+   "hr": "prijava",
+   "sk": "registrácia / príchod",
+   "emoji": "📋",
+   "accept": []
+  },
+  {
+   "id": "m12-w17",
+   "day": 9,
+   "slot": 1,
+   "hr": "odjava",
+   "sk": "odhlásenie",
+   "emoji": "🔑",
+   "accept": []
+  },
+  {
+   "id": "m12-w18",
+   "day": 9,
+   "slot": 2,
+   "hr": "autocesta",
+   "sk": "diaľnica",
+   "emoji": "🛣️",
+   "accept": []
+  },
+  {
+   "id": "m12-w19",
+   "day": 10,
+   "slot": 1,
+   "hr": "cesta",
+   "sk": "cesta",
+   "emoji": "🛣️",
+   "accept": []
+  },
+  {
+   "id": "m12-w20",
+   "day": 10,
+   "slot": 2,
+   "hr": "cestarina",
+   "sk": "mýto",
+   "emoji": "💳",
+   "accept": []
+  },
+  {
+   "id": "m12-w21",
+   "day": 11,
+   "slot": 1,
+   "hr": "gorivo",
+   "sk": "palivo",
+   "emoji": "⛽",
+   "accept": [
+    "benzin"
+   ]
+  },
+  {
+   "id": "m12-w22",
+   "day": 11,
+   "slot": 2,
+   "hr": "guma",
+   "sk": "pneumatika",
+   "emoji": "🚗",
+   "accept": []
+  },
+  {
+   "id": "m12-w23",
+   "day": 12,
+   "slot": 1,
+   "hr": "raskrižje",
+   "sk": "križovatka",
+   "emoji": "🚦",
+   "accept": []
+  },
+  {
+   "id": "m12-w24",
+   "day": 12,
+   "slot": 2,
+   "hr": "semafor",
+   "sk": "semafor",
+   "emoji": "🚦",
+   "accept": []
+  },
+  {
+   "id": "m12-w25",
+   "day": 13,
+   "slot": 1,
+   "hr": "most",
+   "sk": "most",
+   "emoji": "🌉",
+   "accept": []
+  },
+  {
+   "id": "m12-w26",
+   "day": 13,
+   "slot": 2,
+   "hr": "tunel",
+   "sk": "tunel",
+   "emoji": "🚇",
+   "accept": []
+  },
+  {
+   "id": "m12-w27",
+   "day": 14,
+   "slot": 1,
+   "hr": "odmorište",
+   "sk": "odpočívadlo",
+   "emoji": "☕",
+   "accept": []
+  },
+  {
+   "id": "m12-w28",
+   "day": 14,
+   "slot": 2,
+   "hr": "parking",
+   "sk": "parkovisko",
+   "emoji": "🅿️",
+   "accept": [
+    "parkiralište"
+   ]
+  },
+  {
+   "id": "m12-w29",
+   "day": 15,
+   "slot": 1,
+   "hr": "granica",
+   "sk": "hranica",
+   "emoji": "🛂",
+   "accept": []
+  },
+  {
+   "id": "m12-w30",
+   "day": 15,
+   "slot": 2,
+   "hr": "smjer",
+   "sk": "smer",
+   "emoji": "🧭",
+   "accept": []
+  },
+  {
+   "id": "m12-w31",
+   "day": 16,
+   "slot": 1,
+   "hr": "sjever",
+   "sk": "sever",
+   "emoji": "⬆️",
+   "accept": []
+  },
+  {
+   "id": "m12-w32",
+   "day": 16,
+   "slot": 2,
+   "hr": "jug",
+   "sk": "juh",
+   "emoji": "⬇️",
+   "accept": []
+  },
+  {
+   "id": "m12-w33",
+   "day": 17,
+   "slot": 1,
+   "hr": "istok",
+   "sk": "východ (svetová strana)",
+   "emoji": "➡️",
+   "accept": []
+  },
+  {
+   "id": "m12-w34",
+   "day": 17,
+   "slot": 2,
+   "hr": "zapad",
+   "sk": "západ",
+   "emoji": "⬅️",
+   "accept": []
+  },
+  {
+   "id": "m12-w35",
+   "day": 18,
+   "slot": 1,
+   "hr": "trg",
+   "sk": "námestie",
+   "emoji": "🏛️",
+   "accept": []
+  },
+  {
+   "id": "m12-w36",
+   "day": 18,
+   "slot": 2,
+   "hr": "park",
+   "sk": "park",
+   "emoji": "🌳",
+   "accept": []
+  },
+  {
+   "id": "m12-w37",
+   "day": 19,
+   "slot": 1,
+   "hr": "muzej",
+   "sk": "múzeum",
+   "emoji": "🏛️",
+   "accept": []
+  },
+  {
+   "id": "m12-w38",
+   "day": 19,
+   "slot": 2,
+   "hr": "dvorac",
+   "sk": "hrad / zámok",
+   "emoji": "🏰",
+   "accept": []
+  },
+  {
+   "id": "m12-w39",
+   "day": 20,
+   "slot": 1,
+   "hr": "zidine",
+   "sk": "hradby",
+   "emoji": "🧱",
+   "accept": []
+  },
+  {
+   "id": "m12-w40",
+   "day": 20,
+   "slot": 2,
+   "hr": "katedrala",
+   "sk": "katedrála",
+   "emoji": "⛪",
+   "accept": []
+  },
+  {
+   "id": "m12-w41",
+   "day": 21,
+   "slot": 1,
+   "hr": "staza",
+   "sk": "chodník / trasa",
+   "emoji": "🥾",
+   "accept": []
+  },
+  {
+   "id": "m12-w42",
+   "day": 21,
+   "slot": 2,
+   "hr": "slap",
+   "sk": "vodopád",
+   "emoji": "🏞️",
+   "accept": []
+  },
+  {
+   "id": "m12-w43",
+   "day": 22,
+   "slot": 1,
+   "hr": "špilja",
+   "sk": "jaskyňa",
+   "emoji": "🪨",
+   "accept": []
+  },
+  {
+   "id": "m12-w44",
+   "day": 22,
+   "slot": 2,
+   "hr": "vidikovac",
+   "sk": "vyhliadka",
+   "emoji": "🌅",
+   "accept": []
+  },
+  {
+   "id": "m12-w45",
+   "day": 23,
+   "slot": 1,
+   "hr": "toranj",
+   "sk": "veža",
+   "emoji": "🗼",
+   "accept": []
+  },
+  {
+   "id": "m12-w46",
+   "day": 23,
+   "slot": 2,
+   "hr": "fontana",
+   "sk": "fontána",
+   "emoji": "⛲",
+   "accept": []
+  },
+  {
+   "id": "m12-w47",
+   "day": 24,
+   "slot": 1,
+   "hr": "vodič",
+   "sk": "sprievodca",
+   "emoji": "🧭",
+   "accept": []
+  },
+  {
+   "id": "m12-w48",
+   "day": 24,
+   "slot": 2,
+   "hr": "turist",
+   "sk": "turista",
+   "emoji": "📸",
+   "accept": []
+  },
+  {
+   "id": "m12-w49",
+   "day": 25,
+   "slot": 1,
+   "hr": "kilometar",
+   "sk": "kilometer",
+   "emoji": "📏",
+   "accept": []
+  },
+  {
+   "id": "m12-w50",
+   "day": 25,
+   "slot": 2,
+   "hr": "metar",
+   "sk": "meter",
+   "emoji": "📏",
+   "accept": []
+  },
+  {
+   "id": "m12-w51",
+   "day": 26,
+   "slot": 1,
+   "hr": "polazak",
+   "sk": "odchod",
+   "emoji": "🚀",
+   "accept": []
+  },
+  {
+   "id": "m12-w52",
+   "day": 26,
+   "slot": 2,
+   "hr": "dolazak",
+   "sk": "príchod",
+   "emoji": "🏁",
+   "accept": []
+  },
+  {
+   "id": "m12-w53",
+   "day": 27,
+   "slot": 1,
+   "hr": "ravno",
+   "sk": "rovno",
+   "emoji": "⬆️",
+   "accept": []
+  },
+  {
+   "id": "m12-w54",
+   "day": 27,
+   "slot": 2,
+   "hr": "natrag",
+   "sk": "späť",
+   "emoji": "↩️",
+   "accept": [
+    "nazad"
+   ]
+  },
+  {
+   "id": "m12-w55",
+   "day": 28,
+   "slot": 1,
+   "hr": "kompas",
+   "sk": "kompas",
+   "emoji": "🧭",
+   "accept": []
+  },
+  {
+   "id": "m12-w56",
+   "day": 28,
+   "slot": 2,
+   "hr": "fotoaparat",
+   "sk": "fotoaparát",
+   "emoji": "📷",
+   "accept": []
+  },
+  {
+   "id": "m12-w57",
+   "day": 29,
+   "slot": 1,
+   "hr": "dalekozor",
+   "sk": "ďalekohľad",
+   "emoji": "🔭",
+   "accept": []
+  },
+  {
+   "id": "m12-w58",
+   "day": 29,
+   "slot": 2,
+   "hr": "putokaz",
+   "sk": "smerovník",
+   "emoji": "🪧",
+   "accept": []
+  },
+  {
+   "id": "m12-w59",
+   "day": 30,
+   "slot": 1,
+   "hr": "put",
+   "sk": "cesta / púť",
+   "emoji": "🛤️",
+   "accept": []
+  },
+  {
+   "id": "m12-w60",
+   "day": 30,
+   "slot": 2,
+   "hr": "svijet",
+   "sk": "svet",
+   "emoji": "🌍",
+   "accept": []
+  }
+ ]
+}
